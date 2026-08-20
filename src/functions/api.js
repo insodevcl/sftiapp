@@ -198,3 +198,10 @@ export const apiLogin = (serverUrl, username, password) => {
     return fetch(`${httpProtocol}://${serverUrl}/api/login/?username=${username}&password=${password}`);
 };
 
+
+// Verifica si la auditoria esta en el servidor
+export const apiAuditoriaServer = (server, data) => {
+    return fetch(`https://${server}/api/app/auditoria/`, {
+        data: JSON.stringify(data),
+    })
+}

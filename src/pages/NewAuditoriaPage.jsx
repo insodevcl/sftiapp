@@ -223,11 +223,20 @@ export function NewAuditoriaPage() {
 
     const syncAuditoria = async (data) => {
         setOpenLoading(true);
-        await apiAuditoriaPost(storageConfig.serverUrl, data).then((response) => {
-            if (response.status === 200) {
-                updateSyncAuditoria(data.id);
-            }
-        });
+        await apiAuditoriaPost(storageConfig.serverUrl, data)
+            .then((response) => {
+                if (response.status === 200) {
+                    return response.json()
+                }
+            })
+            .then((data) => {
+                if (data.status) {
+                    updateSyncAuditoria(data.id);
+                }
+            })
+            .catch((error) => {
+                console.log(error);
+            });
         setTimeout(() => {
             setOpenLoading(false);
             return navigate('/');
