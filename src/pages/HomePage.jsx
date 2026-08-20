@@ -32,6 +32,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import ChecklistIcon from '@mui/icons-material/Checklist';
 import ArrowRightIcon from '@mui/icons-material/ArrowRight';
+import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import CachedIcon from '@mui/icons-material/Cached';
@@ -47,7 +48,8 @@ import {
 
 export function HomePage() {
     const [isLoading, setIsLoading] = useState(false);
-    const [openSubmenu1, setOpenSubmenu1] = useState(false);
+    const [openSubMenu1, setOpenSubMenu1] = useState(false);
+    const [openSubMenu2, setOpenSubMenu2] = useState(false);
     const [openDialog, setOpenDialog] = useState(false);
     const [nAuditoriasRealizadas, setNAuditoriasRealizadas] = useState(undefined);
     const [nAuditoriasRealizadasNoSincronizadas, setNAuditoriasRealizadasNoSincronizadas] = useState(0);
@@ -79,9 +81,13 @@ export function HomePage() {
         setIsLoading(false);
     };
 
-    const handleClickSubmenu1 = () => {
-        setOpenSubmenu1(!openSubmenu1);
+    const handleClickSubMenu1 = () => {
+        setOpenSubMenu1(!openSubMenu1);
     };
+
+    const handleClickSubMenu2 = () => {
+        setOpenSubMenu2(!openSubMenu2);
+    }
 
     const handleClickOpenDialog = () => {
         setOpenDialog(true);
@@ -127,16 +133,9 @@ export function HomePage() {
     };
 
     const countCuasiAccidentesRealizados = () => {
-        //     const storageCuasiAccidentes = JSON.parse(
-        //         localStorage.getItem('cuasiAccidentes')
-        //     );
-        //     const realizados = storageCuasiAccidentes.filter(
-        //         (x) => x.empresa_id === storageConfig.empresaID
-        //     );
-        // setTimeout(() => {
-        //         setNCuasiAccidentesRealizados(realizados.length);
-        // }, 3000);
-        setNCuasiAccidentesRealizados(0);
+        const storageCuasiAccidentes = JSON.parse(localStorage.getItem('cuasiaccidente'));
+        const realizados = storageCuasiAccidentes.filter((x) => x.empresa_id === storageConfig.empresaID);
+        setNCuasiAccidentesRealizados(realizados.length);
     };
 
     const countAuditoriasRealizadasNoSincronizadas = () => {
@@ -245,18 +244,23 @@ export function HomePage() {
                         <ListItemText primary={storageConfig.empresa}/>
                     </ListItem>
                     <Divider/>
-                    <ListItemButton onClick={handleClickSubmenu1}>
+                    <ListItemButton
+                        onClick={handleClickSubMenu1}
+                    >
                         <ListItemIcon>
                             <ChecklistIcon/>
                         </ListItemIcon>
                         <ListItemText primary="Auditorias"/>
-                        {openSubmenu1 ? <ExpandLess/> : <ExpandMore/>}
+                        {openSubMenu1 ? <ExpandLess/> : <ExpandMore/>}
                     </ListItemButton>
-                    <Collapse in={openSubmenu1} timeout="auto" unmountOnExit>
+                    <Collapse
+                        in={openSubMenu1}
+                        timeout="auto"
+                        unmountOnExit>
                         <List
                             component="div"
                             sx={{
-                                backgroundColor: 'background.main',
+                                backgroundColor: 'light.main',
                             }}
                         >
                             <ListItemButton component={Link} to="/auditoria/disponible/lista/">
@@ -271,6 +275,34 @@ export function HomePage() {
                                     <ArrowRightIcon/>
                                 </ListItemIcon>
                                 <ListItemText primary="Realizadas"/>
+                            </ListItemButton>
+                        </List>
+                    </Collapse>
+                    <Divider/>
+                    <ListItemButton
+                        onClick={handleClickSubMenu2}
+                    >
+                        <ListItemIcon>
+                            <WarningAmberIcon/>
+                        </ListItemIcon>
+                        <ListItemText primary="Gestión de incidentes"/>
+                        {openSubMenu2 ? <ExpandLess/> : <ExpandMore/>}
+                    </ListItemButton>
+                    <Collapse
+                        in={openSubMenu2}
+                        timeout="auto"
+                        unmountOnExit>
+                        <List
+                            component="div"
+                            sx={{
+                                backgroundColor: 'light.main',
+                            }}
+                        >
+                            <ListItemButton component={Link} to="/cuasiaccidente/lista/">
+                                <ListItemIcon>
+                                    <ArrowRightIcon/>
+                                </ListItemIcon>
+                                <ListItemText primary="Procedimiento de investigación de cuasi-accidentes"/>
                             </ListItemButton>
                         </List>
                     </Collapse>

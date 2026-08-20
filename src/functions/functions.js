@@ -1,3 +1,4 @@
+import { v4 as uuidv4 } from 'uuid';
 import {
     apiData,
     apiSucursal,
@@ -7,7 +8,14 @@ import {
     apiContratista,
     apiTrabajador,
     apiEvaluacion,
-    apiAuditoria
+    apiAuditoria, 
+    apiMaquinaria, 
+    apiHerramienta, 
+    apiEquipo, 
+    apiTransporte, 
+    apiInstalacion, 
+    apiSubArea, 
+    apiCargo
 } from './api.js';
 
 export const initializeStorage = () => {
@@ -72,6 +80,9 @@ export const initializeStorage = () => {
     if (!localStorage.getItem('lugar')) {
         localStorage.setItem('lugar', JSON.stringify([]));
     }
+    if (!localStorage.getItem('cargo')) {
+        localStorage.setItem('cargo', JSON.stringify([]));
+    }
     if (!localStorage.getItem('herramienta')) {
         localStorage.setItem('herramienta', JSON.stringify([]));
     }
@@ -98,6 +109,9 @@ export const initializeStorage = () => {
     }
     if (!localStorage.getItem('auditoria')) {
         localStorage.setItem('auditoria', JSON.stringify([]));
+    }
+    if (!localStorage.getItem('cuasiaccidente')) {
+        localStorage.setItem('cuasiaccidente', JSON.stringify([]));
     }
     // Versión anterior
     if (!localStorage.getItem('auditorias')) {
@@ -163,11 +177,17 @@ export const stringToLocalDateTime = (string) => {
     return date.toLocaleString().replace(',', '');
 };
 
-export const generateUUID = () => {
-    const date = new Date();
-    const timestamp = date.getTime();
-    const randomPart = Math.floor(Math.random() * 1000000);
-    return `${timestamp}-${randomPart}`;
+export const fileToBase64 = (file) => {
+    const reader = new FileReader();
+    return new Promise((resolve, reject) => {
+        reader.onloadend = () => {
+            resolve(reader.result);
+        };
+        reader.onerror = (error) => {
+            reject(error);
+        };
+        reader.readAsDataURL(file);
+    });
 }
 
 export const formatDni = (dni) => {
@@ -193,10 +213,17 @@ export const updateData = () => {
         apiSucursal(),
         apiFaena(),
         apiArea(),
+        apiSubArea(),
         apiLugar(),
+        apiCargo(),
         apiTrabajador(),
         apiContratista(),
         apiEvaluacion(),
+        apiHerramienta(),
+        apiEquipo(),
+        apiMaquinaria(),
+        apiTransporte(),
+        apiInstalacion()
     ])
         .then(async (
                 [
@@ -204,10 +231,17 @@ export const updateData = () => {
                     sucursalResponse,
                     faenaResponse,
                     areaResponse,
+                    subAreaResponse,
                     lugarResponse,
+                    cargoResponse,
                     trabajadorResponse,
                     contratistaResponse,
-                    evaluacionResponse
+                    evaluacionResponse,
+                    herramientaResponse,
+                    equipoResponse,
+                    maquinariaResponse,
+                    transporteResponse,
+                    instalacionResponse
                 ]
             ) => {
                 await dataResponse.json().then((data) => {
@@ -220,28 +254,81 @@ export const updateData = () => {
                     localStorage.setItem('evaluacion_estado', JSON.stringify(data.evaluacion_estado));
                     localStorage.setItem('evaluacion_pregunta_tipo', JSON.stringify(data.evaluacion_pregunta_tipo));
                 });
-                await sucursalResponse.json().then((sucursalData) => {
-                    localStorage.setItem('sucursal', JSON.stringify(sucursalData));
-                });
-                await faenaResponse.json().then((faenaData) => {
-                    localStorage.setItem('faena', JSON.stringify(faenaData));
-                });
-                await areaResponse.json().then((areaData) => {
-                    localStorage.setItem('area', JSON.stringify(areaData));
-                });
-                await lugarResponse.json().then((lugarData) => {
-                    localStorage.setItem('lugar', JSON.stringify(lugarData));
-                });
-                await trabajadorResponse.json().then((trabajadorData) => {
-                    localStorage.setItem('trabajador', JSON.stringify(trabajadorData));
-                });
-                await contratistaResponse.json().then((contratistaData) => {
-                    localStorage.setItem('contratista', JSON.stringify(contratistaData));
-                });
-                await evaluacionResponse.json().then((evaluacionData) => {
-                    localStorage.setItem('evaluacion', JSON.stringify(evaluacionData));
-                });
-                return true;
+                if (sucursalResponse.status === 401) {
+                    localStorage.setItem('sucursal', JSON.stringify([]));
+                    localStorage.setItem('faena', JSON.stringify([]));
+                    localStorage.setItem('area', JSON.stringify([]));
+                    localStorage.setItem('subarea', JSON.stringify([]));
+                    localStorage.setItem('lugar', JSON.stringify([]));
+                    localStorage.setItem('cargo', JSON.stringify([]));
+                    localStorage.setItem('trabajador', JSON.stringify([]));
+                    localStorage.setItem('contratista', JSON.stringify([]));
+                    localStorage.setItem('herramienta', JSON.stringify([]));
+                    localStorage.setItem('equipo', JSON.stringify([]));
+                    localStorage.setItem('maquinaria', JSON.stringify([]));
+                    localStorage.setItem('transporte', JSON.stringify([]));
+                    localStorage.setItem('instalacion', JSON.stringify([]));
+                    localStorage.setItem('evaluacion', JSON.stringify([]));
+                    throw new Error('Unauthorized: Invalid token or session expired.');
+                } else {
+
+                    await sucursalResponse.json().then((sucursalData) => {
+                        localStorage.setItem('sucursal', JSON.stringify(sucursalData));
+                    });
+
+                    await faenaResponse.json().then((faenaData) => {
+                        localStorage.setItem('faena', JSON.stringify(faenaData));
+                    });
+
+                    await areaResponse.json().then((areaData) => {
+                        localStorage.setItem('area', JSON.stringify(areaData));
+                    });
+
+                    await subAreaResponse.json().then((subAreaData) => {
+                        localStorage.setItem('subarea', JSON.stringify(subAreaData));
+                    });
+
+                    await lugarResponse.json().then((lugarData) => {
+                        localStorage.setItem('lugar', JSON.stringify(lugarData));
+                    });
+
+                    await cargoResponse.json().then((cargoData) => {
+                        localStorage.setItem('cargo', JSON.stringify(cargoData));
+                    });
+
+                    await trabajadorResponse.json().then((trabajadorData) => {
+                        localStorage.setItem('trabajador', JSON.stringify(trabajadorData));
+                    });
+
+                    await contratistaResponse.json().then((contratistaData) => {
+                        localStorage.setItem('contratista', JSON.stringify(contratistaData));
+                    });
+
+                    await herramientaResponse.json().then((herramientaData) => {
+                        localStorage.setItem('herramienta', JSON.stringify(herramientaData));
+                    });
+
+                    await equipoResponse.json().then((equipoData) => {
+                        localStorage.setItem('equipo', JSON.stringify(equipoData));
+                    });
+
+                    await maquinariaResponse.json().then((maquinariaData) => {
+                        localStorage.setItem('maquinaria', JSON.stringify(maquinariaData));
+                    });
+
+                    await transporteResponse.json().then((transporteData) => {
+                        localStorage.setItem('transporte', JSON.stringify(transporteData));
+                    });
+
+                    await instalacionResponse.json().then((instalacionData) => {
+                        localStorage.setItem('instalacion', JSON.stringify(instalacionData));
+                    });
+
+                    await evaluacionResponse.json().then((evaluacionData) => {
+                        localStorage.setItem('evaluacion', JSON.stringify(evaluacionData));
+                    });
+                    return true;
+                }
             }
         )
         .catch((error) => {
@@ -290,6 +377,12 @@ export const getLugarFromStorage = (id) => {
     return lugares.find((x) => x.id === parseInt(id)) || null;
 }
 
+export const getCargoFromStorage = (id) => {
+    if (!id) return null;
+    const cargos = JSON.parse(localStorage.getItem('cargo')) || [];
+    return cargos.find((x) => x.id === parseInt(id)) || null;
+}
+
 export const getTrabajadorFromStorage = (id) => {
     if (!id) return null;
     const trabajadores = JSON.parse(localStorage.getItem('trabajador')) || [];
@@ -300,6 +393,12 @@ export const getContratistaFromStorage = (id) => {
     if (!id) return null;
     const contratistas = JSON.parse(localStorage.getItem('contratista')) || [];
     return contratistas.find((x) => x.id === parseInt(id)) || null;
+}
+
+export const getPeligroFromStorage = (id) => {
+    if (!id) return null;
+    const peligros = JSON.parse(localStorage.getItem('peligro')) || [];
+    return peligros.find((x) => x.id === parseInt(id)) || null;
 }
 
 export const getHerramientaFromStorage = (id) => {
@@ -351,14 +450,23 @@ export const getAuditoriaFromStorage = (uuid) => {
 }
 
 export const generateUUIDForAuditoria = () => {
-    const uuid = generateUUID();
-    const audUuid = `AUD-${uuid}`;
+    const uuid = uuidv4();
     const auditorias = JSON.parse(localStorage.getItem('auditoria')) || [];
-    const existingAuditoria = auditorias.find((x) => x.id === audUuid);
+    const existingAuditoria = auditorias.find((x) => x.id === uuid);
     if (existingAuditoria) {
-        return generateUUIDForAuditoria(); // Regenerate if exists
+        return generateUUIDForAuditoria();
     }
-    return audUuid;
+    return uuid;
+}
+
+export const generateUUIDForCuasiAccidente = () => {
+    const uuid = uuidv4();
+    const cuasiaccidentes = JSON.parse(localStorage.getItem('cuasiaccidente')) || [];
+    const existingCuasiAccidente = cuasiaccidentes.find((x) => x.id === uuid);
+    if (existingCuasiAccidente) {
+        return generateUUIDForCuasiAccidente();
+    }
+    return uuid;
 }
 
 export const getPreguntaForEvaluacionFromStorage = (evaluacion_id, pregunta_id) => {
@@ -382,7 +490,38 @@ export const updateSyncAuditoria = (id) => {
         const index = auditorias.findIndex((x) => x.id === parseInt(id));
         if (index !== -1) {
             auditorias[index].sync = true;
-            localStorage.setItem('auditorias', JSON.stringify(auditorias));
+            localStorage.setItem('auditoria', JSON.stringify(auditorias));
         }
     }
 };
+
+export const updateSyncCuasiAccidente = (id) => {
+    debugger;
+    const storageCuasiAccidentes = localStorage.getItem('cuasiaccidente');
+    if (storageCuasiAccidentes) {
+        const cuasiaccidentes = JSON.parse(storageCuasiAccidentes);
+        const index = cuasiaccidentes.findIndex((x) => x.id === parseInt(id));
+        if (index !== -1) {
+            cuasiaccidentes[index].sync = true;
+            localStorage.setItem('cuasiaccidente', JSON.stringify(cuasiaccidentes));
+        }
+    }
+};
+
+export const getDondeAplica = (obj) => {
+    if(obj.faena_id) {
+        return `Faena (${obj.faena})`;
+    } else if (obj.sucursal_id) {
+        return `Sucursal (${obj.sucursal})`;
+    } else if (obj.contratista_id) {
+        return `Contratista (${obj.contratista})`;
+    } else {
+        return `Empresa (${obj.empresa})`;
+    }
+};
+
+export const getCuasiAccidenteFromStorage = (id) => {
+    if (!id) return null;
+    const cuasiaccidentes = JSON.parse(localStorage.getItem('cuasiaccidente')) || [];
+    return cuasiaccidentes.find((x) => x.id === parseInt(id)) || null;
+}

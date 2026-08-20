@@ -11,13 +11,23 @@ export const apiServers = () => {
 
 export const apiToken = (serverUrl, username, password) => {
     return fetch(
-        `${httpProtocol}://${serverUrl}/api/user/token/?username=${username}&password=${password}`
+        `${httpProtocol}://${serverUrl}/api/user/token/?username=${username}&password=${password}`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password,
+            }),
+        }
     );
 };
 
 export const apiData = (serverUrl) => {
     return fetch(
-        `${httpProtocol}://${serverUrl}/api/sfti/data/`
+        `${httpProtocol}://${serverUrl}/api/app/sfti/data/`
     );
 }
 
@@ -42,7 +52,7 @@ export const apiEmpresa = async () => {
 
 export const apiSucursal = async () => {
     const {serverUrl, empresaDni, headers} = getApiHeaders();
-    return fetch(`${httpProtocol}://${serverUrl}/api/empresa/${empresaDni}/sucursal/`, {
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/sucursal/`, {
         headers: headers,
         method: 'GET',
     });
@@ -50,7 +60,7 @@ export const apiSucursal = async () => {
 
 export const apiFaena = async () => {
     const {serverUrl, empresaDni, headers} = getApiHeaders();
-    return fetch(`${httpProtocol}://${serverUrl}/api/empresa/${empresaDni}/faena/`, {
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/faena/`, {
         headers: headers,
         method: 'GET',
     });
@@ -58,7 +68,15 @@ export const apiFaena = async () => {
 
 export const apiArea = async () => {
     const {serverUrl, empresaDni, headers} = getApiHeaders();
-    return fetch(`${httpProtocol}://${serverUrl}/api/empresa/${empresaDni}/area/`, {
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/area/`, {
+        headers: headers,
+        method: 'GET',
+    });
+}
+
+export const apiSubArea = async () => {
+    const {serverUrl, empresaDni, headers} = getApiHeaders();
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/subarea/`, {
         headers: headers,
         method: 'GET',
     });
@@ -66,7 +84,15 @@ export const apiArea = async () => {
 
 export const apiLugar = async () => {
     const {serverUrl, empresaDni, headers} = getApiHeaders();
-    return fetch(`${httpProtocol}://${serverUrl}/api/empresa/${empresaDni}/lugar/`, {
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/lugar/`, {
+        headers: headers,
+        method: 'GET',
+    });
+}
+
+export const apiCargo = async () => {
+    const {serverUrl, empresaDni, headers} = getApiHeaders();
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/cargo/`, {
         headers: headers,
         method: 'GET',
     });
@@ -88,6 +114,55 @@ export const apiContratista = async () => {
     });
 }
 
+export const apiHerramienta = async () => {
+    const {serverUrl, empresaDni, headers} = getApiHeaders();
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/herramienta/`, {
+        headers: headers,
+        method: 'GET',
+    });
+}
+
+export const apiEquipo = async () => {
+    const {serverUrl, empresaDni, headers} = getApiHeaders();
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/equipo/`, {
+        headers: headers,
+        method: 'GET',
+    });
+}
+
+export const apiMaquinaria = async () => {
+    const {serverUrl, empresaDni, headers} = getApiHeaders();
+    // return fetch(`${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/maquinaria/`, {
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/maquina/`, {
+        headers: headers,
+        method: 'GET',
+    });
+}
+
+export const apiTransporte = async () => {
+    const {serverUrl, empresaDni, headers} = getApiHeaders();
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/transporte/`, {
+        headers: headers,
+        method: 'GET',
+    });
+}
+
+export const apiInstalacion = async () => {
+    const {serverUrl, empresaDni, headers} = getApiHeaders();
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/instalacion/`, {
+        headers: headers,
+        method: 'GET',
+    });
+}
+
+// export const apiEquipoEmergencia = async () => {
+//     const {serverUrl, empresaDni, headers} = getApiHeaders();
+//     return fetch(`${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/equipo_emergencia/`, {
+//         headers: headers,
+//         method: 'GET',
+//     });
+// }
+
 export const apiEvaluacion = async () => {
     const {serverUrl, empresaDni, headers} = getApiHeaders();
     return fetch(`${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/evaluacion/`, {
@@ -104,14 +179,22 @@ export const apiAuditoria = async () => {
     });
 }
 
-// Versión anterior
-export const apiLogin = (serverUrl, username, password) => {
-    return fetch(`${httpProtocol}://${serverUrl}/api/login/?username=${username}&password=${password}`);
-};
-
 export const apiAuditoriaPost = (serverUrl, data) => {
     return fetch(`${httpProtocol}://${serverUrl}/api/app/auditoria/`, {
         method: 'POST',
         body: JSON.stringify(data),
     });
 };
+
+export const apiCuasiAccidentePost = (serverUrl, data) => {
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/cuasiaccidente/`, {
+        method: 'POST',
+        body: JSON.stringify(data),
+    });
+};
+
+// Versión anterior
+export const apiLogin = (serverUrl, username, password) => {
+    return fetch(`${httpProtocol}://${serverUrl}/api/login/?username=${username}&password=${password}`);
+};
+

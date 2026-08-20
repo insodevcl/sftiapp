@@ -1,7 +1,7 @@
 import {useState, useEffect} from 'react';
 import {Container, TextField, Divider, InputLabel, Select, MenuItem, Autocomplete} from '@mui/material';
 
-export function TareaCard({tarea, updateTareas, getPregunta}) {
+export function AuditoriaTareaCard({tarea, updateTareas, getPregunta}) {
     const [descripcion, setDescripcion] = useState('EvaluacionPregunta no encontrada');
     const [supervisores, setSupervisores] = useState([]);
     const [responsables, setResponsables] = useState([]);
@@ -125,7 +125,6 @@ export function TareaCard({tarea, updateTareas, getPregunta}) {
                 fullWidth
                 defaultValue={null}
                 value={responsables.find((responsable) => responsable.id === responsableForm) || null}
-                onChange={handleResponsable}
                 options={responsables}
                 getOptionLabel={(option) => option.nombre}
                 renderOption={(props, option) => (
@@ -143,6 +142,7 @@ export function TareaCard({tarea, updateTareas, getPregunta}) {
                         required
                     />
                 )}
+                onChange={handleResponsable}
                 sx={{
                     mb: 2,
                 }}

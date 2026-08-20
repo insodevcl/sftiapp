@@ -1,6 +1,18 @@
 import {useEffect} from 'react';
 import {useParams, useNavigate} from 'react-router-dom';
-import {Box, Container, AppBar, Toolbar, IconButton, Typography, Divider, Paper, Stack} from '@mui/material';
+import {
+    Box,
+    Container,
+    AppBar,
+    Toolbar,
+    IconButton,
+    Typography,
+    Divider,
+    Paper,
+    Stack,
+    ImageList,
+    ImageListItem
+} from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CancelIcon from '@mui/icons-material/Cancel';
@@ -95,7 +107,13 @@ export function ViewAuditoriaRealizadaPage() {
                     >
                         <ArrowBackIcon/>
                     </IconButton>
-                    <Typography variant="h6" component="div" sx={{flexGrow: 1}}>
+                    <Typography
+                        variant="h6"
+                        component="div"
+                        sx={{
+                            flexGrow: 1
+                        }}
+                    >
                         Auditoria realizada
                     </Typography>
                 </Toolbar>
@@ -129,7 +147,13 @@ export function ViewAuditoriaRealizadaPage() {
                             borderTopRightRadius: 4,
                         }}
                     >
-                        <Typography variant="h6" component="div" sx={{color: 'white'}}>
+                        <Typography
+                            variant="h6"
+                            component="div"
+                            sx={{
+                                color: 'white'
+                            }}
+                        >
                             Antecedentes de la auditoría
                         </Typography>
                     </Container>
@@ -204,9 +228,7 @@ export function ViewAuditoriaRealizadaPage() {
                                 }}
                             >
                                 <CheckCircleIcon fontSize="small" color="success"/>
-                                <Typography variant="body2" component="em">
-                                    Cumple
-                                </Typography>
+                                <Typography variant="body2" component="em">Cumple</Typography>
                             </Container>
                             <Container
                                 sx={{
@@ -220,9 +242,7 @@ export function ViewAuditoriaRealizadaPage() {
                                 }}
                             >
                                 <CancelIcon fontSize="small" color="error"/>
-                                <Typography variant="body2" component="em">
-                                    No cumple
-                                </Typography>
+                                <Typography variant="body2" component="em">No cumple</Typography>
                             </Container>
                             <Container
                                 sx={{
@@ -236,9 +256,7 @@ export function ViewAuditoriaRealizadaPage() {
                                 }}
                             >
                                 <RemoveCircleIcon fontSize="small" color="warning"/>
-                                <Typography variant="body2" component="em">
-                                    Corrección
-                                </Typography>
+                                <Typography variant="body2" component="em">Corrección</Typography>
                             </Container>
                             <Container
                                 sx={{
@@ -252,9 +270,7 @@ export function ViewAuditoriaRealizadaPage() {
                                 }}
                             >
                                 <CircleIcon fontSize="small" color="grey"/>
-                                <Typography variant="body2" component="em">
-                                    No aplica
-                                </Typography>
+                                <Typography variant="body2" component="em">No aplica</Typography>
                             </Container>
                         </Stack>
                     </Paper>
@@ -262,6 +278,7 @@ export function ViewAuditoriaRealizadaPage() {
                 {evaluacion.grupos?.map((grupo) => (
                     <Paper
                         key={grupo.id}
+                        elevation={3}
                         sx={{
                             width: '100%',
                             backgroundColor: 'white',
@@ -307,8 +324,14 @@ export function ViewAuditoriaRealizadaPage() {
                             borderTopRightRadius: 4,
                         }}
                     >
-                        <Typography variant="h6" component="div" sx={{color: 'white'}}>
-                            <b>Observaciones</b>
+                        <Typography
+                            variant="h6"
+                            component="div"
+                            sx={{
+                                color: 'white'
+                            }}
+                        >
+                            Observaciones
                         </Typography>
                     </Container>
                     {auditoria.observaciones === '' ? (
@@ -328,10 +351,79 @@ export function ViewAuditoriaRealizadaPage() {
                                 p: 2,
                             }}
                         >
-                            <Typography variant="body1" component="div">
+                            <Typography variant="body1" component="div" sx={{color: 'black'}}>
                                 {auditoria.observaciones}
                             </Typography>
                         </Container>
+                    )}
+                < /Paper>
+                <Paper
+                    elevation={3}
+                    sx={{
+                        width: '100%',
+                        backgroundColor: 'white',
+                        mb: 2,
+                    }}
+                >
+                    <Container
+                        sx={{
+                            textAlign: 'center',
+                            p: 2,
+                            backgroundColor: 'background.primary',
+                            borderTopLeftRadius: 4,
+                            borderTopRightRadius: 4,
+                        }}
+                    >
+                        <Typography
+                            variant="h6"
+                            component="div"
+                            sx={{
+                                color: 'white'
+                            }}
+                        >
+                            Respaldo visual
+                        </Typography>
+                    </Container>
+                    {auditoria.imagenes.length === 0 ? (
+                        <Container
+                            sx={{
+                                p: 2,
+                            }}
+                        >
+                            <Typography variant="body1" component="div" sx={{color: 'black'}}>
+                                No se registraron imágenes
+                            </Typography>
+                        </Container>
+                    ) : (
+                        <ImageList
+                            cols={2}
+                            rowHeight={164}
+                            gap={8}
+                            sx={{
+                                px: 1,
+                            }}
+                        >
+                            {auditoria.imagenes.map((imagen, index) => (
+                                <ImageListItem
+                                    key={index}
+                                    sx={{
+                                        border: '1px solid #ccc',
+                                    }}
+                                >
+                                    <img
+                                        srcSet={imagen.base64}
+                                        src={imagen.base64}
+                                        alt={`Imagen ${index + 1}`}
+                                        style={{
+                                            maxWidth: '100%',
+                                            height: 'auto',
+                                            aspectRatio: '1 / 1',
+                                            objectFit: "contain",
+                                        }}
+                                    />
+                                </ImageListItem>
+                            ))}
+                        </ImageList>
                     )}
                 </Paper>
                 <Paper
@@ -352,7 +444,7 @@ export function ViewAuditoriaRealizadaPage() {
                         }}
                     >
                         <Typography variant="h6" component="div" sx={{color: 'white'}}>
-                            <b>Asignación de tareas</b>
+                            Asignación de tareas
                         </Typography>
                     </Container>
                     {auditoria.tareas.length === 0 ? (
@@ -402,7 +494,6 @@ export function ViewAuditoriaRealizadaPage() {
                         </>
                     )}
                 </Paper>
-                <Divider/>
             </Box>
         </Box>
     );

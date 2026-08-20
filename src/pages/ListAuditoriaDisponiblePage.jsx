@@ -103,7 +103,7 @@ export function ListAuditoriaDisponiblePage() {
                         >
                             <SpeakerNotesOffIcon sx={{fontSize: 64}}/>
                             <Typography variant="h6" sx={{color: 'black'}}>
-                                No se encontraron auditorias disponibles
+                                No se encontraron auditorias disponibles.
                             </Typography>
                         </Paper>
                     ) : (

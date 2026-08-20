@@ -33,6 +33,7 @@ export function AuditoriaRespuesta({pregunta, auditoria}) {
                 flexDirection: "column",
                 justifyContent: "start",
                 alignItems: "start",
+                backgroundColor: "white",
             }}
         >
             {pregunta.tipo_id === 1 && (

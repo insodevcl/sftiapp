@@ -7,8 +7,10 @@ import { EmpresaPage } from "./pages/EmpresaPage";
 import { HomePage } from "./pages/HomePage";
 import { ListAuditoriaDisponiblePage } from "./pages/ListAuditoriaDisponiblePage";
 import { ListAuditoriaRealizadaPage } from "./pages/ListAuditoriaRealizadaPage";
+import { ListCuasiAccidentePage} from "./pages/ListCuasiaccidenteRealizadaPage";
 import { NewAuditoriaPage } from "./pages/NewAuditoriaPage";
 import { ViewAuditoriaRealizadaPage } from "./pages/ViewAuditoriaRealizadaPage";
+import { NewCuasiaccidentePage } from "./pages/NewCuasiaccidentePage";
 import "react-toastify/dist/ReactToastify.min.css";
 
 function App() {
@@ -46,12 +48,16 @@ function App() {
                 main: "#0097da",
                 contrastText: "#ffffff",
             },
-            grey: {
-                main: "#e0e0e0",
+            dark: {
+                main: "#3a3a3a",
                 contrastText: "#ffffff",
             },
+            grey: {
+                main: "#c4c4c4",
+                contrastText: "#3a3a3a",
+            },
             light: {
-                main: "#3a3a3a",
+                main: "#ecf0f1",
                 contrastText: "#3a3a3a",
             },
             text: {
@@ -79,24 +85,40 @@ function App() {
                     <Route path="/config" element={<ConfigPage />} />
                     <Route path="/empresa" element={<EmpresaPage />} />
                     <Route
-                        path="/auditoria/disponible/lista"
+                        path="/auditoria/disponible/lista/"
                         element={<ListAuditoriaDisponiblePage />}
                     />
                     <Route
-                        path="/auditoria/aplica"
+                        path="/auditoria/aplica/"
                         element={<NewAuditoriaPage />}
                     />
                     <Route
-                        path="/auditoria/realizada/lista"
+                        path="/auditoria/realizada/lista/"
                         element={<ListAuditoriaRealizadaPage />}
                     />
                     <Route
-                        path="/auditoria/aplica/:id"
+                        path="/auditoria/aplica/:id/"
                         element={<NewAuditoriaPage />}
                     />
                     <Route
-                        path="/auditoria/realizada/ver/:uuid"
+                        path="/auditoria/realizada/ver/:uuid/"
                         element={<ViewAuditoriaRealizadaPage />}
+                    />
+                    <Route
+                        path="/cuasiaccidente/lista/"
+                        element={<ListCuasiAccidentePage />}
+                    />
+                    <Route
+                        path="/cuasiaccidente/crea/"
+                        element={<NewCuasiaccidentePage />}
+                    />
+                    <Route
+                        path="*"
+                        element={
+                            <div style={{ textAlign: "center", marginTop: "50px" }}>
+                                <h2>404 - Página no encontrada</h2>
+                            </div>
+                        }
                     />
                 </Routes>
                 <ToastContainer position="bottom-center" theme="colored" />

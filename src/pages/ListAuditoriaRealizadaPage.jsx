@@ -102,7 +102,7 @@ export function ListAuditoriaRealizadaPage() {
                         >
                             <AssignmentTurnedInIcon sx={{fontSize: 64}}/>
                             <Typography variant="h6" sx={{color: "black"}}>
-                                Aún no has realizado ninguna auditoria
+                                Sin auditorias realizadas.
                             </Typography>
                         </Paper>
                     ) : (
