@@ -209,6 +209,7 @@ export function NewAuditoriaPage() {
         data['imagenes'] = imagenes;
         data['tareas'] = tareas;
         data['evaluacion_id'] = evaluacion.id;
+        data['server_id'] = null;
         data['sync'] = false;
         const storageAuditoria = JSON.parse(localStorage.getItem('auditoria'));
         storageAuditoria.push(data);
@@ -227,6 +228,8 @@ export function NewAuditoriaPage() {
             .then((response) => {
                 if (response.status === 200) {
                     return response.json()
+                } else {
+                    throw new Error(`HTTP error! status: ${response.status}`);
                 }
             })
             .then((data) => {

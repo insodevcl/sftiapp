@@ -11,7 +11,7 @@ export const apiServers = () => {
 
 export const apiToken = (serverUrl, username, password) => {
     return fetch(
-        `${httpProtocol}://${serverUrl}/api/user/token/?username=${username}&password=${password}`,
+        `${httpProtocol}://${serverUrl}/api/user/token/`,
         {
             method: 'POST',
             headers: {
@@ -200,8 +200,17 @@ export const apiLogin = (serverUrl, username, password) => {
 
 
 // Verifica si la auditoria esta en el servidor
-export const apiAuditoriaServer = (server, data) => {
-    return fetch(`https://${server}/api/app/auditoria/`, {
-        data: JSON.stringify(data),
-    })
-}
+export const apiAuditoriaServer = (data) => {
+    const {serverUrl, empresaDni, headers} = getApiHeaders();
+    const baseURL = `${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}auditoria/check/`;
+    const queryString = new URLSearchParams({
+        'uuid': data.uuid || null,
+        'id': data.id || null,
+        'fecha': data.fecha,
+    }).toString();
+    const url = `${baseURL}?${queryString}`;
+    return fetch(url, {
+        headers: headers,
+        method: 'GET',
+    });
+};

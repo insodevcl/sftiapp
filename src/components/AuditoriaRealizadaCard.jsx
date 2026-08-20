@@ -24,8 +24,13 @@ import CloudDoneIcon from '@mui/icons-material/CloudDone';
 import CloudSyncIcon from '@mui/icons-material/CloudSync';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import DeleteIcon from '@mui/icons-material/Delete';
-import {getConfigFromStorage, getEvaluacionFromStorage, stringToLocalDateTime} from '../functions/functions';
-import {apiAuditoriaPost} from '../functions/api';
+import {
+    getConfigFromStorage,
+    getEvaluacionFromStorage,
+    stringToLocalDateTime,
+    updateSyncAuditoria
+} from '../functions/functions';
+import {apiAuditoriaPost, apiAuditoriaServer} from '../functions/api';
 
 export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealizada}) {
     const storageConfig = getConfigFromStorage();
@@ -57,8 +62,12 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
     }, [evaluacion]);
 
     useEffect(() => {
-        if (!sync && online) {
-            syncAuditoria();
+        if (online) {
+            if (!sync) {
+                syncAuditoria();
+            } else {
+                checkAuditoriaRealizadaServer();
+            }
         }
     }, [online]);
 
@@ -109,11 +118,18 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
         apiAuditoriaPost(storageConfig.serverUrl, auditoriaRealizada)
             .then((response) => {
                 if (response.status === 200) {
+                    return response.json()
+                } else {
+                    toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${response.statusText}`);
+                }
+            })
+            .then((data) => {
+                if (data.status) {
                     setSync(true);
                     auditoriaRealizada.sync = true;
                     updateSyncAuditoriaRealizada(auditoriaRealizada.uuid);
                 } else {
-                    toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${response.statusText}`);
+                    toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${data.message}`);
                 }
                 setSyncing(false);
             })
@@ -124,10 +140,30 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
             });
     };
 
+    const checkAuditoriaRealizadaServer = () => {
+        apiAuditoriaServer(auditoriaRealizada)
+            .then((response) => response.json())
+            .then((data) => {
+                if (data.id) {
+                    auditoriaRealizada.server_id = data.id;
+                } else {
+                    auditoriaRealizada.sync = false;
+                    auditoriaRealizada.server_id = null;
+                }
+                updateSyncAuditoriaRealizada(auditoriaRealizada.uuid);
+            })
+            .catch((error) => {
+                console.log(error);
+                toast.error(`Error al consultar auditoria ID: ${auditoriaRealizada.uuid} ${error}`);
+                setSyncing(false);
+            })
+    }
+
     const updateSyncAuditoriaRealizada = (uuid) => {
         const auditoriasRealizadas = JSON.parse(localStorage.getItem('auditoria'));
         const index = auditoriasRealizadas.findIndex((x) => x.uuid === uuid);
-        auditoriasRealizadas[index].sync = true;
+        auditoriasRealizadas[index].sync = auditoriaRealizada.sync;
+        auditoriasRealizadas[index].server_id = auditoriaRealizada.server_id;
         localStorage.setItem('auditoria', JSON.stringify(auditoriasRealizadas));
         setAuditoriasRealizada(auditoriasRealizadas);
     };
