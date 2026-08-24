@@ -30,7 +30,10 @@ import {
     stringToLocalDateTime,
     updateSyncAuditoria
 } from '../functions/functions';
-import {apiAuditoriaPost, apiAuditoriaServer} from '../functions/api';
+import {
+    apiAuditoria,
+    apiAuditoriaServer,
+} from "../functions/api";
 
 export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealizada}) {
     const storageConfig = getConfigFromStorage();
@@ -127,7 +130,8 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                 if (data.status) {
                     setSync(true);
                     auditoriaRealizada.sync = true;
-                    updateSyncAuditoriaRealizada(auditoriaRealizada.uuid);
+                    auditoriaRealizada.server_id = data.id;
+                    updateSyncAuditoriaRealizada(auditoriaRealizada.uuid, data.id);
                 } else {
                     toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${data.message}`);
                 }

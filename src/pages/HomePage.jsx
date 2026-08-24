@@ -62,6 +62,7 @@ export function HomePage() {
         document.title = 'Inicio';
         initializeStorage();
         if (!storageConfig.userToken) return navigate('/config');
+        if (!storageConfig.serverUrl) return navigate('/config');
         if (!storageConfig.empresaID) return navigate('/empresa');
         if (navigator.onLine) {
             updateData().catch(() => {

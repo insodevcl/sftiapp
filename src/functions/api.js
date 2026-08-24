@@ -205,7 +205,7 @@ export const apiAuditoriaServer = (data) => {
     const baseURL = `${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}auditoria/check/`;
     const queryString = new URLSearchParams({
         'uuid': data.uuid || null,
-        'id': data.id || null,
+        'auditoria_id': data.auditoria_id || null,
         'fecha': data.fecha,
     }).toString();
     const url = `${baseURL}?${queryString}`;

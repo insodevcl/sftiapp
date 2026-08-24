@@ -232,9 +232,9 @@ export function NewAuditoriaPage() {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
             })
-            .then((data) => {
-                if (data.status) {
-                    updateSyncAuditoria(data.id);
+            .then((server_data) => {
+                if (server_data.status) {
+                    updateSyncAuditoria(data.uuid, server_data.id);
                 }
             })
             .catch((error) => {

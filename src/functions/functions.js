@@ -8,13 +8,13 @@ import {
     apiContratista,
     apiTrabajador,
     apiEvaluacion,
-    apiAuditoria, 
-    apiMaquinaria, 
-    apiHerramienta, 
-    apiEquipo, 
-    apiTransporte, 
-    apiInstalacion, 
-    apiSubArea, 
+    apiAuditoria,
+    apiMaquinaria,
+    apiHerramienta,
+    apiEquipo,
+    apiTransporte,
+    apiInstalacion,
+    apiSubArea,
     apiCargo
 } from './api.js';
 
@@ -482,14 +482,14 @@ export const getPreguntaForEvaluacionFromStorage = (evaluacion_id, pregunta_id) 
     return null;
 }
 
-export const updateSyncAuditoria = (id) => {
-    debugger;
+export const updateSyncAuditoria = (uuid, server_id) => {
     const storageAuditorias = localStorage.getItem('auditoria');
     if (storageAuditorias) {
         const auditorias = JSON.parse(storageAuditorias);
-        const index = auditorias.findIndex((x) => x.id === parseInt(id));
+        const index = auditorias.findIndex((x) => x.uuid === uuid);
         if (index !== -1) {
             auditorias[index].sync = true;
+            auditorias[index].server_id = server_id;
             localStorage.setItem('auditoria', JSON.stringify(auditorias));
         }
     }
