@@ -1,4 +1,10 @@
-import {Box, Container, Stack, Divider, Typography} from '@mui/material';
+import {
+    Box,
+    Container,
+    Stack,
+    Divider,
+    Typography,
+} from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CancelIcon from '@mui/icons-material/Cancel';
 import RemoveCircleIcon from '@mui/icons-material/RemoveCircle';

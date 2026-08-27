@@ -142,7 +142,6 @@ export function NewCuasiaccidentePage() {
 
     const onSubmit = handleSubmit((data) => {
         setSubmitting(true);
-        debugger;
         data['uuid'] = generateUUIDForCuasiAccidente();
         data['user_id'] = storageConfig.userID;
         data['fecha'] = new Date().toJSON();
@@ -178,11 +177,22 @@ export function NewCuasiaccidentePage() {
 
     const syncCuasiAccidente = async (data) => {
         setOpenLoading(true);
-        await apiCuasiAccidentePost(storageConfig.serverUrl, data).then((response) => {
-            if (response.status === 200) {
-                updateSyncCuasiAccidente(data.id);
-            }
-        });
+        await apiCuasiAccidentePost(storageConfig.serverUrl, data)
+            .then(response => {
+                if (response.status === 200) {
+                    return response.json()
+                } else {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+            })
+            .then((server_data) => {
+                if (server_data.status) {
+                    updateSyncCuasiAccidente(data.uuid, server_data.id);
+                }
+            })
+            .catch((error) => {
+                console.error('Error al sincronizar el cuasi-accidente:', error);
+            });
         setTimeout(() => {
             setOpenLoading(false);
             return navigate('/');

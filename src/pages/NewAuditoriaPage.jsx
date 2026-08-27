@@ -234,12 +234,13 @@ export function NewAuditoriaPage() {
             })
             .then((server_data) => {
                 if (server_data.status) {
-                    updateSyncAuditoria(data.uuid, server_data.id);
+                    updateSyncAuditoria(data.uuid, true, server_data.id);
                 }
             })
             .catch((error) => {
-                console.log(error);
+                console.error('Error al sincronizar la auditoria:', error);
             });
+
         setTimeout(() => {
             setOpenLoading(false);
             return navigate('/');

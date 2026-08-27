@@ -1,9 +1,15 @@
-import { useState } from 'react';
-import { Box, Container, Divider, Typography, ToggleButtonGroup } from '@mui/material';
+import {useState} from 'react';
+import {
+    Box,
+    Container,
+    Divider,
+    Typography,
+    ToggleButtonGroup,
+} from '@mui/material';
 import styled from '@mui/material/styles/styled';
 import MuiToggleButton from '@mui/material/ToggleButton';
 
-export function EvaluacionPregunta({ pregunta, handleOption }) {
+export function EvaluacionPregunta({pregunta, handleOption}) {
     const [valor, setValor] = useState('');
 
     const handleValor = (event, respuesta) => {
@@ -11,7 +17,7 @@ export function EvaluacionPregunta({ pregunta, handleOption }) {
         handleOption(event, respuesta);
     };
 
-    const ToggleButton = styled(MuiToggleButton)(({ value }) => {
+    const ToggleButton = styled(MuiToggleButton)(({value}) => {
         let style;
         switch (value) {
             case 1:
@@ -60,10 +66,10 @@ export function EvaluacionPregunta({ pregunta, handleOption }) {
                         p: 2,
                     }}
                 >
-                    <Typography variant="body1" sx={{ fontWeight: "bold" }}>
+                    <Typography variant="body1" sx={{fontWeight: "bold"}}>
                         {pregunta.pregunta}
                     </Typography>
-                    <Divider />
+                    <Divider/>
                 </Container>
             )}
             {pregunta.tipo_id === 2 && (
@@ -74,7 +80,7 @@ export function EvaluacionPregunta({ pregunta, handleOption }) {
                 >
                     <Typography variant="body1">{pregunta.pregunta}</Typography>
                     {pregunta.norma_legal && (
-                        <Typography variant="body2" sx={{ fontStyle: "italic" }}>
+                        <Typography variant="body2" sx={{fontStyle: "italic"}}>
                             <b>Referencia:</b> {pregunta.norma_legal}
                         </Typography>
                     )}
@@ -94,7 +100,7 @@ export function EvaluacionPregunta({ pregunta, handleOption }) {
                         <ToggleButton value={3}>Corrección</ToggleButton>
                         <ToggleButton value={0}>N/A</ToggleButton>
                     </ToggleButtonGroup>
-                    <Divider />
+                    <Divider/>
                 </Container>
             )}
         </Box>

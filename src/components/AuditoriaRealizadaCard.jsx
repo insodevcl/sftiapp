@@ -9,7 +9,6 @@ import {
     DialogContentText,
     DialogActions,
     Card,
-    CardHeader,
     CardContent,
     CardActions,
     Button,
@@ -31,7 +30,7 @@ import {
     updateSyncAuditoria
 } from '../functions/functions';
 import {
-    apiAuditoria,
+    apiAuditoriaPost,
     apiAuditoriaServer,
 } from "../functions/api";
 
@@ -126,14 +125,14 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                     toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${response.statusText}`);
                 }
             })
-            .then((data) => {
-                if (data.status) {
+            .then((data_server) => {
+                if (data_server.status) {
                     setSync(true);
                     auditoriaRealizada.sync = true;
-                    auditoriaRealizada.server_id = data.id;
-                    updateSyncAuditoriaRealizada(auditoriaRealizada.uuid, data.id);
+                    auditoriaRealizada.server_id = data_server.id;
+                    updateSyncAuditoria(auditoriaRealizada.uuid, auditoriaRealizada.sync, auditoriaRealizada.server_id);
                 } else {
-                    toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${data.message}`);
+                    toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${data_server.message}`);
                 }
                 setSyncing(false);
             })
@@ -147,14 +146,15 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
     const checkAuditoriaRealizadaServer = () => {
         apiAuditoriaServer(auditoriaRealizada)
             .then((response) => response.json())
-            .then((data) => {
-                if (data.id) {
-                    auditoriaRealizada.server_id = data.id;
+            .then((data_server) => {
+                if (data_server.id) {
+                    auditoriaRealizada.server_id = data_server.id;
                 } else {
                     auditoriaRealizada.sync = false;
                     auditoriaRealizada.server_id = null;
+                    setSync(false);
                 }
-                updateSyncAuditoriaRealizada(auditoriaRealizada.uuid);
+                updateSyncAuditoria(auditoriaRealizada.uuid, auditoriaRealizada.sync, auditoriaRealizada.server_id);
             })
             .catch((error) => {
                 console.log(error);
@@ -162,15 +162,6 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                 setSyncing(false);
             })
     }
-
-    const updateSyncAuditoriaRealizada = (uuid) => {
-        const auditoriasRealizadas = JSON.parse(localStorage.getItem('auditoria'));
-        const index = auditoriasRealizadas.findIndex((x) => x.uuid === uuid);
-        auditoriasRealizadas[index].sync = auditoriaRealizada.sync;
-        auditoriasRealizadas[index].server_id = auditoriaRealizada.server_id;
-        localStorage.setItem('auditoria', JSON.stringify(auditoriasRealizadas));
-        setAuditoriasRealizada(auditoriasRealizadas);
-    };
 
     const deleteAuditoriaRealizada = (uuid) => {
         console.log(`Auditoria delete: ${uuid}`);

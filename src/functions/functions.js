@@ -1,21 +1,20 @@
-import { v4 as uuidv4 } from 'uuid';
+import {v4 as uuidv4} from 'uuid';
 import {
-    apiData,
-    apiSucursal,
-    apiFaena,
     apiArea,
-    apiLugar,
+    apiCargo,
     apiContratista,
-    apiTrabajador,
-    apiEvaluacion,
-    apiAuditoria,
-    apiMaquinaria,
-    apiHerramienta,
+    apiData,
     apiEquipo,
-    apiTransporte,
+    apiEvaluacion,
+    apiFaena,
+    apiHerramienta,
     apiInstalacion,
+    apiLugar,
+    apiMaquinaria,
     apiSubArea,
-    apiCargo
+    apiSucursal,
+    apiTrabajador,
+    apiTransporte
 } from './api.js';
 
 export const initializeStorage = () => {
@@ -482,13 +481,13 @@ export const getPreguntaForEvaluacionFromStorage = (evaluacion_id, pregunta_id) 
     return null;
 }
 
-export const updateSyncAuditoria = (uuid, server_id) => {
+export const updateSyncAuditoria = (uuid, sync,  server_id) => {
     const storageAuditorias = localStorage.getItem('auditoria');
     if (storageAuditorias) {
         const auditorias = JSON.parse(storageAuditorias);
         const index = auditorias.findIndex((x) => x.uuid === uuid);
         if (index !== -1) {
-            auditorias[index].sync = true;
+            auditorias[index].sync = sync;
             auditorias[index].server_id = server_id;
             localStorage.setItem('auditoria', JSON.stringify(auditorias));
         }
@@ -520,8 +519,8 @@ export const getDondeAplica = (obj) => {
     }
 };
 
-export const getCuasiAccidenteFromStorage = (id) => {
-    if (!id) return null;
+export const getCuasiAccidenteFromStorage = (uuid) => {
+    if (!uuid) return null;
     const cuasiaccidentes = JSON.parse(localStorage.getItem('cuasiaccidente')) || [];
-    return cuasiaccidentes.find((x) => x.id === parseInt(id)) || null;
+    return cuasiaccidentes.find((x) => x.uuid === uuid) || null;
 }

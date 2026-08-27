@@ -1,6 +1,6 @@
 import {getApiHeaders} from './functions';
-// const httpProtocol = 'https';
-const httpProtocol = 'http';
+const httpProtocol = 'https';
+// const httpProtocol = 'http';
 
 
 export const apiServers = () => {

@@ -1,5 +1,12 @@
 import {Link} from 'react-router-dom';
-import {Card, CardHeader, CardContent, CardActions, Button, Typography} from '@mui/material';
+import {
+    Card,
+    CardHeader,
+    CardContent,
+    CardActions,
+    Button,
+    Typography,
+} from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
 export function AuditoriaDisponibleCard({auditoria}) {

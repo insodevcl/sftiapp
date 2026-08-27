@@ -1,5 +1,16 @@
-import {useState, useEffect} from 'react';
-import {Container, TextField, Divider, InputLabel, Select, MenuItem, Autocomplete} from '@mui/material';
+import {
+    useState,
+    useEffect,
+} from 'react';
+import {
+    Container,
+    TextField,
+    Divider,
+    InputLabel,
+    Select,
+    MenuItem,
+    Autocomplete,
+} from '@mui/material';
 
 export function AuditoriaTareaCard({tarea, updateTareas, getPregunta}) {
     const [descripcion, setDescripcion] = useState('EvaluacionPregunta no encontrada');
@@ -158,6 +169,7 @@ export function AuditoriaTareaCard({tarea, updateTareas, getPregunta}) {
                 sx={{
                     mb: 2,
                 }}
+                variant="outlined"
             >
                 <MenuItem value="">Seleccione una criticidad</MenuItem>
                 {criticidades.map((criticidad) => (
