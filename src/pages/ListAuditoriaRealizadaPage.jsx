@@ -4,7 +4,10 @@ import {Box, AppBar, Toolbar, Paper, IconButton, Typography, Skeleton} from '@mu
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import {AuditoriaRealizadaCard} from '../components/AuditoriaRealizadaCard';
-import {getConfigFromStorage} from '../functions/functions';
+import {
+    getAllAuditoriaFromStorage,
+    getConfigFromStorage,
+} from '../functions/functions';
 
 export function ListAuditoriaRealizadaPage() {
     const [auditoriasRealizada, setAuditoriasRealizada] = useState(undefined);
@@ -22,9 +25,8 @@ export function ListAuditoriaRealizadaPage() {
     }, []);
 
     const searchAuditorias = () => {
-        let filteredAuditorias = JSON.parse(localStorage.getItem('auditoria')) || [];
-        filteredAuditorias = filteredAuditorias.filter(auditoria => auditoria.servidor_id === null || auditoria.servidor_id === undefined);
-        setAuditoriasRealizada(filteredAuditorias);
+        const auditorias = getAllAuditoriaFromStorage(storageConfig.empresaID);
+        setAuditoriasRealizada(auditorias);
     }
 
     return (

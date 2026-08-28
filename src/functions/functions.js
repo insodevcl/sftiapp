@@ -17,7 +17,64 @@ import {
     apiTransporte
 } from './api.js';
 
+export const migrateLegacyAuditorias = () => {
+    const legacyRaw = localStorage.getItem('auditorias');
+    if (!legacyRaw) return;
+
+    let legacy;
+    try {
+        legacy = JSON.parse(legacyRaw);
+    } catch (err) {
+        console.warn('No se pudo parsear legacy "auditorias":', err);
+        return;
+    }
+    if (!Array.isArray(legacy) || legacy.length === 0) {
+        localStorage.setItem('auditorias', JSON.stringify([]));
+        return;
+    }
+
+    let current;
+    try {
+        current = JSON.parse(localStorage.getItem('auditoria') || '[]');
+        if (!Array.isArray(current)) current = [];
+    } catch (err) {
+        current = [];
+    }
+
+    const existingUuids = new Set(
+        current.filter((a) => a && a.uuid).map((a) => a.uuid)
+    );
+
+    let migratedCount = 0;
+    for (const item of legacy) {
+        if (!item || typeof item !== 'object') continue;
+        if (Object.prototype.hasOwnProperty.call(item, 'auditoria_id')
+            && !Object.prototype.hasOwnProperty.call(item, 'evaluacion_id')) {
+            item.evaluacion_id = item.auditoria_id;
+            delete item.auditoria_id;
+        }
+        if (!item.uuid) {
+            item.uuid = uuidv4();
+        }
+        if (existingUuids.has(item.uuid)) continue;
+        if (item.sync === undefined) item.sync = false;
+        if (item.server_id === undefined) item.server_id = null;
+        current.push(item);
+        existingUuids.add(item.uuid);
+        migratedCount++;
+    }
+
+    if (migratedCount > 0) {
+        localStorage.setItem('auditoria', JSON.stringify(current));
+        console.info(`Migradas ${migratedCount} auditorias legacy a clave 'auditoria'`);
+    }
+
+    localStorage.setItem('auditorias', JSON.stringify([]));
+};
+
 export const initializeStorage = () => {
+    migrateLegacyAuditorias();
+
     if (!localStorage.getItem('config')) {
         localStorage.setItem(
             'config',
@@ -111,10 +168,6 @@ export const initializeStorage = () => {
     }
     if (!localStorage.getItem('cuasiaccidente')) {
         localStorage.setItem('cuasiaccidente', JSON.stringify([]));
-    }
-    // Versión anterior
-    if (!localStorage.getItem('auditorias')) {
-        localStorage.setItem('auditorias', JSON.stringify([]));
     }
     if (!localStorage.getItem('data')) {
         localStorage.setItem('data', JSON.stringify({}));
@@ -440,6 +493,12 @@ export const getEvaluacionFromStorage = (id) => {
     if (!id) return null;
     const evaluaciones = JSON.parse(localStorage.getItem('evaluacion')) || [];
     return evaluaciones.find((x) => x.id === parseInt(id)) || null;
+}
+
+export const getAllAuditoriaFromStorage = (empresa_id) => {
+    if (!empresa_id) return null;
+    const auditorias = JSON.parse(localStorage.getItem('auditoria') || '[]');
+    return auditorias.filter((x) => x.empresa_id === parseInt(empresa_id));
 }
 
 export const getAuditoriaFromStorage = (uuid) => {

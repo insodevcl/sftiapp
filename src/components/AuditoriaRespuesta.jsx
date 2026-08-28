@@ -11,10 +11,12 @@ import RemoveCircleIcon from '@mui/icons-material/RemoveCircle';
 import CircleIcon from '@mui/icons-material/Circle';
 
 export function AuditoriaRespuesta({pregunta, auditoria}) {
-    const respuesta = auditoria.respuestas.find((respuesta) => respuesta.pregunta_id === pregunta.id);
+    const respuestas = auditoria?.respuestas || [];
+    const respuesta = respuestas.find((x) => x && x.pregunta_id === pregunta.id);
     let icon = <CircleIcon sx={{color: "white", fontSize: "2rem"}}/>;
     let backgroundColor = '#e0e0e0';
-    switch (respuesta.respuesta) {
+    const valorRespuesta = respuesta?.respuesta;
+    switch (valorRespuesta) {
         case 1:
             icon = <CheckCircleIcon sx={{color: "white", fontSize: "2rem"}}/>;
             backgroundColor = '#8dc63f';
@@ -26,6 +28,10 @@ export function AuditoriaRespuesta({pregunta, auditoria}) {
         case 3:
             icon = <RemoveCircleIcon sx={{color: "white", fontSize: "2rem"}}/>;
             backgroundColor = '#f7941d';
+            break;
+        case 0:
+            icon = <RemoveCircleIcon sx={{color: "white", fontSize: "2rem"}}/>;
+            backgroundColor = '#9e9e9e';
             break;
         default:
             break;
@@ -93,7 +99,7 @@ export function AuditoriaRespuesta({pregunta, auditoria}) {
                                 <b>Referencia:</b> <em>{pregunta.norma_legal || "Sin referencia"}</em>
                             </Typography>
                             <Typography variant="body2" sx={{mb: 2}}>
-                                <b>Observaciones:</b> {respuesta.observaciones || "Sin observaciones"}
+                                <b>Observaciones:</b> {respuesta?.observacion || "Sin observaciones"}
                             </Typography>
                         </Container>
                     </Stack>

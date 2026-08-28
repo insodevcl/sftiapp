@@ -75,36 +75,40 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
 
     const countPreguntas = () => {
         let contador = 0;
-        evaluacion?.grupos?.map((grupo) => {
-            grupo.preguntas?.map((pregunta) => {
-                if (pregunta.tipo_id === 2) {
+        const grupos = evaluacion?.grupos || [];
+        grupos.forEach((grupo) => {
+            const preguntas = grupo?.preguntas || [];
+            preguntas.forEach((pregunta) => {
+                if (pregunta && pregunta.tipo_id === 2) {
                     contador++;
                 }
-                return null;
             });
-            return null;
         });
         setNPreguntas(contador);
     };
 
     const countRespuestasSi = () => {
-        const respuestas = auditoriaRealizada.respuestas.filter((x) => x.respuesta === 1);
-        setNRespuestasSi(respuestas.length);
+        const respuestas = auditoriaRealizada?.respuestas || [];
+        const filtered = respuestas.filter((x) => x && x.respuesta === 1);
+        setNRespuestasSi(filtered.length);
     };
 
     const countRespuestasNo = () => {
-        const respuestas = auditoriaRealizada.respuestas.filter((x) => x.respuesta === 2);
-        setNRespuestasNo(respuestas.length);
+        const respuestas = auditoriaRealizada?.respuestas || [];
+        const filtered = respuestas.filter((x) => x && x.respuesta === 2);
+        setNRespuestasNo(filtered.length);
     };
 
     const countRespuestasNC = () => {
-        const respuestas = auditoriaRealizada.respuestas.filter((x) => x.respuesta === 3);
-        setNRespuestasNC(respuestas.length);
+        const respuestas = auditoriaRealizada?.respuestas || [];
+        const filtered = respuestas.filter((x) => x && x.respuesta === 3);
+        setNRespuestasNC(filtered.length);
     };
 
     const countRespuestasNA = () => {
-        const respuestas = auditoriaRealizada.respuestas.filter((x) => x.respuesta === 0);
-        setNRespuestasNA(respuestas.length);
+        const respuestas = auditoriaRealizada?.respuestas || [];
+        const filtered = respuestas.filter((x) => x && x.respuesta === 0);
+        setNRespuestasNA(filtered.length);
     };
 
     const handleOpenDialog = () => {
@@ -174,6 +178,11 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
     };
 
     const CircularProgressWithLabel = ({label, value, maxValue, color}) => {
+        const safeValue = Number.isFinite(value) ? value : 0;
+        const safeMax = Number.isFinite(maxValue) && maxValue > 0 ? maxValue : 0;
+        const hasData = safeMax > 0;
+        const percent = hasData ? Math.round((safeValue / safeMax) * 100) : 0;
+
         return (
             <Box
                 sx={{
@@ -191,7 +200,7 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                 >
                     <CircularProgress
                         variant="determinate"
-                        value={Math.round((value / maxValue) * 100)}
+                        value={hasData ? percent : 0}
                         size={48}
                         thickness={4}
                         color={color}
@@ -209,7 +218,7 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                         }}
                     >
                         <Typography variant="caption" component="div" color="black">
-                            {`${Math.round((value / maxValue) * 100)}%`}
+                            {hasData ? `${percent}%` : '—'}
                         </Typography>
                     </Box>
                 </Box>
@@ -230,7 +239,7 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                         {label}
                     </Typography>
                     <Typography variant="caption" color="black" align="center">
-                        {value}/{maxValue}
+                        {safeValue}/{safeMax}
                     </Typography>
                 </Box>
             </Box>

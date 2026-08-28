@@ -384,7 +384,7 @@ export function ViewAuditoriaRealizadaPage() {
                             Respaldo visual
                         </Typography>
                     </Container>
-                    {auditoria.imagenes.length === 0 ? (
+                    {(!auditoria.imagenes || auditoria.imagenes.length === 0) ? (
                         <Container
                             sx={{
                                 p: 2,
@@ -403,26 +403,30 @@ export function ViewAuditoriaRealizadaPage() {
                                 px: 1,
                             }}
                         >
-                            {auditoria.imagenes.map((imagen, index) => (
-                                <ImageListItem
-                                    key={index}
-                                    sx={{
-                                        border: '1px solid #ccc',
-                                    }}
-                                >
-                                    <img
-                                        srcSet={imagen.base64}
-                                        src={imagen.base64}
-                                        alt={`Imagen ${index + 1}`}
-                                        style={{
-                                            maxWidth: '100%',
-                                            height: 'auto',
-                                            aspectRatio: '1 / 1',
-                                            objectFit: "contain",
+                            {auditoria.imagenes.map((imagen, index) => {
+                                const src = imagen?.base64 || imagen?.url;
+                                if (!src) return null;
+                                return (
+                                    <ImageListItem
+                                        key={imagen.id || index}
+                                        sx={{
+                                            border: '1px solid #ccc',
                                         }}
-                                    />
-                                </ImageListItem>
-                            ))}
+                                    >
+                                        <img
+                                            srcSet={src}
+                                            src={src}
+                                            alt={`Imagen ${index + 1}`}
+                                            style={{
+                                                maxWidth: '100%',
+                                                height: 'auto',
+                                                aspectRatio: '1 / 1',
+                                                objectFit: "contain",
+                                            }}
+                                        />
+                                    </ImageListItem>
+                                );
+                            })}
                         </ImageList>
                     )}
                 </Paper>
