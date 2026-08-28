@@ -56,7 +56,8 @@ import {apiCuasiAccidentePost} from '../functions/api';
 
 export function NewCuasiaccidentePage() {
     const {id} = useParams();
-    const realizador = getRealizadorFromConfig();
+    const [realizador, setRealizador] = useState(null);
+    const [storageConfig, setStorageConfig] = useState(null);
     const [dondeAplica, setDondeAplica] = useState(1);
     const [criticidades, setCriticidades] = useState([]);
     const [sucursales, setSucursales] = useState([]);
@@ -76,7 +77,6 @@ export function NewCuasiaccidentePage() {
     const [openDialog, setOpenDialog] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const navigate = useNavigate();
-    const storageConfig = getConfigFromStorage();
     const {
         register,
         handleSubmit,
@@ -105,6 +105,10 @@ export function NewCuasiaccidentePage() {
     useEffect(() => {
         document.title = 'Nuevo Cuasi-accidente';
         // window.scrollTo(0, 0);
+        const real = getRealizadorFromConfig();
+        setRealizador(real);
+        const cfg = getConfigFromStorage();
+        setStorageConfig(cfg);
         const storageSucursales = JSON.parse(localStorage.getItem('sucursal'));
         setSucursales(storageSucursales);
         const storageFaenas = JSON.parse(localStorage.getItem('faena'));
@@ -265,6 +269,14 @@ export function NewCuasiaccidentePage() {
             setTareas([...tareas]);
         }
     };
+
+    if (!storageConfig || !realizador) {
+        return (
+            <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh'}}>
+                <CircularProgress color="inherit"/>
+            </Box>
+        );
+    }
 
     return (
         <>
