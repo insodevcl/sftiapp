@@ -501,6 +501,12 @@ export const getAllAuditoriaFromStorage = (empresa_id) => {
     return auditorias.filter((x) => x.empresa_id === parseInt(empresa_id));
 }
 
+export const getAllCuasiAccidenteFromStorage = (empresa_id) => {
+    if (!empresa_id) return null;
+    const cuasiaccidentes = JSON.parse(localStorage.getItem('cuasiaccidente') || '[]');
+    return cuasiaccidentes.filter((x) => x.empresa_id === parseInt(empresa_id));
+}
+
 export const getAuditoriaFromStorage = (uuid) => {
     if (!uuid) return null;
     const auditorias = JSON.parse(localStorage.getItem('auditoria')) || [];
@@ -540,27 +546,27 @@ export const getPreguntaForEvaluacionFromStorage = (evaluacion_id, pregunta_id) 
     return null;
 }
 
-export const updateSyncAuditoria = (uuid, sync,  server_id) => {
+export const updateSyncAuditoria = (uuid, sync, server_id) => {
     const storageAuditorias = localStorage.getItem('auditoria');
     if (storageAuditorias) {
         const auditorias = JSON.parse(storageAuditorias);
         const index = auditorias.findIndex((x) => x.uuid === uuid);
         if (index !== -1) {
             auditorias[index].sync = sync;
-            auditorias[index].server_id = server_id;
+            if (server_id !== undefined) auditorias[index].server_id = server_id;
             localStorage.setItem('auditoria', JSON.stringify(auditorias));
         }
     }
 };
 
-export const updateSyncCuasiAccidente = (id) => {
-    debugger;
+export const updateSyncCuasiAccidente = (uuid, sync, server_id) => {
     const storageCuasiAccidentes = localStorage.getItem('cuasiaccidente');
     if (storageCuasiAccidentes) {
         const cuasiaccidentes = JSON.parse(storageCuasiAccidentes);
-        const index = cuasiaccidentes.findIndex((x) => x.id === parseInt(id));
+        const index = cuasiaccidentes.findIndex((x) => x.uuid === uuid);
         if (index !== -1) {
-            cuasiaccidentes[index].sync = true;
+            cuasiaccidentes[index].sync = sync;
+            if (server_id !== undefined) cuasiaccidentes[index].server_id = server_id;
             localStorage.setItem('cuasiaccidente', JSON.stringify(cuasiaccidentes));
         }
     }
