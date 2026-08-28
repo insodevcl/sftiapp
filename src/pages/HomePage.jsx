@@ -434,22 +434,22 @@ export function HomePage() {
                             <Container
                                 sx={{
                                     p: 2,
-                                    backgroundColor: 'primary.main',
+                                    backgroundColor: 'secondary.main',
                                     borderBottomLeftRadius: 4,
                                     borderBottomRightRadius: 4,
                                 }}
                             >
                                 <Typography
-                                    variant="body1"
-                                    align="center"
-                                    color="white"
+                                    variant='body1'
+                                    align='center'
+                                    color='secondary.contrastText'
                                 >
                                     Auditorias
                                 </Typography>
                                 <Typography
-                                    variant="body1"
-                                    align="center"
-                                    color="white"
+                                    variant='body1'
+                                    align='center'
+                                    color='secondary.contrastText'
                                 >
                                     realizadas
                                 </Typography>
@@ -471,7 +471,7 @@ export function HomePage() {
                             <Container
                                 sx={{
                                     p: 2,
-                                    backgroundColor: 'primary.main',
+                                    backgroundColor: 'secondary.main',
                                     borderBottomLeftRadius: 4,
                                     borderBottomRightRadius: 4,
                                 }}
@@ -479,14 +479,14 @@ export function HomePage() {
                                 <Typography
                                     variant="body1"
                                     align="center"
-                                    color="white"
+                                    color="secondary.contrastText"
                                 >
-                                    Cuasiaccidentes
+                                    Cuasi-accidentes
                                 </Typography>
                                 <Typography
                                     variant="body1"
                                     align="center"
-                                    color="white"
+                                    color="secondary.contrastText"
                                 >
                                     realizados
                                 </Typography>

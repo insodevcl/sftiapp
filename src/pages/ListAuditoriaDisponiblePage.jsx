@@ -66,9 +66,9 @@ export function ListAuditoriaDisponiblePage() {
                     <Paper
                         elevation={3}
                         sx={{
-                            width: "90%",
+                            width: '90%',
                             p: 2,
-                            textAlign: "center",
+                            textAlign: 'center',
                         }}
                     >
                         <Skeleton
@@ -78,8 +78,8 @@ export function ListAuditoriaDisponiblePage() {
                         <Skeleton width="40%"/>
                         <Box
                             sx={{
-                                display: "flex",
-                                justifyContent: "end",
+                                display: 'flex',
+                                justifyContent: 'end',
                                 pt: 2,
                             }}
                         >
@@ -95,10 +95,10 @@ export function ListAuditoriaDisponiblePage() {
                         <Paper
                             elevation={3}
                             sx={{
-                                width: "98%",
+                                width: '98%',
                                 pt: 2,
                                 pb: 2,
-                                textAlign: "center",
+                                textAlign: 'center',
                             }}
                         >
                             <SpeakerNotesOffIcon sx={{fontSize: 64}}/>

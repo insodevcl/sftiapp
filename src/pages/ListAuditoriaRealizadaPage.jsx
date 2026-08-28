@@ -35,7 +35,7 @@ export function ListAuditoriaRealizadaPage() {
                 <Toolbar
                     variant="dense"
                     sx={{
-                        backgroundColor: "background.primary",
+                        backgroundColor: 'background.primary',
                     }}
                 >
                     <IconButton
@@ -55,23 +55,23 @@ export function ListAuditoriaRealizadaPage() {
             </AppBar>
             <Box
                 sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "start",
-                    alignItems: "center",
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'start',
+                    alignItems: 'center',
                     pt: 8,
                     px: 1,
                     pb: 2,
-                    backgroundColor: "background.main",
+                    backgroundColor: 'background.main',
                 }}
             >
                 {!auditoriasRealizada ? (
                     <Paper
                         elevation={3}
                         sx={{
-                            width: "90%",
+                            width: '90%',
                             p: 2,
-                            textAlign: "center",
+                            textAlign: 'center',
                         }}
                     >
                         <Skeleton
@@ -81,8 +81,8 @@ export function ListAuditoriaRealizadaPage() {
                         <Skeleton width="40%"/>
                         <Box
                             sx={{
-                                display: "flex",
-                                justifyContent: "end",
+                                display: 'flex',
+                                justifyContent: 'end',
                                 pt: 2,
                             }}
                         >
@@ -98,12 +98,12 @@ export function ListAuditoriaRealizadaPage() {
                         <Paper
                             elevation={3}
                             sx={{
-                                textAlign: "center",
+                                textAlign: 'center',
                                 p: 2,
                             }}
                         >
                             <AssignmentTurnedInIcon sx={{fontSize: 64}}/>
-                            <Typography variant="h6" sx={{color: "black"}}>
+                            <Typography variant="h6" sx={{color: 'black'}}>
                                 Sin auditorias realizadas.
                             </Typography>
                         </Paper>

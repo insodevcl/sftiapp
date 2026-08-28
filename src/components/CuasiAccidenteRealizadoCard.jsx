@@ -6,7 +6,7 @@ import {
     Button,
     Card,
     CardActions,
-    CardContent,
+    CardContent, CardHeader,
     CircularProgress,
     Dialog,
     DialogActions,
@@ -23,7 +23,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import {getConfigFromStorage, getDondeAplica, stringToLocalDateTime, updateSyncCuasiAccidente} from '../functions/functions';
 import {apiCuasiAccidentePost} from '../functions/api';
 
-export function CuasiAccidenteCard({cuasiAccidente, setCuasiAccidentes}) {
+export function CuasiAccidenteRealizadoCard({cuasiAccidente, setCuasiAccidentes}) {
     const storageConfig = getConfigFromStorage();
     const [isLoading, setIsLoading] = useState(true);
     const [openDialog, setOpenDialog] = useState(false);
@@ -97,13 +97,18 @@ export function CuasiAccidenteCard({cuasiAccidente, setCuasiAccidentes}) {
                     <Paper
                         elevation={3}
                         sx={{
-                            display: "flex", justifyContent: "center", alignItems: "center", mb: 2, p: 1, width: "95%",
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            mb: 2,
+                            p: 1,
+                            width: '95%',
                         }}
                     >
                         <Alert
                             severity="info"
                             icon={<CircularProgress color="inherit" size={24}/>}
-                            sx={{width: "100%"}}
+                            sx={{width: '100%'}}
                         >
                             Cargando...
                         </Alert>
@@ -141,9 +146,18 @@ export function CuasiAccidenteCard({cuasiAccidente, setCuasiAccidentes}) {
                                 raised={true}
                                 elevation={3}
                                 sx={{
-                                    mb: 2, width: "98%", overflow: "visible",
+                                    mb: 2,
+                                    width: '95dvw',
+                                    overflow: 'visible',
                                 }}
                             >
+                                <CardHeader
+                                    title={`ID: ${cuasiAccidente.uuid}`}
+                                    sx={{
+                                        py: 1,
+                                        backgroundColor: 'background.secondary',
+                                    }}
+                                />
                                 <CardContent sx={{py: 1}}>
                                     <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
                                         <b>Fecha de realización: </b>
@@ -152,10 +166,6 @@ export function CuasiAccidenteCard({cuasiAccidente, setCuasiAccidentes}) {
                                     <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
                                         <b>Realizada por: </b>
                                         {cuasiAccidente.realizador}
-                                    </Typography>
-                                    <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
-                                        <b>ID: </b>
-                                        {cuasiAccidente.uuid}
                                     </Typography>
                                     <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
                                         <b>Fecha/Hora de ocurrencia: </b>
@@ -180,7 +190,9 @@ export function CuasiAccidenteCard({cuasiAccidente, setCuasiAccidentes}) {
                                 </CardContent>
                                 <CardActions
                                     sx={{
-                                        display: "flex", justifyContent: "space-around",
+                                        display: 'flex',
+                                        justifyContent: 'space-around',
+                                        backgroundColor: 'light.main',
                                     }}
                                 >
                                     {!sync && (<Button
@@ -219,7 +231,7 @@ export function CuasiAccidenteCard({cuasiAccidente, setCuasiAccidentes}) {
                                             alt="Ver"
                                             startIcon={<VisibilityIcon/>}
                                             sx={{
-                                                backgroundColor: "#59185E",
+                                                backgroundColor: 'primary.main',
                                             }}
                                         >
                                             Ver
@@ -231,7 +243,11 @@ export function CuasiAccidenteCard({cuasiAccidente, setCuasiAccidentes}) {
                             <Paper
                                 elevation={3}
                                 sx={{
-                                    display: "flex", justifyContent: "center", alignItems: "center", mb: 2, p: 1,
+                                    display: 'flex',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                    mb: 2,
+                                    p: 1,
                                 }}
                             >
                                 <Alert severity="warning">

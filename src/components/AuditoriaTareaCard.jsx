@@ -71,7 +71,7 @@ export function AuditoriaTareaCard({tarea, updateTareas, getPregunta}) {
             data-id={tarea.pregunta_id}
             sx={{
                 p: 2,
-                backgroundColor: "white",
+                backgroundColor: 'white',
                 borderRadius: 2,
             }}
         >
@@ -178,7 +178,7 @@ export function AuditoriaTareaCard({tarea, updateTareas, getPregunta}) {
                         key={criticidad.id}
                         divider={true}
                         sx={{
-                            whiteSpace: "normal",
+                            whiteSpace: 'normal',
                         }}
                     >
                         {criticidad.nivel}

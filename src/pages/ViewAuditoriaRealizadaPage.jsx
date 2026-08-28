@@ -136,22 +136,22 @@ export function ViewAuditoriaRealizadaPage() {
                         width: '100%',
                         backgroundColor: 'white',
                         mb: 2,
+                        borderTopLeftRadius: 4,
+                        borderTopRightRadius: 4,
                     }}
                 >
                     <Container
                         sx={{
                             textAlign: 'center',
                             p: 2,
-                            backgroundColor: 'background.primary',
-                            borderTopLeftRadius: 4,
-                            borderTopRightRadius: 4,
+                            backgroundColor: 'secondary.main',
                         }}
                     >
                         <Typography
                             variant="h6"
                             component="div"
                             sx={{
-                                color: 'white'
+                                color: 'secondary.contrastText'
                             }}
                         >
                             Antecedentes de la auditoría
@@ -203,6 +203,7 @@ export function ViewAuditoriaRealizadaPage() {
                             sx={{
                                 textAlign: 'center',
                                 mb: 2,
+                                backgroundColor: 'secondary.main',
                             }}
                         >
                             Simbología
@@ -283,18 +284,22 @@ export function ViewAuditoriaRealizadaPage() {
                             width: '100%',
                             backgroundColor: 'white',
                             mb: 2,
+                            borderTopLeftRadius: 4,
+                            borderTopRightRadius: 4,
                         }}
                     >
                         <Container
                             sx={{
                                 textAlign: 'center',
                                 p: 2,
-                                backgroundColor: 'background.primary',
-                                borderTopLeftRadius: 4,
-                                borderTopRightRadius: 4,
+                                backgroundColor: 'secondary.main',
                             }}
                         >
-                            <Typography variant="h6" component="div" sx={{color: 'white'}}>
+                            <Typography
+                                variant="h6"
+                                component="div"
+                                sx={{color: 'secondary.contrastText'}}
+                            >
                                 {grupo.nombre}
                             </Typography>
                         </Container>
@@ -313,22 +318,22 @@ export function ViewAuditoriaRealizadaPage() {
                         width: '100%',
                         backgroundColor: 'white',
                         mb: 2,
+                        borderTopLeftRadius: 4,
+                        borderTopRightRadius: 4,
                     }}
                 >
                     <Container
                         sx={{
                             textAlign: 'center',
                             p: 2,
-                            backgroundColor: 'background.primary',
-                            borderTopLeftRadius: 4,
-                            borderTopRightRadius: 4,
+                            backgroundColor: 'secondary.main',
                         }}
                     >
                         <Typography
                             variant="h6"
                             component="div"
                             sx={{
-                                color: 'white'
+                                color: 'secondary.contrastText'
                             }}
                         >
                             Observaciones
@@ -341,7 +346,11 @@ export function ViewAuditoriaRealizadaPage() {
                                 p: 2,
                             }}
                         >
-                            <Typography variant="body1" component="div" sx={{color: 'black'}}>
+                            <Typography
+                                variant="body1"
+                                component="div"
+                                sx={{color: 'black'}}
+                            >
                                 No se registraron observaciones
                             </Typography>
                         </Container>
@@ -351,7 +360,11 @@ export function ViewAuditoriaRealizadaPage() {
                                 p: 2,
                             }}
                         >
-                            <Typography variant="body1" component="div" sx={{color: 'black'}}>
+                            <Typography
+                                variant="body1"
+                                component="div"
+                                sx={{color: 'black'}}
+                            >
                                 {auditoria.observaciones}
                             </Typography>
                         </Container>
@@ -363,22 +376,22 @@ export function ViewAuditoriaRealizadaPage() {
                         width: '100%',
                         backgroundColor: 'white',
                         mb: 2,
+                        borderTopLeftRadius: 4,
+                        borderTopRightRadius: 4,
                     }}
                 >
                     <Container
                         sx={{
                             textAlign: 'center',
                             p: 2,
-                            backgroundColor: 'background.primary',
-                            borderTopLeftRadius: 4,
-                            borderTopRightRadius: 4,
+                            backgroundColor: 'secondary.main',
                         }}
                     >
                         <Typography
                             variant="h6"
                             component="div"
                             sx={{
-                                color: 'white'
+                                color: 'secondary.contrastText'
                             }}
                         >
                             Respaldo visual
@@ -390,7 +403,10 @@ export function ViewAuditoriaRealizadaPage() {
                                 p: 2,
                             }}
                         >
-                            <Typography variant="body1" component="div" sx={{color: 'black'}}>
+                            <Typography
+                                variant="body1"
+                                component="div"
+                                sx={{color: 'black'}}>
                                 No se registraron imágenes
                             </Typography>
                         </Container>
@@ -436,18 +452,21 @@ export function ViewAuditoriaRealizadaPage() {
                         width: '100%',
                         backgroundColor: 'white',
                         mb: 2,
+                        borderTopLeftRadius: 4,
+                        borderTopRightRadius: 4,
                     }}
                 >
                     <Container
                         sx={{
                             textAlign: 'center',
                             p: 2,
-                            backgroundColor: 'background.primary',
-                            borderTopLeftRadius: 4,
-                            borderTopRightRadius: 4,
+                            backgroundColor: 'secondary.main',
                         }}
                     >
-                        <Typography variant="h6" component="div" sx={{color: 'white'}}>
+                        <Typography
+                            variant="h6"
+                            component="div"
+                            sx={{color: 'secondary.contrastText'}}>
                             Asignación de tareas
                         </Typography>
                     </Container>
@@ -458,7 +477,10 @@ export function ViewAuditoriaRealizadaPage() {
                                 p: 2,
                             }}
                         >
-                            <Typography variant="body1" component="div" sx={{color: 'black'}}>
+                            <Typography
+                                variant="body1"
+                                component="div"
+                                sx={{color: 'black'}}>
                                 No se registraron tareas
                             </Typography>
                         </Container>

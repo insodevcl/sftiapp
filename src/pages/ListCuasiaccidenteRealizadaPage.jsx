@@ -3,7 +3,7 @@ import {Link, useNavigate} from 'react-router-dom';
 import {Box, AppBar, Toolbar, Paper, IconButton, Typography, Skeleton, Button} from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
-import {CuasiAccidenteCard} from '../components/CuasiAccidenteCard';
+import {CuasiAccidenteRealizadoCard} from '../components/CuasiAccidenteRealizadoCard';
 import {getAllCuasiAccidenteFromStorage, getConfigFromStorage} from '../functions/functions';
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 
@@ -33,7 +33,7 @@ export function ListCuasiAccidentePage() {
                 <Toolbar
                     variant="dense"
                     sx={{
-                        backgroundColor: "background.primary",
+                        backgroundColor: 'background.primary',
                     }}
                 >
                     <IconButton
@@ -53,19 +53,24 @@ export function ListCuasiAccidentePage() {
             </AppBar>
             <Box
                 sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "start",
-                    alignItems: "center",
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'start',
+                    alignItems: 'center',
                     pt: 6,
                     pb: 2,
-                    backgroundColor: "background.main",
+                    backgroundColor: 'background.main',
                 }}
             >
                 <Paper
                     elevation={3}
                     sx={{
-                        display: "flex", justifyContent: "center", alignItems: "center", mb: 2, p: 1, width: "95%",
+                        display: 'flex',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        mb: 2,
+                        p: 1,
+                        width: '95%',
                     }}
                 >
                     <Link to={`/cuasiaccidente/crea/`}>
@@ -75,7 +80,7 @@ export function ListCuasiAccidentePage() {
                             alt="Nuevo cuasi-accidente"
                             startIcon={<AddCircleIcon/>}
                             sx={{
-                                backgroundColor: "#59185E",
+                                backgroundColor: 'primary.main',
                             }}
                         >
                             Nuevo cuasi-accidente
@@ -86,9 +91,9 @@ export function ListCuasiAccidentePage() {
                     <Paper
                         elevation={3}
                         sx={{
-                            width: "90%",
+                            width: '90%',
                             p: 2,
-                            textAlign: "center",
+                            textAlign: 'center',
                         }}
                     >
                         <Skeleton
@@ -98,8 +103,8 @@ export function ListCuasiAccidentePage() {
                         <Skeleton width="40%"/>
                         <Box
                             sx={{
-                                display: "flex",
-                                justifyContent: "end",
+                                display: 'flex',
+                                justifyContent: 'end',
                                 pt: 2,
                             }}
                         >
@@ -115,18 +120,18 @@ export function ListCuasiAccidentePage() {
                         <Paper
                             elevation={3}
                             sx={{
-                                textAlign: "center",
+                                textAlign: 'center',
                                 p: 2,
                             }}
                         >
                             <AssignmentTurnedInIcon sx={{fontSize: 64}}/>
-                            <Typography variant="h6" sx={{color: "black"}}>
+                            <Typography variant="h6" sx={{color: 'black'}}>
                                 Sin cuasi-accidente realizados.
                             </Typography>
                         </Paper>
                     ) : (
                         [...cuasiAccidentes].reverse().map((cuasiAccidente) => (
-                            <CuasiAccidenteCard
+                            <CuasiAccidenteRealizadoCard
                                 key={cuasiAccidente.uuid}
                                 cuasiAccidente={cuasiAccidente}
                                 setCuasiAccidentes={setCuasiAccidentes}

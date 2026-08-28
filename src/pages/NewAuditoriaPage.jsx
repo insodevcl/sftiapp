@@ -378,7 +378,7 @@ export function NewAuditoriaPage() {
                 sx={{
                     mb: 2,
                     p: 2,
-                    backgroundColor: "white",
+                    backgroundColor: 'white',
                     borderBottomLeftRadius: 2,
                     borderBottomRightRadius: 2,
                 }}
@@ -409,7 +409,12 @@ export function NewAuditoriaPage() {
 
     if (!evaluacion || !storageConfig || !realizador) {
         return (
-            <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh'}}>
+            <Box sx={{
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                minHeight: '100vh'
+            }}>
                 <CircularProgress color="inherit"/>
             </Box>
         );
@@ -422,7 +427,7 @@ export function NewAuditoriaPage() {
                     <Toolbar
                         variant="dense"
                         sx={{
-                            backgroundColor: "background.primary",
+                            backgroundColor: 'background.primary',
                         }}
                     >
                         <IconButton
@@ -474,13 +479,13 @@ export function NewAuditoriaPage() {
                 </Dialog>
                 <Box
                     sx={{
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "start",
-                        alignItems: "center",
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'start',
+                        alignItems: 'center',
                         py: 8,
                         px: 2,
-                        backgroundColor: "background.main",
+                        backgroundColor: 'background.main',
                     }}
                 >
                     <form onSubmit={onSubmit}
@@ -489,15 +494,15 @@ export function NewAuditoriaPage() {
                             elevation={3}
                             sx={{
                                 width: '100%',
-                                backgroundColor: "white",
+                                backgroundColor: 'white',
                                 mb: 2,
                             }}
                         >
                             <Container
                                 sx={{
-                                    textAlign: "center",
+                                    textAlign: 'center',
                                     p: 2,
-                                    backgroundColor: "background.primary",
+                                    backgroundColor: 'secondary.main',
                                     borderTopLeftRadius: 4,
                                     borderTopRightRadius: 4,
                                 }}
@@ -506,7 +511,7 @@ export function NewAuditoriaPage() {
                                     variant="h6"
                                     component="div"
                                     sx={{
-                                        color: "white"
+                                        color: 'secondary.contrastText'
                                     }}
                                 >
                                     {evaluacion.descripcion}
@@ -899,15 +904,15 @@ export function NewAuditoriaPage() {
                                 elevation={3}
                                 sx={{
                                     width: '100%',
-                                    backgroundColor: "white",
+                                    backgroundColor: 'white',
                                     mb: 2,
                                 }}
                             >
                                 <Container
                                     sx={{
-                                        textAlign: "center",
+                                        textAlign: 'center',
                                         p: 2,
-                                        backgroundColor: "background.primary",
+                                        backgroundColor: 'secondary.main',
                                         borderTopLeftRadius: 4,
                                         borderTopRightRadius: 4,
                                     }}
@@ -916,7 +921,7 @@ export function NewAuditoriaPage() {
                                         variant="h6"
                                         component="div"
                                         sx={{
-                                            color: "white"
+                                            color: 'secondary.contrastText'
                                         }}
                                     >{grupo.nombre}</Typography>
                                 </Container>
@@ -933,20 +938,25 @@ export function NewAuditoriaPage() {
                             elevation={3}
                             sx={{
                                 width: '100%',
-                                backgroundColor: "white",
+                                backgroundColor: 'white',
                                 mb: 2,
                             }}
                         >
                             <Container
                                 sx={{
-                                    textAlign: "center",
+                                    textAlign: 'center',
                                     p: 2,
-                                    backgroundColor: "background.primary",
+                                    backgroundColor: 'secondary.main',
                                     borderTopLeftRadius: 4,
                                     borderTopRightRadius: 4,
                                 }}
                             >
-                                <Typography variant="h6" component="div" sx={{color: "white"}}>
+                                <Typography
+                                    variant="h6"
+                                    component="div"
+                                    sx={{
+                                        color: 'secondary.contrastText'
+                                }}>
                                     Observaciones
                                 </Typography>
                             </Container>
@@ -968,26 +978,31 @@ export function NewAuditoriaPage() {
                             elevation={3}
                             sx={{
                                 width: '100%',
-                                backgroundColor: "white",
+                                backgroundColor: 'white',
                                 mb: 2
                             }}
                         >
                             <Container
                                 sx={{
-                                    textAlign: "center",
+                                    textAlign: 'center',
                                     p: 2,
-                                    backgroundColor: "background.primary",
+                                    backgroundColor: 'secondary.main',
                                     borderTopLeftRadius: 4,
                                     borderTopRightRadius: 4,
                                 }}
                             >
-                                <Typography variant="h6" component="div" sx={{color: "white"}}>
+                                <Typography
+                                    variant="h6"
+                                    component="div"
+                                    sx={{
+                                        color: 'secondary.contrastText'
+                                }}>
                                     Respaldo visual
                                 </Typography>
                             </Container>
                             <Container
                                 sx={{
-                                    textAlign: "center",
+                                    textAlign: 'center',
                                     p: 2,
                                 }}
                             >
@@ -1020,8 +1035,8 @@ export function NewAuditoriaPage() {
                             <Divider/>
                             <Container
                                 sx={{
-                                    display: "grid",
-                                    gridTemplateColumns: "repeat(2, 1fr)",
+                                    display: 'grid',
+                                    gridTemplateColumns: 'repeat(2, 1fr)',
                                     gap: 1,
                                     p: 1,
                                     mb: 2,
@@ -1031,8 +1046,8 @@ export function NewAuditoriaPage() {
                                     <Box
                                         key={index}
                                         sx={{
-                                            position: "relative",
-                                            border: "1px solid #ccc",
+                                            position: 'relative',
+                                            border: '1px solid #ccc',
                                         }}
                                     >
                                         <img
@@ -1051,11 +1066,11 @@ export function NewAuditoriaPage() {
                                                 );
                                             }}
                                             sx={{
-                                                position: "absolute",
+                                                position: 'absolute',
                                                 top: 0,
                                                 right: 0,
-                                                color: "white",
-                                                backgroundColor: "rgba(0,0,0,0.5)",
+                                                color: 'white',
+                                                backgroundColor: 'rgba(0,0,0,0.5)',
                                             }}
                                         >
                                             <DeleteIcon/>
@@ -1068,31 +1083,36 @@ export function NewAuditoriaPage() {
                             elevation={3}
                             sx={{
                                 width: '100%',
-                                backgroundColor: "white",
+                                backgroundColor: 'white',
                                 mb: 2,
                             }}
                         >
                             <Container
                                 sx={{
-                                    textAlign: "center",
+                                    textAlign: 'center',
                                     p: 2,
-                                    backgroundColor: "background.primary",
+                                    backgroundColor: 'secondary.main',
                                     borderTopLeftRadius: 4,
                                     borderTopRightRadius: 4,
                                 }}
                             >
-                                <Typography variant="h6" component="div" sx={{color: "white"}}>
+                                <Typography
+                                    variant="h6"
+                                    component="div"
+                                    sx={{
+                                        color: 'secondary.contrastText'
+                                }}>
                                     Observaciones por pregunta
                                 </Typography>
                             </Container>
                             {respuestas.filter((x) => x.respuesta !== 1).length === 0 ? (
                                 <Container
                                     sx={{
-                                        textAlign: "center",
+                                        textAlign: 'center',
                                         p: 2,
                                     }}
                                 >
-                                    <Typography variant="body1" component="div" sx={{color: "black"}}>
+                                    <Typography variant="body1" component="div" sx={{color: 'black'}}>
                                         No se registran observaciones
                                     </Typography>
                                 </Container>
@@ -1108,15 +1128,15 @@ export function NewAuditoriaPage() {
                             elevation={3}
                             sx={{
                                 width: '100%',
-                                backgroundColor: "white",
+                                backgroundColor: 'white',
                                 mb: 2,
                             }}
                         >
                             <Container
                                 sx={{
-                                    textAlign: "center",
+                                    textAlign: 'center',
                                     p: 2,
-                                    backgroundColor: "background.primary",
+                                    backgroundColor: 'secondary.main',
                                     borderTopLeftRadius: 4,
                                     borderTopRightRadius: 4,
                                 }}
@@ -1125,7 +1145,7 @@ export function NewAuditoriaPage() {
                                     variant="h6"
                                     component="div"
                                     sx={{
-                                        color: "white"
+                                        color: 'secondary.contrastText'
                                     }}
                                 >
                                     Asignación de tareas
@@ -1134,7 +1154,7 @@ export function NewAuditoriaPage() {
                             {tareas.length === 0 ? (
                                 <Container
                                     sx={{
-                                        textAlign: "center",
+                                        textAlign: 'center',
                                         p: 2,
                                     }}
                                 >
@@ -1142,7 +1162,7 @@ export function NewAuditoriaPage() {
                                         variant="body1"
                                         component="div"
                                         sx={{
-                                            color: "black"
+                                            color: 'black'
                                         }}
                                     >
                                         No se registran tareas
@@ -1164,9 +1184,9 @@ export function NewAuditoriaPage() {
                         <Divider/>
                         <Box
                             sx={{
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
                             }}
                         >
                             <ButtonGroup
@@ -1203,7 +1223,7 @@ export function NewAuditoriaPage() {
             <Backdrop
                 open={openLoading}
                 sx={{
-                    color: "white",
+                    color: 'white',
                     zIndex: (theme) => theme.zIndex.drawer + 1,
                 }}
             >

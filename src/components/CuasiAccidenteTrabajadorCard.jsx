@@ -153,7 +153,12 @@ export function CuasiAccidenteTrabajadorCard({id, updateTrabajadores, removeTrab
                     }}
                 ></TextField>
             )}
-            <Container sx={{display: 'flex', justifyContent: 'center', alignItems: 'center', my: 2}}>
+            <Container sx={{
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                my: 2
+            }}>
                 <Button
                     size="large"
                     variant="contained"

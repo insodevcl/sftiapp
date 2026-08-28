@@ -272,7 +272,12 @@ export function NewCuasiaccidentePage() {
 
     if (!storageConfig || !realizador) {
         return (
-            <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh'}}>
+            <Box sx={{
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                minHeight: '100vh'
+            }}>
                 <CircularProgress color="inherit"/>
             </Box>
         );
@@ -285,7 +290,7 @@ export function NewCuasiaccidentePage() {
                     <Toolbar
                         variant="dense"
                         sx={{
-                            backgroundColor: "background.primary",
+                            backgroundColor: 'background.primary',
                         }}
                     >
                         <IconButton
@@ -338,13 +343,13 @@ export function NewCuasiaccidentePage() {
                 </Dialog>
                 <Box
                     sx={{
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "start",
-                        alignItems: "center",
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'start',
+                        alignItems: 'center',
                         py: 8,
                         px: 2,
-                        backgroundColor: "background.main",
+                        backgroundColor: 'background.main',
                     }}
                 >
                     <form onSubmit={onSubmit}
@@ -353,7 +358,7 @@ export function NewCuasiaccidentePage() {
                             elevation={3}
                             sx={{
                                 width: '100%',
-                                backgroundColor: "white",
+                                backgroundColor: 'white',
                                 mb: 2,
                             }}
                         >
@@ -586,15 +591,15 @@ export function NewCuasiaccidentePage() {
                             elevation={3}
                             sx={{
                                 width: '100%',
-                                backgroundColor: "white",
+                                backgroundColor: 'white',
                                 mb: 2,
                             }}
                         >
                             <Container
                                 sx={{
-                                    textAlign: "center",
+                                    textAlign: 'center',
                                     p: 2,
-                                    backgroundColor: "background.primary",
+                                    backgroundColor: 'secondary.main',
                                     borderTopLeftRadius: 4,
                                     borderTopRightRadius: 4,
                                 }}
@@ -603,13 +608,18 @@ export function NewCuasiaccidentePage() {
                                     variant="h6"
                                     component="div"
                                     sx={{
-                                        color: "white"
+                                        color: 'secondary.contrastText'
                                     }}
                                 >
                                     Trabajadores involucrados ({trabajadores.length})
                                 </Typography>
                             </Container>
-                            <Container sx={{display: 'flex', justifyContent: 'center', alignItems: 'center', my: 2}}>
+                            <Container sx={{
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                my: 2
+                            }}>
                                 <Button
                                     size={"small"}
                                     variant={"contained"}
@@ -633,15 +643,15 @@ export function NewCuasiaccidentePage() {
                             elevation={3}
                             sx={{
                                 width: '100%',
-                                backgroundColor: "white",
+                                backgroundColor: 'white',
                                 mb: 2,
                             }}
                         >
                             <Container
                                 sx={{
-                                    textAlign: "center",
+                                    textAlign: 'center',
                                     p: 2,
-                                    backgroundColor: "background.primary",
+                                    backgroundColor: 'secondary.main',
                                     borderTopLeftRadius: 4,
                                     borderTopRightRadius: 4,
                                 }}
@@ -650,7 +660,7 @@ export function NewCuasiaccidentePage() {
                                     variant="h6"
                                     component="div"
                                     sx={{
-                                        color: "white"
+                                        color: 'secondary.contrastText'
                                     }}
                                 >
                                     Elementos involucrados
@@ -764,15 +774,15 @@ export function NewCuasiaccidentePage() {
                             elevation={3}
                             sx={{
                                 width: '100%',
-                                backgroundColor: "white",
+                                backgroundColor: 'white',
                                 mb: 2,
                             }}
                         >
                             <Container
                                 sx={{
-                                    textAlign: "center",
+                                    textAlign: 'center',
                                     p: 2,
-                                    backgroundColor: "background.primary",
+                                    backgroundColor: 'secondary.main',
                                     borderTopLeftRadius: 4,
                                     borderTopRightRadius: 4,
                                 }}
@@ -781,7 +791,7 @@ export function NewCuasiaccidentePage() {
                                     variant="h6"
                                     component="div"
                                     sx={{
-                                        color: "white"
+                                        color: 'secondary.contrastText'
                                     }}
                                 >
                                     Asignación de tareas
@@ -790,7 +800,7 @@ export function NewCuasiaccidentePage() {
                             {tareas.length === 0 ? (
                                 <Container
                                     sx={{
-                                        textAlign: "center",
+                                        textAlign: 'center',
                                         p: 2,
                                     }}
                                 >
@@ -798,7 +808,7 @@ export function NewCuasiaccidentePage() {
                                         variant="body1"
                                         component="div"
                                         sx={{
-                                            color: "black"
+                                            color: 'black'
                                         }}
                                     >
                                         No se registran tareas
@@ -821,9 +831,9 @@ export function NewCuasiaccidentePage() {
 
                         <Box
                             sx={{
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
                             }}
                         >
                             <ButtonGroup
@@ -860,7 +870,7 @@ export function NewCuasiaccidentePage() {
             <Backdrop
                 open={openLoading}
                 sx={{
-                    color: "white",
+                    color: 'white',
                     zIndex: (theme) => theme.zIndex.drawer + 1,
                 }}
             >

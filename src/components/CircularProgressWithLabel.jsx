@@ -10,16 +10,16 @@ const CircularProgressWithLabel = memo(({label, value, maxValue, color}) => {
     return (
         <Box
             sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "start",
-                alignItems: "center",
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'start',
+                alignItems: 'center',
             }}
         >
             <Box
                 sx={{
-                    position: "relative",
-                    display: "inline-flex"
+                    position: 'relative',
+                    display: 'inline-flex'
                 }}
             >
                 <CircularProgress
@@ -35,10 +35,10 @@ const CircularProgressWithLabel = memo(({label, value, maxValue, color}) => {
                         left: 0,
                         bottom: 0,
                         right: 0,
-                        position: "absolute",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
+                        position: 'absolute',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
                     }}
                 >
                     <Typography variant="caption" component="div" color="black">
@@ -48,10 +48,10 @@ const CircularProgressWithLabel = memo(({label, value, maxValue, color}) => {
             </Box>
             <Box
                 sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "center",
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    alignItems: 'center',
                     pt: 1,
                 }}
             >

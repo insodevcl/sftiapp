@@ -17,7 +17,7 @@ import {
     Typography,
     Divider,
     Paper,
-    Alert,
+    Alert, CardHeader,
 } from '@mui/material';
 import CloudDoneIcon from '@mui/icons-material/CloudDone';
 import CloudSyncIcon from '@mui/icons-material/CloudSync';
@@ -187,18 +187,18 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                     <Paper
                         elevation={3}
                         sx={{
-                            display: "flex",
-                            justifyContent: "center",
-                            alignItems: "center",
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
                             mb: 2,
                             p: 1,
-                            width: "95%",
+                            width: '95%',
                         }}
                     >
                         <Alert
                             severity="info"
                             icon={<CircularProgress color="inherit" size={24}/>}
-                            sx={{width: "100%"}}
+                            sx={{width: '100%'}}
                         >
                             Cargando...
                         </Alert>
@@ -240,10 +240,17 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                 elevation={3}
                                 sx={{
                                     mb: 2,
-                                    width: "98%",
-                                    overflow: "visible",
+                                    width: '95dvw',
+                                    overflow: 'visible',
                                 }}
                             >
+                                <CardHeader
+                                    title={`ID: ${auditoriaRealizada.uuid}`}
+                                    sx={{
+                                        py: 1,
+                                        backgroundColor: 'background.secondary',
+                                    }}
+                                />
                                 <CardContent sx={{py: 1}}>
                                     <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
                                         <b>Fecha de realización: </b>
@@ -252,10 +259,6 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                     <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
                                         <b>Aplicada por: </b>
                                         {auditoriaRealizada.realizador}
-                                    </Typography>
-                                    <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
-                                        <b>ID: </b>
-                                        {auditoriaRealizada.uuid}
                                     </Typography>
                                     <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
                                         <b>Descripción: </b>
@@ -296,8 +299,8 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                         divider={<Divider orientation="vertical" flexItem/>}
                                         spacing={2}
                                         sx={{
-                                            display: "flex",
-                                            justifyContent: "space-around",
+                                            display: 'flex',
+                                            justifyContent: 'space-around',
                                             p: 2,
                                         }}
                                     >
@@ -323,8 +326,9 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                 </CardContent>
                                 <CardActions
                                     sx={{
-                                        display: "flex",
-                                        justifyContent: "space-around",
+                                        display: 'flex',
+                                        justifyContent: 'space-around',
+                                        backgroundColor: 'light.main',
                                     }}
                                 >
                                     {!sync && (
@@ -373,7 +377,7 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                             alt="Ver"
                                             startIcon={<VisibilityIcon/>}
                                             sx={{
-                                                backgroundColor: "#59185E",
+                                                backgroundColor: 'primary.main',
                                             }}
                                         >
                                             Ver
@@ -387,9 +391,9 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                             <Paper
                                 elevation={3}
                                 sx={{
-                                    display: "flex",
-                                    justifyContent: "center",
-                                    alignItems: "center",
+                                    display: 'flex',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
                                     mb: 2,
                                     p: 1,
                                 }}
