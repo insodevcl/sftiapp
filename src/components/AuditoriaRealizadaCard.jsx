@@ -50,9 +50,15 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
 
     useEffect(() => {
         setIsLoading(true);
-        window.addEventListener('online', () => setOnline(true));
-        window.addEventListener('offline', () => setOnline(false));
+        const handleOnline = () => setOnline(true);
+        const handleOffline = () => setOnline(false);
+        window.addEventListener('online', handleOnline);
+        window.addEventListener('offline', handleOffline);
         setIsLoading(false);
+        return () => {
+            window.removeEventListener('online', handleOnline);
+            window.removeEventListener('offline', handleOffline);
+        };
     }, []);
 
     useEffect(() => {
