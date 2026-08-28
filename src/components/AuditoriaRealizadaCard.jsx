@@ -126,52 +126,48 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
         setOpenDialog(false);
     };
 
-    const syncAuditoria = () => {
+    const syncAuditoria = async () => {
         setSyncing(true);
-        apiAuditoriaPost(storageConfig.serverUrl, auditoriaRealizada)
-            .then((response) => {
-                if (response.status === 200) {
-                    return response.json()
-                } else {
-                    toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${response.statusText}`);
-                }
-            })
-            .then((data_server) => {
-                if (data_server.status) {
-                    setSync(true);
-                    auditoriaRealizada.sync = true;
-                    auditoriaRealizada.server_id = data_server.id;
-                    updateSyncAuditoria(auditoriaRealizada.uuid, auditoriaRealizada.sync, auditoriaRealizada.server_id);
-                } else {
-                    toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${data_server.message}`);
-                }
-                setSyncing(false);
-            })
-            .catch((error) => {
-                console.log(error);
-                toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${error}`);
-                setSyncing(false);
-            });
+        try {
+            const response = await apiAuditoriaPost(storageConfig.serverUrl, auditoriaRealizada);
+            if (response.status !== 200) {
+                toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${response.statusText}`);
+                return;
+            }
+            const dataServer = await response.json();
+            if (!dataServer?.status) {
+                toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${dataServer?.message || ''}`);
+                return;
+            }
+            setSync(true);
+            auditoriaRealizada.sync = true;
+            auditoriaRealizada.server_id = dataServer.id;
+            await updateSyncAuditoria(auditoriaRealizada.uuid, auditoriaRealizada.sync, auditoriaRealizada.server_id);
+        } catch (error) {
+            console.error(error);
+            toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${error}`);
+        } finally {
+            setSyncing(false);
+        }
     };
 
-    const checkAuditoriaRealizadaServer = () => {
-        apiAuditoriaServer(auditoriaRealizada)
-            .then((response) => response.json())
-            .then((data_server) => {
-                if (data_server.id) {
-                    auditoriaRealizada.server_id = data_server.id;
-                } else {
-                    auditoriaRealizada.sync = false;
-                    auditoriaRealizada.server_id = null;
-                    setSync(false);
-                }
-                updateSyncAuditoria(auditoriaRealizada.uuid, auditoriaRealizada.sync, auditoriaRealizada.server_id);
-            })
-            .catch((error) => {
-                console.log(error);
-                toast.error(`Error al consultar auditoria ID: ${auditoriaRealizada.uuid} ${error}`);
-                setSyncing(false);
-            })
+    const checkAuditoriaRealizadaServer = async () => {
+        try {
+            const response = await apiAuditoriaServer(auditoriaRealizada);
+            const dataServer = await response.json();
+            if (dataServer?.id) {
+                auditoriaRealizada.server_id = dataServer.id;
+            } else {
+                auditoriaRealizada.sync = false;
+                auditoriaRealizada.server_id = null;
+                setSync(false);
+            }
+            await updateSyncAuditoria(auditoriaRealizada.uuid, auditoriaRealizada.sync, auditoriaRealizada.server_id);
+        } catch (error) {
+            console.error(error);
+            toast.error(`Error al consultar auditoria ID: ${auditoriaRealizada.uuid} ${error}`);
+            setSyncing(false);
+        }
     }
 
     const deleteAuditoriaRealizada = (uuid) => {
