@@ -45,7 +45,10 @@ import {
     getSubAreaFromStorage,
     getSucursalFromStorage,
     getTrabajadorFromStorage,
-    updateSyncCuasiAccidente
+    updateSyncCuasiAccidente,
+    getEquipoFromStorage,
+    getMaquinariaFromStorage,
+    getTransporteFromStorage,
 } from '../functions/functions';
 import {CuasiAccidenteTrabajadorCard} from '../components/CuasiAccidenteTrabajadorCard';
 import {AuditoriaTareaCard} from '../components/AuditoriaTareaCard';
@@ -154,9 +157,9 @@ export function NewCuasiaccidentePage() {
         data['contratista'] = getContratistaFromStorage(data.contratista_id)?.nombre || null;
         data['trabajador'] = getTrabajadorFromStorage(data.trabajador_id)?.nombre || null;
         data['herramienta'] = getHerramientaFromStorage(data.herramienta_id)?.nombre || null;
-        data['equipo'] = getHerramientaFromStorage(data.equipo_id)?.nombre || null;
-        data['maquinaria'] = getHerramientaFromStorage(data.maquinaria_id)?.nombre || null;
-        data['transporte'] = getHerramientaFromStorage(data.transporte_id)?.nombre || null;
+        data['equipo'] = getEquipoFromStorage(data.equipo_id)?.nombre || null;
+        data['maquinaria'] = getMaquinariaFromStorage(data.maquinaria_id)?.nombre || null;
+        data['transporte'] = getTransporteFromStorage(data.transporte_id)?.nombre || null;
         data['peligro'] = getPeligroFromStorage(data.peligro_id)?.nombre || null;
         data['probabilidad_ocurrencia'] = getCriticidadFromStorage(data.probabilidad_ocurrencia_id)?.nombre || null;
         data['gravedad_potencial'] = getCriticidadFromStorage(data.gravedad_potencial_id)?.nombre || null;
