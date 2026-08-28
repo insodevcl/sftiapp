@@ -154,8 +154,8 @@ export const initializeStorage = () => {
     if (!localStorage.getItem('instalacion')) {
         localStorage.setItem('instalacion', JSON.stringify([]));
     }
-    if (!localStorage.getItem('equipoEmergencia')) {
-        localStorage.setItem('equipoEmergencia', JSON.stringify([]));
+    if (!localStorage.getItem('equipo_emergencia')) {
+        localStorage.setItem('equipo_emergencia', JSON.stringify([]));
     }
     if (!localStorage.getItem('epp')) {
         localStorage.setItem('epp', JSON.stringify([]));

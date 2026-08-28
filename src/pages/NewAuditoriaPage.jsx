@@ -136,7 +136,7 @@ export function NewAuditoriaPage() {
         setTransporte(storageTransportes);
         const storageInstalaciones = JSON.parse(localStorage.getItem('instalacion'));
         setInstalaciones(storageInstalaciones);
-        const storageEquiposEmergencia = JSON.parse(localStorage.getItem('equipoEmergencia'));
+        const storageEquiposEmergencia = JSON.parse(localStorage.getItem('equipo_emergencia'));
         setEquiposEmergencia(storageEquiposEmergencia);
         const storageContratistas = JSON.parse(localStorage.getItem('contratista'));
         setContratistas(storageContratistas);
