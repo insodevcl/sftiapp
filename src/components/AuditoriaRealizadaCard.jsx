@@ -248,7 +248,7 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                     title={`ID: ${auditoriaRealizada.uuid}`}
                                     sx={{
                                         py: 1,
-                                        backgroundColor: 'background.secondary',
+                                        backgroundColor: 'secondary.main',
                                     }}
                                 />
                                 <CardContent sx={{py: 1}}>
@@ -328,7 +328,6 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                     sx={{
                                         display: 'flex',
                                         justifyContent: 'space-around',
-                                        backgroundColor: 'light.main',
                                     }}
                                 >
                                     {!sync && (

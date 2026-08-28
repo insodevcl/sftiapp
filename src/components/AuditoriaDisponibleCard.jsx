@@ -23,7 +23,7 @@ export function AuditoriaDisponibleCard({auditoria}) {
                 title={auditoria.nombre}
                 sx={{
                     py: 1,
-                    backgroundColor: 'background.secondary',
+                    backgroundColor: 'secondary.main',
                 }}
             />
             <CardContent sx={{py: 1}}>
@@ -44,7 +44,6 @@ export function AuditoriaDisponibleCard({auditoria}) {
                 sx={{
                     display: 'flex',
                     justifyContent: 'flex-end',
-                    backgroundColor: 'light.main',
                 }}
             >
                 <Link to={`/auditoria/aplica/${auditoria.id}`}>

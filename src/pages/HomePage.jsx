@@ -151,7 +151,7 @@ export function HomePage() {
                 <Toolbar
                     variant="dense"
                     sx={{
-                        backgroundColor: 'background.primary',
+                        backgroundColor: 'primary.main',
                     }}
                 >
                     <IconButton
@@ -261,7 +261,7 @@ export function HomePage() {
                         <List
                             component="div"
                             sx={{
-                                backgroundColor: 'light.main',
+                                backgroundColor: 'secondary.main',
                             }}
                         >
                             <ListItemButton component={Link} to="/auditoria/disponible/lista/">
@@ -296,7 +296,7 @@ export function HomePage() {
                         <List
                             component="div"
                             sx={{
-                                backgroundColor: 'light.main',
+                                backgroundColor: 'secondary.main',
                             }}
                         >
                             <ListItemButton component={Link} to="/cuasiaccidente/lista/">
@@ -359,7 +359,7 @@ export function HomePage() {
                     pt: 8,
                     px: 2,
                     pb: 2,
-                    backgroundColor: 'background.main',
+                    backgroundColor: 'background.primary',
                 }}
             >
                 <Grid

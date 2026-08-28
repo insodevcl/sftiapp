@@ -28,9 +28,7 @@ function App() {
                 contrastText: "#59185e",
             },
             background: {
-                main: "#ecf0f1",
-                primary: "#59185e",
-                secondary: "#f1e5f5",
+                primary: "#ecf0f1",
             },
             success: {
                 main: "#8dc63f",

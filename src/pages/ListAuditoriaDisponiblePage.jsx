@@ -32,7 +32,7 @@ export function ListAuditoriaDisponiblePage() {
                 <Toolbar
                     variant="dense"
                     sx={{
-                        backgroundColor: 'background.primary',
+                        backgroundColor: 'primary.main',
                     }}
                 >
                     <IconButton
@@ -59,7 +59,7 @@ export function ListAuditoriaDisponiblePage() {
                     pt: 8,
                     px: 1,
                     pb: 2,
-                    backgroundColor: 'background.main',
+                    backgroundColor: 'background.primary',
                 }}
             >
                 {!evaluacionesDisponible ? (
@@ -95,9 +95,8 @@ export function ListAuditoriaDisponiblePage() {
                         <Paper
                             elevation={3}
                             sx={{
-                                width: '98%',
-                                pt: 2,
-                                pb: 2,
+                                width: '85dvw',
+                                p: 2,
                                 textAlign: 'center',
                             }}
                         >

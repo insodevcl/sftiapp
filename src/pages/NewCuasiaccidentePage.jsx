@@ -290,7 +290,7 @@ export function NewCuasiaccidentePage() {
                     <Toolbar
                         variant="dense"
                         sx={{
-                            backgroundColor: 'background.primary',
+                            backgroundColor: 'primary.main',
                         }}
                     >
                         <IconButton
@@ -349,7 +349,7 @@ export function NewCuasiaccidentePage() {
                         alignItems: 'center',
                         py: 8,
                         px: 2,
-                        backgroundColor: 'background.main',
+                        backgroundColor: 'background.primary',
                     }}
                 >
                     <form onSubmit={onSubmit}

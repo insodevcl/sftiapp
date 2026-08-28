@@ -35,7 +35,7 @@ export function ListAuditoriaRealizadaPage() {
                 <Toolbar
                     variant="dense"
                     sx={{
-                        backgroundColor: 'background.primary',
+                        backgroundColor: 'primary.main',
                     }}
                 >
                     <IconButton
@@ -62,7 +62,7 @@ export function ListAuditoriaRealizadaPage() {
                     pt: 8,
                     px: 1,
                     pb: 2,
-                    backgroundColor: 'background.main',
+                    backgroundColor: 'background.primary',
                 }}
             >
                 {!auditoriasRealizada ? (
@@ -98,8 +98,9 @@ export function ListAuditoriaRealizadaPage() {
                         <Paper
                             elevation={3}
                             sx={{
-                                textAlign: 'center',
+                                width: '85dvw',
                                 p: 2,
+                                textAlign: 'center',
                             }}
                         >
                             <AssignmentTurnedInIcon sx={{fontSize: 64}}/>

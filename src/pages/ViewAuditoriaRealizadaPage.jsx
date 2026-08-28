@@ -94,7 +94,7 @@ export function ViewAuditoriaRealizadaPage() {
                 <Toolbar
                     variant="dense"
                     sx={{
-                        backgroundColor: 'background.primary',
+                        backgroundColor: 'primary.main',
                     }}
                 >
                     <IconButton
@@ -127,7 +127,7 @@ export function ViewAuditoriaRealizadaPage() {
                     pt: 8,
                     px: 2,
                     pb: 2,
-                    backgroundColor: 'background.main',
+                    backgroundColor: 'background.primary',
                 }}
             >
                 <Paper

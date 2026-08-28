@@ -427,7 +427,7 @@ export function NewAuditoriaPage() {
                     <Toolbar
                         variant="dense"
                         sx={{
-                            backgroundColor: 'background.primary',
+                            backgroundColor: 'primary.main',
                         }}
                     >
                         <IconButton
@@ -485,7 +485,7 @@ export function NewAuditoriaPage() {
                         alignItems: 'center',
                         py: 8,
                         px: 2,
-                        backgroundColor: 'background.main',
+                        backgroundColor: 'background.primary',
                     }}
                 >
                     <form onSubmit={onSubmit}

@@ -155,7 +155,7 @@ export function CuasiAccidenteRealizadoCard({cuasiAccidente, setCuasiAccidentes}
                                     title={`ID: ${cuasiAccidente.uuid}`}
                                     sx={{
                                         py: 1,
-                                        backgroundColor: 'background.secondary',
+                                        backgroundColor: 'secondary.main',
                                     }}
                                 />
                                 <CardContent sx={{py: 1}}>
@@ -192,7 +192,6 @@ export function CuasiAccidenteRealizadoCard({cuasiAccidente, setCuasiAccidentes}
                                     sx={{
                                         display: 'flex',
                                         justifyContent: 'space-around',
-                                        backgroundColor: 'light.main',
                                     }}
                                 >
                                     {!sync && (<Button

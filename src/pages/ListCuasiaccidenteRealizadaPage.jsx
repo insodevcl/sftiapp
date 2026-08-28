@@ -33,7 +33,7 @@ export function ListCuasiAccidentePage() {
                 <Toolbar
                     variant="dense"
                     sx={{
-                        backgroundColor: 'background.primary',
+                        backgroundColor: 'primary.main',
                     }}
                 >
                     <IconButton
@@ -59,7 +59,7 @@ export function ListCuasiAccidentePage() {
                     alignItems: 'center',
                     pt: 6,
                     pb: 2,
-                    backgroundColor: 'background.main',
+                    backgroundColor: 'background.primary',
                 }}
             >
                 <Paper
@@ -120,8 +120,9 @@ export function ListCuasiAccidentePage() {
                         <Paper
                             elevation={3}
                             sx={{
-                                textAlign: 'center',
+                                width: '85dvw',
                                 p: 2,
+                                textAlign: 'center',
                             }}
                         >
                             <AssignmentTurnedInIcon sx={{fontSize: 64}}/>
