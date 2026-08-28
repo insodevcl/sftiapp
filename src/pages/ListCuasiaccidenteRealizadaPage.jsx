@@ -126,7 +126,7 @@ export function ListCuasiAccidentePage() {
                             </Typography>
                         </Paper>
                     ) : (
-                        cuasiAccidentes?.reverse().map((cuasiAccidente) => (
+                        [...cuasiAccidentes].reverse().map((cuasiAccidente) => (
                             <CuasiAccidenteCard
                                 key={cuasiAccidente.uuid}
                                 cuasiAccidente={cuasiAccidente}
