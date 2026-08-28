@@ -20,7 +20,7 @@ import CloudDoneIcon from '@mui/icons-material/CloudDone';
 import CloudSyncIcon from '@mui/icons-material/CloudSync';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import DeleteIcon from '@mui/icons-material/Delete';
-import {getConfigFromStorage, getDondeAplica, stringToLocalDateTime} from '../functions/functions';
+import {getConfigFromStorage, getDondeAplica, stringToLocalDateTime, updateSyncCuasiAccidente} from '../functions/functions';
 import {apiCuasiAccidentePost} from '../functions/api';
 
 export function CuasiAccidenteCard({cuasiAccidente, setCuasiAccidentes}) {
@@ -62,32 +62,24 @@ export function CuasiAccidenteCard({cuasiAccidente, setCuasiAccidentes}) {
         setOpenDialog(false);
     };
 
-    const syncCuasiAccidente = () => {
+    const syncCuasiAccidente = async () => {
         setSyncing(true);
-        apiCuasiAccidentePost(storageConfig.serverUrl, cuasiAccidente)
-            .then((response) => {
-                if (response.status === 200) {
-                    setSync(true);
-                    cuasiAccidente.sync = true;
-                    updateSyncAuditoriaRealizada(cuasiAccidente.uuid);
-                } else {
-                    toast.error(`Error al sincronizar cuasi-accidente ID: ${cuasiAccidente.uuid} ${response.statusText}`);
-                }
-                setSyncing(false);
-            })
-            .catch((error) => {
-                console.log(error);
-                toast.error(`Error al sincronizar cuasi-accidente ID: ${cuasiAccidente.uuid} ${error}`);
-                setSyncing(false);
-            });
-    };
-
-    const updateSyncAuditoriaRealizada = (uuid) => {
-        const cuasiAccidentes = JSON.parse(localStorage.getItem('cuasiaccidente'));
-        const index = cuasiAccidentes.findIndex((x) => x.uuid === uuid);
-        cuasiAccidentes[index].sync = true;
-        localStorage.setItem('cuasiaccidente', JSON.stringify(cuasiAccidentes));
-        setCuasiAccidentes(cuasiAccidentes);
+        try {
+            const response = await apiCuasiAccidentePost(storageConfig.serverUrl, cuasiAccidente);
+            if (response.status !== 200) {
+                toast.error(`Error al sincronizar cuasi-accidente ID: ${cuasiAccidente.uuid} ${response.statusText}`);
+                return;
+            }
+            const dataServer = await response.json();
+            setSync(true);
+            cuasiAccidente.sync = true;
+            await updateSyncCuasiAccidente(cuasiAccidente.uuid, dataServer?.id);
+        } catch (error) {
+            console.error(error);
+            toast.error(`Error al sincronizar cuasi-accidente ID: ${cuasiAccidente.uuid} ${error}`);
+        } finally {
+            setSyncing(false);
+        }
     };
 
     const deleteCuasiAccidente = (uuid) => {
