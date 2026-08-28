@@ -164,15 +164,15 @@ export function NewAuditoriaPage() {
     }, [respuestas]);
 
     const countPreguntas = () => {
+        if (!evaluacion || !evaluacion.grupos) return;
         let n = 0;
-        evaluacion.grupos?.map((grupo) => {
-            grupo.preguntas?.map((pregunta) => {
-                if (pregunta.tipo_id === 2) {
+        evaluacion.grupos.forEach((grupo) => {
+            const preguntas = grupo?.preguntas || [];
+            preguntas.forEach((pregunta) => {
+                if (pregunta && pregunta.tipo_id === 2) {
                     n++;
                 }
-                return null;
             });
-            return null;
         });
         setNPreguntas(n);
     };
