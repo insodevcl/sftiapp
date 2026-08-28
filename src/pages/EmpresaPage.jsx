@@ -37,7 +37,7 @@ export function EmpresaPage() {
         storageConfig.empresaID = match.id;
         storageConfig.empresa = match.nombre;
         storageConfig.empresaDni = formatDni(match.rut);
-        storageConfig.empresaLogo = match.logo;
+        storageConfig.empresaLogo = match.logo_url;
         await setConfigToStorage(storageConfig);
         setOpenLoading(true);
         toast.info('Descargando datos de la empresa seleccionada, por favor espere...');
@@ -114,7 +114,7 @@ export function EmpresaPage() {
                                     key={empresa.id}
                                     data-id={empresa.id}
                                     alt={empresa.nombre}
-                                    src={empresa.logo}
+                                    src={empresa.logo_url}
                                     onClick={handleSubmit}
                                     sx={{
                                         width: 64,
