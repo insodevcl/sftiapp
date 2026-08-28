@@ -222,7 +222,6 @@ export function NewCuasiaccidentePage() {
             trabajadores[index].actividad = actividad;
             setTrabajadores([...trabajadores]);
         }
-        console.log(trabajadores);
     };
 
     const removeTrabajador = (id) => {
@@ -263,7 +262,7 @@ export function NewCuasiaccidentePage() {
         const index = tareas.findIndex((x) => x.pregunta_id === pregunta_id);
         if (index > -1) {
             tareas.splice(index, 1);
-            setTrabajadores([...tareas]);
+            setTareas([...tareas]);
         }
     };
 
