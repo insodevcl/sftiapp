@@ -20,32 +20,40 @@ export function EmpresaPage() {
         if (!storageConfig.userToken) return navigate('/config');
     }, []);
 
-    const handleSubmit = (e) => {
-        const empresaID = e.currentTarget.getAttribute('data-id');
-        storageConfig?.unidades?.map((unidad) => {
-            unidad?.empresas?.map(async (empresa) => {
-                if (empresa.id === parseInt(empresaID)) {
-                    storageConfig.empresaID = empresa.id;
-                    storageConfig.empresa = empresa.nombre;
-                    storageConfig.empresaDni = formatDni(empresa.rut);
-                    storageConfig.empresaLogo = empresa.logo;
-                    setConfigToStorage(storageConfig);
-                    setOpenLoading(true);
-                    toast.info('Descargando datos de la empresa seleccionada, por favor espere...');
-                    const statusUpdateData = await updateData();
-                    if (statusUpdateData) {
-                        setOpenLoading(false);
-                        navigate('/');
-                    } else {
-                        toast.error('Error al cargar los datos. Por favor, intente más tarde.');
-                        setOpenLoading(false);
-                    }
+    const handleSubmit = async (e) => {
+        const empresaID = parseInt(e.currentTarget.getAttribute('data-id'));
+        let match = null;
+        for (const unidad of (storageConfig?.unidades || [])) {
+            for (const empresa of (unidad?.empresas || [])) {
+                if (empresa.id === empresaID) {
+                    match = empresa;
+                    break;
                 }
-                return null;
-            });
-            return null;
-        });
-        return null;
+            }
+            if (match) break;
+        }
+        if (!match) return;
+
+        storageConfig.empresaID = match.id;
+        storageConfig.empresa = match.nombre;
+        storageConfig.empresaDni = formatDni(match.rut);
+        storageConfig.empresaLogo = match.logo;
+        await setConfigToStorage(storageConfig);
+        setOpenLoading(true);
+        toast.info('Descargando datos de la empresa seleccionada, por favor espere...');
+        try {
+            const statusUpdateData = await updateData();
+            if (statusUpdateData) {
+                navigate('/');
+            } else {
+                toast.error('Error al cargar los datos. Por favor, intente más tarde.');
+            }
+        } catch (error) {
+            console.error('Error al cargar datos de empresa:', error);
+            toast.error('Error al cargar los datos. Por favor, intente más tarde.');
+        } finally {
+            setOpenLoading(false);
+        }
     };
 
     return (
