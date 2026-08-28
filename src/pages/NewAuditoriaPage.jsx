@@ -41,7 +41,12 @@ import {
     getRealizadorFromConfig,
     getPreguntaForEvaluacionFromStorage,
     generateUUIDForAuditoria,
-    fileToBase64
+    fileToBase64,
+    getEquipoFromStorage,
+    getMaquinariaFromStorage,
+    getTransporteFromStorage,
+    getInstalacionFromStorage,
+    getEquipoEmergenciaFromStorage,
 } from '../functions/functions';
 import {EvaluacionPregunta} from '../components/EvaluacionPregunta';
 import {AuditoriaTareaCard} from '../components/AuditoriaTareaCard';
@@ -198,11 +203,11 @@ export function NewAuditoriaPage() {
         data['contratista'] = getContratistaFromStorage(data.contratista_id)?.nombre || null;
         data['trabajador'] = getTrabajadorFromStorage(data.trabajador_id)?.nombre || null;
         data['herramienta'] = getHerramientaFromStorage(data.herramienta_id)?.nombre || null;
-        data['equipo'] = getHerramientaFromStorage(data.equipo_id)?.nombre || null;
-        data['maquinaria'] = getHerramientaFromStorage(data.maquinaria_id)?.nombre || null;
-        data['transporte'] = getHerramientaFromStorage(data.transporte_id)?.nombre || null;
-        data['instalacion'] = getHerramientaFromStorage(data.instalacion_id)?.nombre || null;
-        data['equipo_emergencia'] = getHerramientaFromStorage(data.equipo_emergencia_id)?.nombre || null;
+        data['equipo'] = getEquipoFromStorage(data.equipo_id)?.nombre || null;
+        data['maquinaria'] = getMaquinariaFromStorage(data.maquinaria_id)?.nombre || null;
+        data['transporte'] = getTransporteFromStorage(data.transporte_id)?.nombre || null;
+        data['instalacion'] = getInstalacionFromStorage(data.instalacion_id)?.nombre || null;
+        data['equipo_emergencia'] = getEquipoEmergenciaFromStorage(data.equipo_emergencia_id)?.nombre || null;
         data['operador'] = getTrabajadorFromStorage(data.operador_id)?.nombre || null;
         data['empresa_id'] = storageConfig.empresaID;
         data['respuestas'] = respuestas;
