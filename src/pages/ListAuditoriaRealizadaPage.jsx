@@ -108,7 +108,7 @@ export function ListAuditoriaRealizadaPage() {
                             </Typography>
                         </Paper>
                     ) : (
-                        auditoriasRealizada?.reverse().map((auditoriaRealizada) => (
+                        [...auditoriasRealizada].reverse().map((auditoriaRealizada) => (
                             <AuditoriaRealizadaCard
                                 key={auditoriaRealizada.uuid}
                                 auditoriaRealizada={auditoriaRealizada}
