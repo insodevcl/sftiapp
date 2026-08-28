@@ -4,7 +4,7 @@ import {Box, AppBar, Toolbar, Paper, IconButton, Typography, Skeleton, Button} f
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import {CuasiAccidenteCard} from '../components/CuasiAccidenteCard';
-import {getConfigFromStorage} from '../functions/functions';
+import {getAllCuasiAccidenteFromStorage, getConfigFromStorage} from '../functions/functions';
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 
 export function ListCuasiAccidentePage() {
@@ -23,9 +23,8 @@ export function ListCuasiAccidentePage() {
     }, []);
 
     const searchCuasiAccidentes = () => {
-        let filteredCuasiAccidentes = JSON.parse(localStorage.getItem('cuasiaccidente')) || [];
-        filteredCuasiAccidentes = filteredCuasiAccidentes.filter(cuasiaccidente => cuasiaccidente.servidor_id === null || cuasiaccidente.servidor_id === undefined);
-        setCuasiAccidentes(filteredCuasiAccidentes);
+        const cuasiAccidentes = getAllCuasiAccidenteFromStorage(storageConfig.empresaID);
+        setCuasiAccidentes(cuasiAccidentes);
     }
 
     return (
