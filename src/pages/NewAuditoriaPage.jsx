@@ -55,8 +55,9 @@ import DeleteIcon from "@mui/icons-material/Delete";
 
 export function NewAuditoriaPage() {
     const {id} = useParams();
-    const evaluacion = getEvaluacionFromStorage(id);
-    const realizador = getRealizadorFromConfig();
+    const [evaluacion, setEvaluacion] = useState(null);
+    const [realizador, setRealizador] = useState(null);
+    const [storageConfig, setStorageConfig] = useState(null);
     const [sucursales, setSucursales] = useState([]);
     const [faenas, setFaenas] = useState([]);
     const [lugares, setLugares] = useState([]);
@@ -79,7 +80,6 @@ export function NewAuditoriaPage() {
     const [nPreguntas, setNPreguntas] = useState(0);
     const [nRespuestas, setNRespuestas] = useState(0);
     const navigate = useNavigate();
-    const storageConfig = getConfigFromStorage();
     const {
         register,
         handleSubmit,
@@ -108,6 +108,12 @@ export function NewAuditoriaPage() {
     useEffect(() => {
         document.title = 'Nueva Auditoría';
         window.scrollTo(0, 0);
+        const ev = getEvaluacionFromStorage(id);
+        setEvaluacion(ev);
+        const real = getRealizadorFromConfig();
+        setRealizador(real);
+        const cfg = getConfigFromStorage();
+        setStorageConfig(cfg);
         const storageTrabajadores = JSON.parse(localStorage.getItem('trabajador'));
         setTrabajadores(storageTrabajadores);
         const storageSucursales = JSON.parse(localStorage.getItem('sucursal'));
@@ -138,7 +144,7 @@ export function NewAuditoriaPage() {
         setTimeout(() => {
             setOpenLoading(false);
         }, 3000);
-    }, []);
+    }, [id]);
 
     useEffect(() => {
         countPreguntas();
@@ -400,6 +406,14 @@ export function NewAuditoriaPage() {
             </Container>
         );
     };
+
+    if (!evaluacion || !storageConfig || !realizador) {
+        return (
+            <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh'}}>
+                <CircularProgress color="inherit"/>
+            </Box>
+        );
+    }
 
     return (
         <>
