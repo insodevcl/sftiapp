@@ -186,13 +186,6 @@ export const apiAuditoriaPost = (serverUrl, data) => {
     });
 };
 
-export const apiCuasiAccidentePost = (serverUrl, data) => {
-    return fetch(`${httpProtocol}://${serverUrl}/api/app/cuasiaccidente/`, {
-        method: 'POST',
-        body: JSON.stringify(data),
-    });
-};
-
 // Versión anterior
 export const apiLogin = (serverUrl, username, password) => {
     return fetch(`${httpProtocol}://${serverUrl}/api/login/?username=${username}&password=${password}`);
