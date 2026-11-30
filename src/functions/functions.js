@@ -428,12 +428,6 @@ export const getLugarFromStorage = (id) => {
     return lugares.find((x) => x.id === parseInt(id)) || null;
 }
 
-export const getCargoFromStorage = (id) => {
-    if (!id) return null;
-    const cargos = JSON.parse(localStorage.getItem('cargo')) || [];
-    return cargos.find((x) => x.id === parseInt(id)) || null;
-}
-
 export const getTrabajadorFromStorage = (id) => {
     if (!id) return null;
     const trabajadores = JSON.parse(localStorage.getItem('trabajador')) || [];
