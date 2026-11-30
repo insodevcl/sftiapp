@@ -7,10 +7,8 @@ import { EmpresaPage } from "./pages/EmpresaPage";
 import { HomePage } from "./pages/HomePage";
 import { ListAuditoriaDisponiblePage } from "./pages/ListAuditoriaDisponiblePage";
 import { ListAuditoriaRealizadaPage } from "./pages/ListAuditoriaRealizadaPage";
-import { ListCuasiAccidentePage} from "./pages/ListCuasiaccidenteRealizadaPage";
 import { NewAuditoriaPage } from "./pages/NewAuditoriaPage";
 import { ViewAuditoriaRealizadaPage } from "./pages/ViewAuditoriaRealizadaPage";
-import { NewCuasiaccidentePage } from "./pages/NewCuasiaccidentePage";
 import "react-toastify/dist/ReactToastify.min.css";
 
 function App() {
@@ -103,14 +101,6 @@ function App() {
                     <Route
                         path="/auditoria/realizada/ver/:uuid/"
                         element={<ViewAuditoriaRealizadaPage />}
-                    />
-                    <Route
-                        path="/cuasiaccidente/lista/"
-                        element={<ListCuasiAccidentePage />}
-                    />
-                    <Route
-                        path="/cuasiaccidente/crea/"
-                        element={<NewCuasiaccidentePage />}
                     />
                     <Route
                         path="*"

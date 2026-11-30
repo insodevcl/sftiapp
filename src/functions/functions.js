@@ -166,9 +166,8 @@ export const initializeStorage = () => {
     if (!localStorage.getItem('auditoria')) {
         localStorage.setItem('auditoria', JSON.stringify([]));
     }
-    if (!localStorage.getItem('cuasiaccidente')) {
-        localStorage.setItem('cuasiaccidente', JSON.stringify([]));
-    }
+    // Módulo de cuasi-accidentes eliminado: se limpia la data huérfana.
+    localStorage.removeItem('cuasiaccidente');
     if (!localStorage.getItem('data')) {
         localStorage.setItem('data', JSON.stringify({}));
     }
@@ -447,12 +446,6 @@ export const getContratistaFromStorage = (id) => {
     return contratistas.find((x) => x.id === parseInt(id)) || null;
 }
 
-export const getPeligroFromStorage = (id) => {
-    if (!id) return null;
-    const peligros = JSON.parse(localStorage.getItem('peligro')) || [];
-    return peligros.find((x) => x.id === parseInt(id)) || null;
-}
-
 export const getHerramientaFromStorage = (id) => {
     if (!id) return null;
     const herramientas = JSON.parse(localStorage.getItem('herramienta')) || [];
@@ -517,16 +510,6 @@ export const generateUUIDForAuditoria = () => {
     return uuid;
 }
 
-export const generateUUIDForCuasiAccidente = () => {
-    const uuid = uuidv4();
-    const cuasiaccidentes = JSON.parse(localStorage.getItem('cuasiaccidente')) || [];
-    const existingCuasiAccidente = cuasiaccidentes.find((x) => x.id === uuid);
-    if (existingCuasiAccidente) {
-        return generateUUIDForCuasiAccidente();
-    }
-    return uuid;
-}
-
 export const getPreguntaForEvaluacionFromStorage = (evaluacion_id, pregunta_id) => {
     if (!evaluacion_id || !pregunta_id) return null;
     const evaluaciones = JSON.parse(localStorage.getItem('evaluacion')) || [];
@@ -552,34 +535,3 @@ export const updateSyncAuditoria = (uuid, sync,  server_id) => {
         }
     }
 };
-
-export const updateSyncCuasiAccidente = (id) => {
-    debugger;
-    const storageCuasiAccidentes = localStorage.getItem('cuasiaccidente');
-    if (storageCuasiAccidentes) {
-        const cuasiaccidentes = JSON.parse(storageCuasiAccidentes);
-        const index = cuasiaccidentes.findIndex((x) => x.id === parseInt(id));
-        if (index !== -1) {
-            cuasiaccidentes[index].sync = true;
-            localStorage.setItem('cuasiaccidente', JSON.stringify(cuasiaccidentes));
-        }
-    }
-};
-
-export const getDondeAplica = (obj) => {
-    if(obj.faena_id) {
-        return `Faena (${obj.faena})`;
-    } else if (obj.sucursal_id) {
-        return `Sucursal (${obj.sucursal})`;
-    } else if (obj.contratista_id) {
-        return `Contratista (${obj.contratista})`;
-    } else {
-        return `Empresa (${obj.empresa})`;
-    }
-};
-
-export const getCuasiAccidenteFromStorage = (uuid) => {
-    if (!uuid) return null;
-    const cuasiaccidentes = JSON.parse(localStorage.getItem('cuasiaccidente')) || [];
-    return cuasiaccidentes.find((x) => x.uuid === uuid) || null;
-}

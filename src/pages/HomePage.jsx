@@ -32,7 +32,6 @@ import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import ChecklistIcon from '@mui/icons-material/Checklist';
 import ArrowRightIcon from '@mui/icons-material/ArrowRight';
-import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import CachedIcon from '@mui/icons-material/Cached';
@@ -49,11 +48,9 @@ import {
 export function HomePage() {
     const [isLoading, setIsLoading] = useState(false);
     const [openSubMenu1, setOpenSubMenu1] = useState(false);
-    const [openSubMenu2, setOpenSubMenu2] = useState(false);
     const [openDialog, setOpenDialog] = useState(false);
     const [nAuditoriasRealizadas, setNAuditoriasRealizadas] = useState(undefined);
     const [nAuditoriasRealizadasNoSincronizadas, setNAuditoriasRealizadasNoSincronizadas] = useState(0);
-    const [nCuasiAccidentesRealizados, setNCuasiAccidentesRealizados] = useState(undefined);
     const storageConfig = getConfigFromStorage();
     const navigate = useNavigate();
     const drawerWidth = 240;
@@ -71,7 +68,6 @@ export function HomePage() {
         }
         countAuditoriasRealizadas();
         countAuditoriasRealizadasNoSincronizadas();
-        countCuasiAccidentesRealizados();
     }, []);
 
     const handleDrawerOpen = () => {
@@ -84,10 +80,6 @@ export function HomePage() {
 
     const handleClickSubMenu1 = () => {
         setOpenSubMenu1(!openSubMenu1);
-    };
-
-    const handleClickSubMenu2 = () => {
-        setOpenSubMenu2(!openSubMenu2);
     }
 
     const handleClickOpenDialog = () => {
@@ -131,12 +123,6 @@ export function HomePage() {
         const storageAuditorias = JSON.parse(localStorage.getItem('auditoria'));
         const realizadas = storageAuditorias.filter((x) => x.empresa_id === storageConfig.empresaID);
         setNAuditoriasRealizadas(realizadas.length);
-    };
-
-    const countCuasiAccidentesRealizados = () => {
-        const storageCuasiAccidentes = JSON.parse(localStorage.getItem('cuasiaccidente'));
-        const realizados = storageCuasiAccidentes.filter((x) => x.empresa_id === storageConfig.empresaID);
-        setNCuasiAccidentesRealizados(realizados.length);
     };
 
     const countAuditoriasRealizadasNoSincronizadas = () => {
@@ -280,34 +266,6 @@ export function HomePage() {
                         </List>
                     </Collapse>
                     <Divider/>
-                    <ListItemButton
-                        onClick={handleClickSubMenu2}
-                    >
-                        <ListItemIcon>
-                            <WarningAmberIcon/>
-                        </ListItemIcon>
-                        <ListItemText primary="Gestión de incidentes"/>
-                        {openSubMenu2 ? <ExpandLess/> : <ExpandMore/>}
-                    </ListItemButton>
-                    <Collapse
-                        in={openSubMenu2}
-                        timeout="auto"
-                        unmountOnExit>
-                        <List
-                            component="div"
-                            sx={{
-                                backgroundColor: 'light.main',
-                            }}
-                        >
-                            <ListItemButton component={Link} to="/cuasiaccidente/lista/">
-                                <ListItemIcon>
-                                    <ArrowRightIcon/>
-                                </ListItemIcon>
-                                <ListItemText primary="Procedimiento de investigación de cuasi-accidentes"/>
-                            </ListItemButton>
-                        </List>
-                    </Collapse>
-                    <Divider/>
                     <ListItemButton onClick={handleChangeEmpresa}>
                         <ListItemIcon>
                             <CachedIcon/>
@@ -420,7 +378,7 @@ export function HomePage() {
                             </Paper>
                         </Grid>
                     )}
-                    <Grid item xs={6} sm={6} md={3}>
+                    <Grid item xs={12} sm={12} md={6}>
                         <Paper elevation={3}>
                             <Typography
                                 variant="h2"
@@ -452,43 +410,6 @@ export function HomePage() {
                                     color="white"
                                 >
                                     realizadas
-                                </Typography>
-                            </Container>
-                        </Paper>
-                    </Grid>
-                    <Grid item xs={6} sm={6} md={3}>
-                        <Paper elevation={3}>
-                            <Typography
-                                variant="h2"
-                                align="center"
-                                sx={{
-                                    fontWeight: 'bold',
-                                }}
-                            >
-                                <>{nCuasiAccidentesRealizados !== undefined ? nCuasiAccidentesRealizados :
-                                    <CircularProgress/>}</>
-                            </Typography>
-                            <Container
-                                sx={{
-                                    p: 2,
-                                    backgroundColor: 'primary.main',
-                                    borderBottomLeftRadius: 4,
-                                    borderBottomRightRadius: 4,
-                                }}
-                            >
-                                <Typography
-                                    variant="body1"
-                                    align="center"
-                                    color="white"
-                                >
-                                    Cuasiaccidentes
-                                </Typography>
-                                <Typography
-                                    variant="body1"
-                                    align="center"
-                                    color="white"
-                                >
-                                    realizados
                                 </Typography>
                             </Container>
                         </Paper>
