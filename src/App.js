@@ -22,13 +22,11 @@ function App() {
                 contrastText: "#ffffff",
             },
             secondary: {
-                main: "#1a73e8",
-                contrastText: "#ffffff",
+                main: "#f1e5f5",
+                contrastText: "#59185e",
             },
             background: {
-                main: "#ecf0f1",
-                primary: "#59185e",
-                secondary: "#1a73e8",
+                primary: "#ecf0f1",
             },
             success: {
                 main: "#8dc63f",

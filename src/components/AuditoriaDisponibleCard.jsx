@@ -15,14 +15,15 @@ export function AuditoriaDisponibleCard({auditoria}) {
               elevation={3}
               sx={{
                   mb: 2,
-                  width: "98%",
-                  overflow: "visible"
+                  width: '95dvw',
+                  overflow: "visible",
               }}
         >
             <CardHeader
                 title={auditoria.nombre}
                 sx={{
-                    py: 1
+                    py: 1,
+                    backgroundColor: 'secondary.main',
                 }}
             />
             <CardContent sx={{py: 1}}>
@@ -41,8 +42,8 @@ export function AuditoriaDisponibleCard({auditoria}) {
             </CardContent>
             <CardActions
                 sx={{
-                    display: "flex",
-                    justifyContent: "flex-end",
+                    display: 'flex',
+                    justifyContent: 'flex-end',
                 }}
             >
                 <Link to={`/auditoria/aplica/${auditoria.id}`}>
@@ -52,7 +53,7 @@ export function AuditoriaDisponibleCard({auditoria}) {
                         alt="Aplicar auditoria"
                         startIcon={<CheckCircleIcon/>}
                         sx={{
-                            backgroundColor: "#59185E",
+                            backgroundColor: 'primary.main',
                         }}
                     >
                         Aplicar

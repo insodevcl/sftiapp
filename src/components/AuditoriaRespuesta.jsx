@@ -13,24 +13,24 @@ import CircleIcon from '@mui/icons-material/Circle';
 export function AuditoriaRespuesta({pregunta, auditoria}) {
     const respuestas = auditoria?.respuestas || [];
     const respuesta = respuestas.find((x) => x && x.pregunta_id === pregunta.id);
-    let icon = <CircleIcon sx={{color: "white", fontSize: "2rem"}}/>;
+    let icon = <CircleIcon sx={{color: 'white', fontSize: '2rem'}}/>;
     let backgroundColor = '#e0e0e0';
     const valorRespuesta = respuesta?.respuesta;
     switch (valorRespuesta) {
         case 1:
-            icon = <CheckCircleIcon sx={{color: "white", fontSize: "2rem"}}/>;
+            icon = <CheckCircleIcon sx={{color: 'white', fontSize: '2rem'}}/>;
             backgroundColor = '#8dc63f';
             break;
         case 2:
-            icon = <CancelIcon sx={{color: "white", fontSize: "2rem"}}/>;
+            icon = <CancelIcon sx={{color: 'white', fontSize: '2rem'}}/>;
             backgroundColor = '#cc4141';
             break;
         case 3:
-            icon = <RemoveCircleIcon sx={{color: "white", fontSize: "2rem"}}/>;
+            icon = <RemoveCircleIcon sx={{color: 'white', fontSize: '2rem'}}/>;
             backgroundColor = '#f7941d';
             break;
         case 0:
-            icon = <RemoveCircleIcon sx={{color: "white", fontSize: "2rem"}}/>;
+            icon = <RemoveCircleIcon sx={{color: 'white', fontSize: '2rem'}}/>;
             backgroundColor = '#9e9e9e';
             break;
         default:
@@ -41,11 +41,11 @@ export function AuditoriaRespuesta({pregunta, auditoria}) {
         <Box
             key={pregunta.id}
             sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "start",
-                alignItems: "start",
-                backgroundColor: "white",
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'start',
+                alignItems: 'start',
+                backgroundColor: 'white',
             }}
         >
             {pregunta.tipo_id === 1 && (
@@ -57,7 +57,7 @@ export function AuditoriaRespuesta({pregunta, auditoria}) {
                     <Typography
                         variant="body1"
                         sx={{
-                            fontWeight: "bold"
+                            fontWeight: 'bold'
                         }}
                     >
                         {pregunta.pregunta}
@@ -77,11 +77,11 @@ export function AuditoriaRespuesta({pregunta, auditoria}) {
                     >
                         <Container
                             sx={{
-                                display: "flex",
-                                flexDirection: "column",
-                                justifyContent: "center",
-                                alignItems: "center",
-                                width: "20%",
+                                display: 'flex',
+                                flexDirection: 'column',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                width: '20%',
                                 backgroundColor: backgroundColor,
                             }}
                         >
@@ -95,7 +95,7 @@ export function AuditoriaRespuesta({pregunta, auditoria}) {
                             }}
                         >
                             <Typography variant="body1">{pregunta.pregunta}</Typography>
-                            <Typography variant="body2" sx={{fontStyle: "italic"}}>
+                            <Typography variant="body2" sx={{fontStyle: 'italic'}}>
                                 <b>Referencia:</b> <em>{pregunta.norma_legal || "Sin referencia"}</em>
                             </Typography>
                             <Typography variant="body2" sx={{mb: 2}}>

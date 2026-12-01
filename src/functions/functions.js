@@ -154,8 +154,8 @@ export const initializeStorage = () => {
     if (!localStorage.getItem('instalacion')) {
         localStorage.setItem('instalacion', JSON.stringify([]));
     }
-    if (!localStorage.getItem('equipoEmergencia')) {
-        localStorage.setItem('equipoEmergencia', JSON.stringify([]));
+    if (!localStorage.getItem('equipo_emergencia')) {
+        localStorage.setItem('equipo_emergencia', JSON.stringify([]));
     }
     if (!localStorage.getItem('epp')) {
         localStorage.setItem('epp', JSON.stringify([]));
@@ -518,14 +518,14 @@ export const getPreguntaForEvaluacionFromStorage = (evaluacion_id, pregunta_id) 
     return null;
 }
 
-export const updateSyncAuditoria = (uuid, sync,  server_id) => {
+export const updateSyncAuditoria = (uuid, sync, server_id) => {
     const storageAuditorias = localStorage.getItem('auditoria');
     if (storageAuditorias) {
         const auditorias = JSON.parse(storageAuditorias);
         const index = auditorias.findIndex((x) => x.uuid === uuid);
         if (index !== -1) {
             auditorias[index].sync = sync;
-            auditorias[index].server_id = server_id;
+            if (server_id !== undefined) auditorias[index].server_id = server_id;
             localStorage.setItem('auditoria', JSON.stringify(auditorias));
         }
     }

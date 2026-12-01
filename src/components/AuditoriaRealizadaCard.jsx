@@ -2,7 +2,6 @@ import {useState, useEffect} from 'react';
 import {Link} from 'react-router-dom';
 import {toast} from 'react-toastify';
 import {
-    Box,
     Dialog,
     DialogTitle,
     DialogContent,
@@ -17,7 +16,7 @@ import {
     Typography,
     Divider,
     Paper,
-    Alert,
+    Alert, CardHeader,
 } from '@mui/material';
 import CloudDoneIcon from '@mui/icons-material/CloudDone';
 import CloudSyncIcon from '@mui/icons-material/CloudSync';
@@ -33,6 +32,7 @@ import {
     apiAuditoriaPost,
     apiAuditoriaServer,
 } from "../functions/api";
+import {CircularProgressWithLabel} from './CircularProgressWithLabel';
 
 export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealizada}) {
     const storageConfig = getConfigFromStorage();
@@ -50,9 +50,15 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
 
     useEffect(() => {
         setIsLoading(true);
-        window.addEventListener('online', () => setOnline(true));
-        window.addEventListener('offline', () => setOnline(false));
+        const handleOnline = () => setOnline(true);
+        const handleOffline = () => setOnline(false);
+        window.addEventListener('online', handleOnline);
+        window.addEventListener('offline', handleOffline);
         setIsLoading(false);
+        return () => {
+            window.removeEventListener('online', handleOnline);
+            window.removeEventListener('offline', handleOffline);
+        };
     }, []);
 
     useEffect(() => {
@@ -119,52 +125,48 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
         setOpenDialog(false);
     };
 
-    const syncAuditoria = () => {
+    const syncAuditoria = async () => {
         setSyncing(true);
-        apiAuditoriaPost(storageConfig.serverUrl, auditoriaRealizada)
-            .then((response) => {
-                if (response.status === 200) {
-                    return response.json()
-                } else {
-                    toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${response.statusText}`);
-                }
-            })
-            .then((data_server) => {
-                if (data_server.status) {
-                    setSync(true);
-                    auditoriaRealizada.sync = true;
-                    auditoriaRealizada.server_id = data_server.id;
-                    updateSyncAuditoria(auditoriaRealizada.uuid, auditoriaRealizada.sync, auditoriaRealizada.server_id);
-                } else {
-                    toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${data_server.message}`);
-                }
-                setSyncing(false);
-            })
-            .catch((error) => {
-                console.log(error);
-                toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${error}`);
-                setSyncing(false);
-            });
+        try {
+            const response = await apiAuditoriaPost(storageConfig.serverUrl, auditoriaRealizada);
+            if (response.status !== 200) {
+                toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${response.statusText}`);
+                return;
+            }
+            const dataServer = await response.json();
+            if (!dataServer?.status) {
+                toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${dataServer?.message || ''}`);
+                return;
+            }
+            setSync(true);
+            auditoriaRealizada.sync = true;
+            auditoriaRealizada.server_id = dataServer.id;
+            await updateSyncAuditoria(auditoriaRealizada.uuid, auditoriaRealizada.sync, auditoriaRealizada.server_id);
+        } catch (error) {
+            console.error(error);
+            toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${error}`);
+        } finally {
+            setSyncing(false);
+        }
     };
 
-    const checkAuditoriaRealizadaServer = () => {
-        apiAuditoriaServer(auditoriaRealizada)
-            .then((response) => response.json())
-            .then((data_server) => {
-                if (data_server.id) {
-                    auditoriaRealizada.server_id = data_server.id;
-                } else {
-                    auditoriaRealizada.sync = false;
-                    auditoriaRealizada.server_id = null;
-                    setSync(false);
-                }
-                updateSyncAuditoria(auditoriaRealizada.uuid, auditoriaRealizada.sync, auditoriaRealizada.server_id);
-            })
-            .catch((error) => {
-                console.log(error);
-                toast.error(`Error al consultar auditoria ID: ${auditoriaRealizada.uuid} ${error}`);
-                setSyncing(false);
-            })
+    const checkAuditoriaRealizadaServer = async () => {
+        try {
+            const response = await apiAuditoriaServer(auditoriaRealizada);
+            const dataServer = await response.json();
+            if (dataServer?.id) {
+                auditoriaRealizada.server_id = dataServer.id;
+            } else {
+                auditoriaRealizada.sync = false;
+                auditoriaRealizada.server_id = null;
+                setSync(false);
+            }
+            await updateSyncAuditoria(auditoriaRealizada.uuid, auditoriaRealizada.sync, auditoriaRealizada.server_id);
+        } catch (error) {
+            console.error(error);
+            toast.error(`Error al consultar auditoria ID: ${auditoriaRealizada.uuid} ${error}`);
+            setSyncing(false);
+        }
     }
 
     const deleteAuditoriaRealizada = (uuid) => {
@@ -177,75 +179,6 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
         handleCloseDialog();
     };
 
-    const CircularProgressWithLabel = ({label, value, maxValue, color}) => {
-        const safeValue = Number.isFinite(value) ? value : 0;
-        const safeMax = Number.isFinite(maxValue) && maxValue > 0 ? maxValue : 0;
-        const hasData = safeMax > 0;
-        const percent = hasData ? Math.round((safeValue / safeMax) * 100) : 0;
-
-        return (
-            <Box
-                sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "start",
-                    alignItems: "center",
-                }}
-            >
-                <Box
-                    sx={{
-                        position: "relative",
-                        display: "inline-flex"
-                    }}
-                >
-                    <CircularProgress
-                        variant="determinate"
-                        value={hasData ? percent : 0}
-                        size={48}
-                        thickness={4}
-                        color={color}
-                    />
-                    <Box
-                        sx={{
-                            top: 0,
-                            left: 0,
-                            bottom: 0,
-                            right: 0,
-                            position: "absolute",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                        }}
-                    >
-                        <Typography variant="caption" component="div" color="black">
-                            {hasData ? `${percent}%` : '—'}
-                        </Typography>
-                    </Box>
-                </Box>
-                <Box
-                    sx={{
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        pt: 1,
-                    }}
-                >
-                    <Typography
-                        variant="caption"
-                        color="black"
-                        align="center"
-                    >
-                        {label}
-                    </Typography>
-                    <Typography variant="caption" color="black" align="center">
-                        {safeValue}/{safeMax}
-                    </Typography>
-                </Box>
-            </Box>
-        );
-    };
-
     return (
         <>
             {isLoading ? (
@@ -253,18 +186,18 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                     <Paper
                         elevation={3}
                         sx={{
-                            display: "flex",
-                            justifyContent: "center",
-                            alignItems: "center",
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
                             mb: 2,
                             p: 1,
-                            width: "95%",
+                            width: '95%',
                         }}
                     >
                         <Alert
                             severity="info"
                             icon={<CircularProgress color="inherit" size={24}/>}
-                            sx={{width: "100%"}}
+                            sx={{width: '100%'}}
                         >
                             Cargando...
                         </Alert>
@@ -306,10 +239,17 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                 elevation={3}
                                 sx={{
                                     mb: 2,
-                                    width: "98%",
-                                    overflow: "visible",
+                                    width: '95dvw',
+                                    overflow: 'visible',
                                 }}
                             >
+                                <CardHeader
+                                    title={`ID: ${auditoriaRealizada.uuid}`}
+                                    sx={{
+                                        py: 1,
+                                        backgroundColor: 'secondary.main',
+                                    }}
+                                />
                                 <CardContent sx={{py: 1}}>
                                     <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
                                         <b>Fecha de realización: </b>
@@ -318,10 +258,6 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                     <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
                                         <b>Aplicada por: </b>
                                         {auditoriaRealizada.realizador}
-                                    </Typography>
-                                    <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
-                                        <b>ID: </b>
-                                        {auditoriaRealizada.uuid}
                                     </Typography>
                                     <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
                                         <b>Descripción: </b>
@@ -362,8 +298,8 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                         divider={<Divider orientation="vertical" flexItem/>}
                                         spacing={2}
                                         sx={{
-                                            display: "flex",
-                                            justifyContent: "space-around",
+                                            display: 'flex',
+                                            justifyContent: 'space-around',
                                             p: 2,
                                         }}
                                     >
@@ -389,8 +325,8 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                 </CardContent>
                                 <CardActions
                                     sx={{
-                                        display: "flex",
-                                        justifyContent: "space-around",
+                                        display: 'flex',
+                                        justifyContent: 'space-around',
                                     }}
                                 >
                                     {!sync && (
@@ -439,7 +375,7 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                             alt="Ver"
                                             startIcon={<VisibilityIcon/>}
                                             sx={{
-                                                backgroundColor: "#59185E",
+                                                backgroundColor: 'primary.main',
                                             }}
                                         >
                                             Ver
@@ -453,9 +389,9 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                             <Paper
                                 elevation={3}
                                 sx={{
-                                    display: "flex",
-                                    justifyContent: "center",
-                                    alignItems: "center",
+                                    display: 'flex',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
                                     mb: 2,
                                     p: 1,
                                 }}

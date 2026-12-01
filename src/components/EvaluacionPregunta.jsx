@@ -54,10 +54,10 @@ export function EvaluacionPregunta({pregunta, handleOption}) {
         <Box
             key={pregunta.id}
             sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "start",
-                alignItems: "start",
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'start',
+                alignItems: 'start',
             }}
         >
             {pregunta.tipo_id === 1 && (
@@ -66,7 +66,7 @@ export function EvaluacionPregunta({pregunta, handleOption}) {
                         p: 2,
                     }}
                 >
-                    <Typography variant="body1" sx={{fontWeight: "bold"}}>
+                    <Typography variant="body1" sx={{fontWeight: 'bold'}}>
                         {pregunta.pregunta}
                     </Typography>
                     <Divider/>
@@ -80,7 +80,7 @@ export function EvaluacionPregunta({pregunta, handleOption}) {
                 >
                     <Typography variant="body1">{pregunta.pregunta}</Typography>
                     {pregunta.norma_legal && (
-                        <Typography variant="body2" sx={{fontStyle: "italic"}}>
+                        <Typography variant="body2" sx={{fontStyle: 'italic'}}>
                             <b>Referencia:</b> {pregunta.norma_legal}
                         </Typography>
                     )}

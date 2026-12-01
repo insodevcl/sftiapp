@@ -129,7 +129,7 @@ export function HomePage() {
                 <Toolbar
                     variant="dense"
                     sx={{
-                        backgroundColor: 'background.primary',
+                        backgroundColor: 'primary.main',
                     }}
                 >
                     <IconButton
@@ -239,7 +239,7 @@ export function HomePage() {
                         <List
                             component="div"
                             sx={{
-                                backgroundColor: 'light.main',
+                                backgroundColor: 'secondary.main',
                             }}
                         >
                             <ListItemButton component={Link} to="/auditoria/disponible/lista/">
@@ -309,7 +309,7 @@ export function HomePage() {
                     pt: 8,
                     px: 2,
                     pb: 2,
-                    backgroundColor: 'background.main',
+                    backgroundColor: 'background.primary',
                 }}
             >
                 <Grid
@@ -384,22 +384,22 @@ export function HomePage() {
                             <Container
                                 sx={{
                                     p: 2,
-                                    backgroundColor: 'primary.main',
+                                    backgroundColor: 'secondary.main',
                                     borderBottomLeftRadius: 4,
                                     borderBottomRightRadius: 4,
                                 }}
                             >
                                 <Typography
-                                    variant="body1"
-                                    align="center"
-                                    color="white"
+                                    variant='body1'
+                                    align='center'
+                                    color='secondary.contrastText'
                                 >
                                     Auditorias
                                 </Typography>
                                 <Typography
-                                    variant="body1"
-                                    align="center"
-                                    color="white"
+                                    variant='body1'
+                                    align='center'
+                                    color='secondary.contrastText'
                                 >
                                     realizadas
                                 </Typography>

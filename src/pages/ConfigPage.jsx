@@ -99,21 +99,21 @@ export function ConfigPage() {
     return (
         <Box
             sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "start",
-                alignItems: "center",
-                height: "100vh",
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'start',
+                alignItems: 'center',
+                height: '100vh',
                 py: 10,
                 px: 4,
-                background: "linear-gradient(135deg, #010b02, #010b02, #59185E, #59185E)",
+                background: 'linear-gradient(135deg, #010b02, #010b02, #59185E, #59185E)',
             }}
         >
             <Box
                 sx={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
                     mb: 5,
                 }}
             >
@@ -127,7 +127,7 @@ export function ConfigPage() {
                 <InputLabel
                     id="id_label_server"
                     sx={{
-                        color: "white",
+                        color: 'white',
                         mb: 1
                     }}
                 >
@@ -143,7 +143,7 @@ export function ConfigPage() {
                         return (
                             <Box
                                 sx={{
-                                    display: "flex",
+                                    display: 'flex',
                                     gap: 1,
                                 }}
                             >
@@ -154,8 +154,8 @@ export function ConfigPage() {
                     }}
                     sx={{
                         mb: 2,
-                        background: "white",
-                        color: "text.secondary",
+                        background: 'white',
+                        color: 'text.secondary',
                     }}
                     {...register("server", {
                         required: true
@@ -186,8 +186,8 @@ export function ConfigPage() {
                     }}
                     sx={{
                         mb: 2,
-                        background: "white",
-                        color: "text.secondary",
+                        background: 'white',
+                        color: 'text.secondary',
                     }}
                     {...register("username", {
                         required: true
@@ -219,8 +219,8 @@ export function ConfigPage() {
                     }}
                     sx={{
                         mb: 2,
-                        background: "white",
-                        color: "text.secondary",
+                        background: 'white',
+                        color: 'text.secondary',
                     }}
                     {...register("password", {
                         required: true
@@ -234,15 +234,15 @@ export function ConfigPage() {
                     type="submit"
                     sx={{
                         mt: 3,
-                        backgroundColor: "white",
-                        color: "black",
-                        "&:hover": {
-                            backgroundColor: "primary.main",
-                            color: "white",
+                        backgroundColor: 'white',
+                        color: 'black',
+                        '&:hover': {
+                            backgroundColor: 'primary.main',
+                            color: 'white',
                         },
-                        "&:active": {
-                            backgroundColor: "primary.main",
-                            color: "white",
+                        '&:active': {
+                            backgroundColor: 'primary.main',
+                            color: 'white',
                         },
                     }}
                 >
@@ -252,7 +252,7 @@ export function ConfigPage() {
             <Backdrop
                 open={isOpenLoading}
                 sx={{
-                    color: "white",
+                    color: 'white',
                     zIndex: (theme) => theme.zIndex.drawer + 1,
                 }}
             >

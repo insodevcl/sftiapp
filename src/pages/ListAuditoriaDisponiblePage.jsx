@@ -32,7 +32,7 @@ export function ListAuditoriaDisponiblePage() {
                 <Toolbar
                     variant="dense"
                     sx={{
-                        backgroundColor: 'background.primary',
+                        backgroundColor: 'primary.main',
                     }}
                 >
                     <IconButton
@@ -59,16 +59,16 @@ export function ListAuditoriaDisponiblePage() {
                     pt: 8,
                     px: 1,
                     pb: 2,
-                    backgroundColor: 'background.main',
+                    backgroundColor: 'background.primary',
                 }}
             >
                 {!evaluacionesDisponible ? (
                     <Paper
                         elevation={3}
                         sx={{
-                            width: "90%",
+                            width: '90%',
                             p: 2,
-                            textAlign: "center",
+                            textAlign: 'center',
                         }}
                     >
                         <Skeleton
@@ -78,8 +78,8 @@ export function ListAuditoriaDisponiblePage() {
                         <Skeleton width="40%"/>
                         <Box
                             sx={{
-                                display: "flex",
-                                justifyContent: "end",
+                                display: 'flex',
+                                justifyContent: 'end',
                                 pt: 2,
                             }}
                         >
@@ -95,10 +95,9 @@ export function ListAuditoriaDisponiblePage() {
                         <Paper
                             elevation={3}
                             sx={{
-                                width: "98%",
-                                pt: 2,
-                                pb: 2,
-                                textAlign: "center",
+                                width: '85dvw',
+                                p: 2,
+                                textAlign: 'center',
                             }}
                         >
                             <SpeakerNotesOffIcon sx={{fontSize: 64}}/>

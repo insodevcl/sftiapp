@@ -21,53 +21,60 @@ export function EmpresaPage() {
         if (!storageConfig.userToken) return navigate('/config');
     }, []);
 
-    const handleSubmit = (e) => {
-        const empresaID = e.currentTarget.getAttribute('data-id');
-        storageConfig?.unidades?.map((unidad) => {
-            unidad?.empresas?.map(async (empresa) => {
-                if (empresa.id === parseInt(empresaID)) {
-                    storageConfig.empresaID = empresa.id;
-                    storageConfig.empresa = empresa.nombre;
-                    storageConfig.empresaDni = formatDni(empresa.rut);
-                    storageConfig.empresaLogo = empresa.logo;
-                    setConfigToStorage(storageConfig);
-                    setOpenLoading(true);
-                    toast.info('Descargando datos de la empresa seleccionada, por favor espere...');
-                    const statusUpdateData = await updateData();
-                    if (!statusUpdateData) {
-                        toast.error('Error al cargar los datos. Por favor, intente más tarde.');
-                        setOpenLoading(false);
-                        return null;
-                    }
-                    if (!getRealizadorFromConfig()) {
-                        toast.error(
-                            'Su usuario no tiene un trabajador asociado en esta empresa. ' +
-                            'Por favor, contacte al administrador.'
-                        );
-                        setOpenLoading(false);
-                        localStorage.clear();
-                        return navigate('/config');
-                    }
-                    setOpenLoading(false);
-                    navigate('/');
+    const handleSubmit = async (e) => {
+        const empresaID = parseInt(e.currentTarget.getAttribute('data-id'));
+        let match = null;
+        for (const unidad of (storageConfig?.unidades || [])) {
+            for (const empresa of (unidad?.empresas || [])) {
+                if (empresa.id === empresaID) {
+                    match = empresa;
+                    break;
                 }
-                return null;
-            });
-            return null;
-        });
-        return null;
+            }
+            if (match) break;
+        }
+        if (!match) return;
+
+        storageConfig.empresaID = match.id;
+        storageConfig.empresa = match.nombre;
+        storageConfig.empresaDni = formatDni(match.rut);
+        storageConfig.empresaLogo = match.logo_url;
+        await setConfigToStorage(storageConfig);
+        setOpenLoading(true);
+        toast.info('Descargando datos de la empresa seleccionada, por favor espere...');
+        try {
+            const statusUpdateData = await updateData();
+            if (!statusUpdateData) {
+                toast.error('Error al cargar los datos. Por favor, intente más tarde.');
+                return;
+            }
+            if (!getRealizadorFromConfig()) {
+                toast.error(
+                    'Su usuario no tiene un trabajador asociado en esta empresa. ' +
+                    'Por favor, contacte al administrador.'
+                );
+                localStorage.clear();
+                return navigate('/config');
+            }
+            navigate('/');
+        } catch (error) {
+            console.error('Error al cargar datos de empresa:', error);
+            toast.error('Error al cargar los datos. Por favor, intente más tarde.');
+        } finally {
+            setOpenLoading(false);
+        }
     };
 
     return (
         <Box
             sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "start",
-                alignItems: "start",
-                minHeight: "100vh",
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'start',
+                alignItems: 'start',
+                minHeight: '100vh',
                 p: 2,
-                background: "linear-gradient(135deg, #010b02, #010b02, #59185E, #59185E)",
+                background: 'linear-gradient(135deg, #010b02, #010b02, #59185E, #59185E)',
             }}
         >
             <Typography variant="h5" align="center" color="white" sx={{mb: 2}}>
@@ -77,14 +84,14 @@ export function EmpresaPage() {
                 <Box
                     key={unidad.id}
                     sx={{
-                        width: "100%",
+                        width: '100%',
                         mb: 2,
                     }}
                 >
                     <Typography
                         variant="h5"
                         sx={{
-                            color: "white",
+                            color: 'white',
                             mb: 1,
                         }}
                     >
@@ -92,12 +99,12 @@ export function EmpresaPage() {
                     </Typography>
                     <Box
                         sx={{
-                            display: "grid",
-                            gridTemplateColumns: "repeat(4, 1fr)",
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(4, 1fr)',
                             gap: 2,
                             py: 1,
                             px: 2,
-                            backgroundColor: "rgba(255, 255, 255, 0.34)",
+                            backgroundColor: 'rgba(255, 255, 255, 0.34)',
                             borderRadius: 2,
                         }}
                     >
@@ -105,10 +112,10 @@ export function EmpresaPage() {
                             <Box
                                 key={empresa.id}
                                 sx={{
-                                    display: "flex",
-                                    flexDirection: "column",
-                                    justifyContent: "start",
-                                    alignItems: "center",
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    justifyContent: 'start',
+                                    alignItems: 'center',
                                     gap: 1,
                                 }}
                             >
@@ -116,14 +123,14 @@ export function EmpresaPage() {
                                     key={empresa.id}
                                     data-id={empresa.id}
                                     alt={empresa.nombre}
-                                    src={empresa.logo}
+                                    src={empresa.logo_url}
                                     onClick={handleSubmit}
                                     sx={{
                                         width: 64,
                                         height: 64,
-                                        backgroundColor: "white",
-                                        color: "black",
-                                        cursor: "pointer",
+                                        backgroundColor: 'white',
+                                        color: 'black',
+                                        cursor: 'pointer',
                                     }}
                                     imgProps={{
                                         style: {
@@ -137,8 +144,8 @@ export function EmpresaPage() {
                                 <Typography
                                     variant="caption"
                                     sx={{
-                                        textAlign: "center",
-                                        color: "white",
+                                        textAlign: 'center',
+                                        color: 'white',
                                     }}
                                 >
                                     {empresa.nombre}
@@ -151,7 +158,7 @@ export function EmpresaPage() {
             <Backdrop
                 open={isOpenLoading}
                 sx={{
-                    color: "white",
+                    color: 'white',
                     zIndex: (theme) => theme.zIndex.drawer + 1,
                 }}
             >
