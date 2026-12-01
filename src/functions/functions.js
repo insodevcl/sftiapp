@@ -391,7 +391,8 @@ export const updateData = () => {
 export const getRealizadorFromConfig = () => {
     const storageConfig = getConfigFromStorage();
     const trabajadores = JSON.parse(localStorage.getItem('trabajador')) || [];
-    return trabajadores.find((x) => x.usuario_id === storageConfig.userID) || null;
+    if (!storageConfig.userID) return null;
+    return trabajadores.find((x) => Number(x.usuario_id) === Number(storageConfig.userID)) || null;
 }
 
 export const getCriticidadFromStorage = (id) => {

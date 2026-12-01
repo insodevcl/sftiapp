@@ -197,6 +197,13 @@ export function NewAuditoriaPage() {
             }, 1000);
             return toast.warning('Por favor, responda todas las preguntas antes de continuar');
         }
+        if (!realizador) {
+            setSubmitting(false);
+            return toast.error(
+                'Su usuario no tiene un trabajador asociado en esta empresa. ' +
+                'Por favor, contacte al administrador.'
+            );
+        }
         data['uuid'] = generateUUIDForAuditoria();
         data['user_id'] = storageConfig.userID;
         data['fecha'] = new Date().toJSON();
