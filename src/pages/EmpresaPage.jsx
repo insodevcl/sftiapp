@@ -8,7 +8,6 @@ import {
     formatDni,
     getShortCompanyName,
     getRealizadorFromConfig,
-    initializeStorage,
     updateData
 } from '../functions/functions';
 
@@ -47,7 +46,6 @@ export function EmpresaPage() {
                         );
                         setOpenLoading(false);
                         localStorage.clear();
-                        initializeStorage();
                         return navigate('/config');
                     }
                     setOpenLoading(false);

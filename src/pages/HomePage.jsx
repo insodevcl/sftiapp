@@ -57,10 +57,10 @@ export function HomePage() {
 
     useEffect(() => {
         document.title = 'Inicio';
-        initializeStorage();
         if (!storageConfig.userToken) return navigate('/config');
         if (!storageConfig.serverUrl) return navigate('/config');
         if (!storageConfig.empresaID) return navigate('/empresa');
+        initializeStorage();
         if (navigator.onLine) {
             updateData().catch(() => {
                 toast.error('Error al cargar los datos. Por favor, intente más tarde.');
@@ -107,16 +107,8 @@ export function HomePage() {
     };
 
     const handleLogout = () => {
-        if (navigator.onLine) {
-            localStorage.clear();
-            initializeStorage();
-            navigate('/config');
-        } else {
-            toast.error(
-                'Conexión a internet no disponible. No es posible cerrar sesión. ' +
-                'Por favor, intente más tarde.'
-            );
-        }
+        localStorage.clear();
+        navigate('/config');
     };
 
     const countAuditoriasRealizadas = () => {
