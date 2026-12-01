@@ -192,7 +192,7 @@ export const apiLogin = (serverUrl, username, password) => {
 };
 
 
-// Verifica si la auditoria esta en el servidor
+// Verifica si la auditoria está en el servidor
 export const apiAuditoriaServer = (data) => {
     const {serverUrl, empresaDni, headers} = getApiHeaders();
     const baseURL = `${httpProtocol}://${serverUrl}/api/app/empresa/${empresaDni}/auditoria/check/`;

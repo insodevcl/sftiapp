@@ -7,6 +7,8 @@ import {
     setConfigToStorage,
     formatDni,
     getShortCompanyName,
+    getRealizadorFromConfig,
+    initializeStorage,
     updateData
 } from '../functions/functions';
 
@@ -33,13 +35,23 @@ export function EmpresaPage() {
                     setOpenLoading(true);
                     toast.info('Descargando datos de la empresa seleccionada, por favor espere...');
                     const statusUpdateData = await updateData();
-                    if (statusUpdateData) {
-                        setOpenLoading(false);
-                        navigate('/');
-                    } else {
+                    if (!statusUpdateData) {
                         toast.error('Error al cargar los datos. Por favor, intente más tarde.');
                         setOpenLoading(false);
+                        return null;
                     }
+                    if (!getRealizadorFromConfig()) {
+                        toast.error(
+                            'Su usuario no tiene un trabajador asociado en esta empresa. ' +
+                            'Por favor, contacte al administrador.'
+                        );
+                        setOpenLoading(false);
+                        localStorage.clear();
+                        initializeStorage();
+                        return navigate('/config');
+                    }
+                    setOpenLoading(false);
+                    navigate('/');
                 }
                 return null;
             });
