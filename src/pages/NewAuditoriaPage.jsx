@@ -79,6 +79,7 @@ export function NewAuditoriaPage() {
     const [submitting, setSubmitting] = useState(false);
     const [nPreguntas, setNPreguntas] = useState(0);
     const [nRespuestas, setNRespuestas] = useState(0);
+    const [isLoading, setIsLoading] = useState(true);
     const navigate = useNavigate();
     const {
         register,
@@ -144,6 +145,7 @@ export function NewAuditoriaPage() {
         setTimeout(() => {
             setOpenLoading(false);
         }, 3000);
+        setIsLoading(false);
     }, [id]);
 
     useEffect(() => {
@@ -414,7 +416,7 @@ export function NewAuditoriaPage() {
         );
     };
 
-    if (!evaluacion || !storageConfig || !realizador) {
+    if (isLoading) {
         return (
             <Box sx={{
                 display: 'flex',
@@ -425,6 +427,24 @@ export function NewAuditoriaPage() {
                 <CircularProgress color="inherit"/>
             </Box>
         );
+    }
+
+    if (!realizador) {
+        toast.error(
+            'Su usuario no tiene un trabajador asociado en esta empresa. ' +
+            'Por favor, contacte al administrador.'
+        );
+        return navigate('/');
+    }
+
+    if (!evaluacion) {
+        toast.error('La evaluación solicitada no existe o no está disponible.');
+        return navigate('/');
+    }
+
+    if (!storageConfig) {
+        toast.error('No hay una sesión activa. Por favor, inicie sesión nuevamente.');
+        return navigate('/config');
     }
 
     return (
