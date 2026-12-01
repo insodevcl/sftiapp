@@ -8,7 +8,6 @@ import {
     formatDni,
     getShortCompanyName,
     getRealizadorFromConfig,
-    initializeStorage,
     updateData
 } from '../functions/functions';
 
@@ -55,7 +54,6 @@ export function EmpresaPage() {
                     'Por favor, contacte al administrador.'
                 );
                 localStorage.clear();
-                initializeStorage();
                 return navigate('/config');
             }
             navigate('/');
