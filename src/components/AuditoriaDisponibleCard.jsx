@@ -15,7 +15,7 @@ export function AuditoriaDisponibleCard({auditoria}) {
               elevation={3}
               sx={{
                   mb: 2,
-                  width: '95dvw',
+                  width: '100%',
                   overflow: "visible",
               }}
         >
