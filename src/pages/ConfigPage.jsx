@@ -14,6 +14,7 @@ import {
     Button,
     IconButton,
     Alert,
+    Typography,
 } from '@mui/material';
 import DnsIcon from '@mui/icons-material/Dns';
 import AccountCircle from '@mui/icons-material/AccountCircle';
@@ -21,7 +22,7 @@ import LockIcon from '@mui/icons-material/Lock';
 import LoginIcon from '@mui/icons-material/Login';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import {getConfigFromStorage, setConfigToStorage} from '../functions/functions';
+import {getConfigFromStorage, setConfigToStorage, getAppVersion} from '../functions/functions';
 import {apiServers, apiToken, apiUser} from '../functions/api';
 
 export function ConfigPage() {
@@ -99,13 +100,16 @@ export function ConfigPage() {
     return (
         <Box
             sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'start',
-                alignItems: 'center',
-                height: '100vh',
-                py: 10,
-                px: 4,
+                display: 'grid',
+                gridTemplateRows: 'auto 1fr auto',
+                gridTemplateColumns: '1fr',
+                justifyItems: 'center',
+                boxSizing: 'border-box',
+                minHeight: '100vh',
+                paddingTop: '80px',
+                paddingBottom: '16px',
+                paddingLeft: '32px',
+                paddingRight: '32px',
                 background: 'linear-gradient(135deg, #010b02, #010b02, #59185E, #59185E)',
             }}
         >
@@ -123,7 +127,10 @@ export function ConfigPage() {
                     height="96"
                 />
             </Box>
-            <form onSubmit={onSubmit}>
+            <form
+                onSubmit={onSubmit}
+                style={{alignSelf: "start"}}
+            >
                 <InputLabel
                     id="id_label_server"
                     sx={{
@@ -249,6 +256,21 @@ export function ConfigPage() {
                     Ingresar
                 </Button>
             </form>
+            <Box
+                sx={{
+                    justifySelf: 'start',
+                    alignSelf: 'end',
+                }}
+            >
+                <Typography
+                    variant="caption"
+                    sx={{
+                        color: 'rgba(255, 255, 255, 0.6)',
+                    }}
+                >
+                    Versión {getAppVersion()}
+                </Typography>
+            </Box>
             <Backdrop
                 open={isOpenLoading}
                 sx={{

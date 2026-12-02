@@ -39,8 +39,9 @@
     "scripts": {
         "predeploy": "npm run build",
         "deploy": "gh-pages -d build",
-        "start": "react-scripts start",
-        "build": "react-scripts build",
+        "generate-version-env": "node scripts/generate-version-env.js",
+        "start": "npm run generate-version-env && react-scripts start",
+        "build": "npm run generate-version-env && react-scripts build",
         "test": "react-scripts test",
         "eject": "react-scripts eject"
     },

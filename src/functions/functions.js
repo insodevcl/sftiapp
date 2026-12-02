@@ -257,6 +257,8 @@ export const getShortCompanyName = (name) => {
     return `${words[0].substring(0, 1)} ${words[0].substring(1, 2)}`;
 };
 
+export const getAppVersion = () => process.env.REACT_APP_VERSION || '';
+
 export const updateData = () => {
     const storageConfig = getConfigFromStorage();
     return Promise.all([

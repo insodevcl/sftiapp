@@ -42,6 +42,7 @@ import {
     getConfigFromStorage,
     setConfigToStorage,
     getShortCompanyName,
+    getAppVersion,
     updateData
 } from '../functions/functions';
 
@@ -174,7 +175,12 @@ export function HomePage() {
                     component="nav"
                     aria-labelledby="nested-list-subheader"
                     sx={{
-                        pt: 0,
+                        p: 0,
+                        display: 'grid',
+                        gridTemplateRows: 'auto 1fr auto',
+                        gridTemplateColumns: '1fr',
+                        boxSizing: 'border-box',
+                        minHeight: '100vh',
                     }}
                 >
                     <ListItem
@@ -199,79 +205,95 @@ export function HomePage() {
                                 <CloseIcon/>
                             </ListItemIcon>
                         </ListItemButton>
+                        <Divider/>
                     </ListItem>
-                    <Divider/>
-                    <ListItem sx={{width: drawerWidth}}>
-                        <Avatar
-                            alt="Logo empresa"
-                            src={storageConfig.empresaLogo}
-                            sx={{
-                                width: 60,
-                                height: 60,
-                                mr: 2,
-                                boxShadow: 4,
-                            }}
-                            imgProps={{
-                                style: {
-                                    objectFit: 'contain',
-                                    width: '85%',
-                                },
-                            }}
-                        >
-                            {getShortCompanyName(storageConfig.empresa)}
-                        </Avatar>
-                        <ListItemText primary={storageConfig.empresa}/>
-                    </ListItem>
-                    <Divider/>
-                    <ListItemButton
-                        onClick={handleClickSubMenu1}
-                    >
-                        <ListItemIcon>
-                            <ChecklistIcon/>
-                        </ListItemIcon>
-                        <ListItemText primary="Auditorias"/>
-                        {openSubMenu1 ? <ExpandLess/> : <ExpandMore/>}
-                    </ListItemButton>
-                    <Collapse
-                        in={openSubMenu1}
-                        timeout="auto"
-                        unmountOnExit>
-                        <List
-                            component="div"
-                            sx={{
-                                backgroundColor: 'secondary.main',
-                            }}
-                        >
-                            <ListItemButton component={Link} to="/auditoria/disponible/lista/">
+                    <ListItem sx={{
+                        width: drawerWidth,
+                        p: 0,
+                        alignItems: 'start',
+                    }}>
+                        <List>
+                            <ListItem>
+                                <Avatar
+                                    alt="Logo empresa"
+                                    src={storageConfig.empresaLogo}
+                                    sx={{
+                                        width: 60,
+                                        height: 60,
+                                        mr: 2,
+                                        boxShadow: 4,
+                                    }}
+                                    imgProps={{
+                                        style: {
+                                            objectFit: 'contain',
+                                            width: '85%',
+                                        },
+                                    }}
+                                >
+                                    {getShortCompanyName(storageConfig.empresa)}
+                                </Avatar>
+                                <ListItemText primary={storageConfig.empresa}/>
+                            </ListItem>
+                            <Divider/>
+                            <ListItemButton
+                                onClick={handleClickSubMenu1}
+                            >
                                 <ListItemIcon>
-                                    <ArrowRightIcon/>
+                                    <ChecklistIcon/>
                                 </ListItemIcon>
-                                <ListItemText primary="Disponibles"/>
+                                <ListItemText primary="Auditorias"/>
+                                {openSubMenu1 ? <ExpandLess/> : <ExpandMore/>}
+                            </ListItemButton>
+                            <Collapse
+                                in={openSubMenu1}
+                                timeout="auto"
+                                unmountOnExit>
+                                <List
+                                    component="div"
+                                    sx={{
+                                        backgroundColor: 'secondary.main',
+                                    }}
+                                >
+                                    <ListItemButton component={Link} to="/auditoria/disponible/lista/">
+                                        <ListItemIcon>
+                                            <ArrowRightIcon/>
+                                        </ListItemIcon>
+                                        <ListItemText primary="Disponibles"/>
+                                    </ListItemButton>
+                                    <Divider/>
+                                    <ListItemButton component={Link} to="/auditoria/realizada/lista/">
+                                        <ListItemIcon>
+                                            <ArrowRightIcon/>
+                                        </ListItemIcon>
+                                        <ListItemText primary="Realizadas"/>
+                                    </ListItemButton>
+                                </List>
+                            </Collapse>
+                            <Divider/>
+                            <ListItemButton onClick={handleChangeEmpresa}>
+                                <ListItemIcon>
+                                    <CachedIcon/>
+                                </ListItemIcon>
+                                <ListItemText primary="Cambiar empresa"/>
                             </ListItemButton>
                             <Divider/>
-                            <ListItemButton component={Link} to="/auditoria/realizada/lista/">
+                            <ListItemButton onClick={handleClickOpenDialog}>
                                 <ListItemIcon>
-                                    <ArrowRightIcon/>
+                                    <LogoutIcon/>
                                 </ListItemIcon>
-                                <ListItemText primary="Realizadas"/>
+                                <ListItemText primary="Cerrar sesión"/>
                             </ListItemButton>
                         </List>
-                    </Collapse>
-                    <Divider/>
-                    <ListItemButton onClick={handleChangeEmpresa}>
-                        <ListItemIcon>
-                            <CachedIcon/>
-                        </ListItemIcon>
-                        <ListItemText primary="Cambiar empresa"/>
-                    </ListItemButton>
-                    <Divider/>
-                    <ListItemButton onClick={handleClickOpenDialog}>
-                        <ListItemIcon>
-                            <LogoutIcon/>
-                        </ListItemIcon>
-                        <ListItemText primary="Cerrar sesión"/>
-                    </ListItemButton>
-                    <Divider/>
+                    </ListItem>
+                    <ListItem sx={{
+                        pt: 1,
+                        backgroundColor: 'light.main',
+                    }}>
+                        <Divider/>
+                        <Typography variant="caption" color="text.secondary">
+                            Versión {getAppVersion()}
+                        </Typography>
+                    </ListItem>
                 </List>
             </Drawer>
             <Dialog
