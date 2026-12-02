@@ -11,11 +11,11 @@ import {
     MenuItem,
     TextField,
     InputAdornment,
-    Button,
     IconButton,
     Alert,
     Typography,
 } from '@mui/material';
+import {LoadingButton} from '@mui/lab';
 import DnsIcon from '@mui/icons-material/Dns';
 import AccountCircle from '@mui/icons-material/AccountCircle';
 import LockIcon from '@mui/icons-material/Lock';
@@ -33,7 +33,7 @@ export function ConfigPage() {
     const {
         register,
         handleSubmit,
-        formState: {errors},
+        formState: {errors, isSubmitting},
     } = useForm();
 
     useEffect(() => {
@@ -57,12 +57,14 @@ export function ConfigPage() {
     };
 
     const onSubmit = handleSubmit(async (data) => {
+        if (isSubmitting) return;
         const server = findServer(data.server);
         await apiToken(server.url, data.username, data.password)
             .then((response) => {
                 if (response.status === 401) {
-                    toast.error('Usuario o contraseña incorrectos');
-                    return;
+                    const error = new Error('Credenciales incorrectas');
+                    error.isAuthError = true;
+                    throw error;
                 }
                 return response.json();
             })
@@ -90,7 +92,11 @@ export function ConfigPage() {
                     });
             })
             .catch((error) => {
-                toast.error('Error al conectar con el servidor. Por favor, intente más tarde.');
+                if (error.isAuthError) {
+                    toast.error('Usuario o contraseña incorrectas');
+                } else {
+                    toast.error('Error al conectar con el servidor. Por favor, intente más tarde.');
+                }
                 console.error(error);
             });
     });
@@ -234,11 +240,14 @@ export function ConfigPage() {
                     })}
                 />
                 {errors.password && <Alert severity="error">Este campo es requerido</Alert>}
-                <Button
+                <LoadingButton
                     variant="contained"
                     fullWidth
                     endIcon={<LoginIcon/>}
                     type="submit"
+                    loading={isSubmitting}
+                    loadingPosition="end"
+                    disabled={isSubmitting}
                     sx={{
                         mt: 3,
                         backgroundColor: 'white',
@@ -254,7 +263,7 @@ export function ConfigPage() {
                     }}
                 >
                     Ingresar
-                </Button>
+                </LoadingButton>
             </form>
             <Box
                 sx={{
