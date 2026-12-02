@@ -14,6 +14,7 @@
         "@testing-library/react": "^13.4.0",
         "@testing-library/user-event": "^13.5.0",
         "gh-pages": "^5.0.0",
+        "idb": "^8.0.4",
         "pwacompat": "^2.0.17",
         "react": "^18.3.1",
         "react-dom": "^18.3.1",
@@ -51,6 +52,11 @@
             "react-app/jest"
         ]
     },
+    "jest": {
+        "moduleNameMapper": {
+            "^@mui/material/(.*)$": "<rootDir>/node_modules/@mui/material/node/$1"
+        }
+    },
     "browserslist": {
         "production": [
             ">0.2%",
@@ -63,5 +69,8 @@
             "last 1 safari version"
         ]
     },
-    "homepage": "https://insodevcl.github.io"
+    "homepage": "https://insodevcl.github.io",
+    "devDependencies": {
+        "fake-indexeddb": "^6.2.8"
+    }
 }
