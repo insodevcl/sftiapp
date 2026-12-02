@@ -180,9 +180,41 @@ export const apiAuditoria = async () => {
 }
 
 export const apiAuditoriaPost = (serverUrl, data) => {
+    const {headers} = getApiHeaders();
     return fetch(`${httpProtocol}://${serverUrl}/api/app/auditoria/`, {
+        headers: headers,
         method: 'POST',
         body: JSON.stringify(data),
+    });
+};
+
+export const apiRespuestaPost = (serverUrl, idAuditoria, data) => {
+    const {headers} = getApiHeaders();
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/auditoria/${idAuditoria}/respuesta/`, {
+        headers: headers,
+        method: 'POST',
+        body: JSON.stringify(data),
+    });
+};
+
+export const apiTareaPost = (serverUrl, idAuditoria, data) => {
+    const {headers} = getApiHeaders();
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/auditoria/${idAuditoria}/tarea`, {
+        headers: headers,
+        method: 'POST',
+        body: JSON.stringify(data),
+    });
+};
+
+// El archivo se envía como multipart/form-data. No se define Content-Type para
+// que el navegador añada el boundary del multipart.
+export const apiImagenPost = (serverUrl, idAuditoria, formData) => {
+    const {headers} = getApiHeaders();
+    const {'Content-Type': contentType, ...multipartHeaders} = headers;
+    return fetch(`${httpProtocol}://${serverUrl}/api/app/auditoria/${idAuditoria}/imagen`, {
+        headers: multipartHeaders,
+        method: 'POST',
+        body: formData,
     });
 };
 

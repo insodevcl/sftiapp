@@ -24,14 +24,16 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import DeleteIcon from '@mui/icons-material/Delete';
 import {
     getConfigFromStorage,
+    getAllAuditoriaFromStorage,
     getEvaluacionFromStorage,
     stringToLocalDateTime,
     updateSyncAuditoria
 } from '../functions/functions';
 import {
-    apiAuditoriaPost,
     apiAuditoriaServer,
 } from "../functions/api";
+import {syncAuditoriaCompleta} from '../functions/sync';
+import {deleteRegistro} from '../functions/storage';
 import {CircularProgressWithLabel} from './CircularProgressWithLabel';
 
 export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealizada}) {
@@ -128,20 +130,18 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
     const syncAuditoria = async () => {
         setSyncing(true);
         try {
-            const response = await apiAuditoriaPost(storageConfig.serverUrl, auditoriaRealizada);
-            if (response.status !== 200) {
-                toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${response.statusText}`);
-                return;
-            }
-            const dataServer = await response.json();
-            if (!dataServer?.status) {
-                toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${dataServer?.message || ''}`);
+            const result = await syncAuditoriaCompleta(auditoriaRealizada.uuid);
+            if (!result.ok) {
+                toast.error(
+                    `Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ` +
+                    (result.errores.length ? result.errores.join('; ') : 'error desconocido')
+                );
                 return;
             }
             setSync(true);
             auditoriaRealizada.sync = true;
-            auditoriaRealizada.server_id = dataServer.id;
-            await updateSyncAuditoria(auditoriaRealizada.uuid, auditoriaRealizada.sync, auditoriaRealizada.server_id);
+            auditoriaRealizada.server_id = result.server_id;
+            await updateSyncAuditoria(auditoriaRealizada.uuid, true, result.server_id);
         } catch (error) {
             console.error(error);
             toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${error}`);
@@ -169,14 +169,17 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
         }
     }
 
-    const deleteAuditoriaRealizada = (uuid) => {
+    const deleteAuditoriaRealizada = async (uuid) => {
         console.log(`Auditoria delete: ${uuid}`);
-        const auditoriasRealizadas = JSON.parse(localStorage.getItem('auditoria'));
-        const index = auditoriasRealizadas.findIndex((x) => x.uuid === uuid);
-        auditoriasRealizadas.splice(index, 1);
-        localStorage.setItem('auditoria', JSON.stringify(auditoriasRealizadas));
-        setAuditoriasRealizada(auditoriasRealizadas);
-        handleCloseDialog();
+        try {
+            await deleteRegistro(uuid);
+            const auditoriasRealizadas = await getAllAuditoriaFromStorage(storageConfig.empresaID);
+            setAuditoriasRealizada(auditoriasRealizadas);
+            handleCloseDialog();
+        } catch (error) {
+            console.error(error);
+            toast.error(`Error al eliminar la auditoria ID: ${uuid} ${error}`);
+        }
     };
 
     return (

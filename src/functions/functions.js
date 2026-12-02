@@ -1,7 +1,6 @@
 import {v4 as uuidv4} from 'uuid';
 import {
     apiArea,
-    apiCargo,
     apiContratista,
     apiData,
     apiEquipo,
@@ -16,6 +15,15 @@ import {
     apiTrabajador,
     apiTransporte
 } from './api.js';
+import {
+    assembleRegistros,
+    assembleRegistro,
+    getAllRegistros,
+    getRegistros,
+    getRegistro,
+    migrateLocalStorageToIDB,
+    setSyncRegistro
+} from './storage.js';
 
 export const migrateLegacyAuditorias = () => {
     const legacyRaw = localStorage.getItem('auditorias');
@@ -72,8 +80,17 @@ export const migrateLegacyAuditorias = () => {
     localStorage.setItem('auditorias', JSON.stringify([]));
 };
 
-export const initializeStorage = () => {
+export const initializeStorage = async () => {
     migrateLegacyAuditorias();
+
+    // Las auditorías se guardan en IndexedDB. La migración es idempotente: si
+    // falla, el origen permanece en localStorage y se reintenta en el próximo
+    // arranque.
+    try {
+        await migrateLocalStorageToIDB();
+    } catch (error) {
+        console.error('Error al migrar las auditorías a IndexedDB:', error);
+    }
 
     if (!localStorage.getItem('config')) {
         localStorage.setItem(
@@ -100,23 +117,11 @@ export const initializeStorage = () => {
     if (!localStorage.getItem('todo_criticidad')) {
         localStorage.setItem('todo_criticidad', JSON.stringify([]));
     }
-    if (!localStorage.getItem('peligro_categoria')) {
-        localStorage.setItem('peligro_categoria', JSON.stringify([]));
-    }
-    if (!localStorage.getItem('peligro')) {
-        localStorage.setItem('peligro', JSON.stringify([]));
-    }
     if (!localStorage.getItem('evaluacion_tipo')) {
         localStorage.setItem('evaluacion_tipo', JSON.stringify([]));
     }
     if (!localStorage.getItem('evaluacion_especifica_categoria')) {
         localStorage.setItem('evaluacion_especifica_categoria', JSON.stringify([]));
-    }
-    if (!localStorage.getItem('evaluacion_estado')) {
-        localStorage.setItem('evaluacion_estado', JSON.stringify([]));
-    }
-    if (!localStorage.getItem('evaluacion_pregunta_tipo')) {
-        localStorage.setItem('evaluacion_pregunta_tipo', JSON.stringify([]));
     }
     if (!localStorage.getItem('trabajador')) {
         localStorage.setItem('trabajador', JSON.stringify([]));
@@ -133,11 +138,11 @@ export const initializeStorage = () => {
     if (!localStorage.getItem('area')) {
         localStorage.setItem('area', JSON.stringify([]));
     }
+    if (!localStorage.getItem('subarea')) {
+        localStorage.setItem('subarea', JSON.stringify([]));
+    }
     if (!localStorage.getItem('lugar')) {
         localStorage.setItem('lugar', JSON.stringify([]));
-    }
-    if (!localStorage.getItem('cargo')) {
-        localStorage.setItem('cargo', JSON.stringify([]));
     }
     if (!localStorage.getItem('herramienta')) {
         localStorage.setItem('herramienta', JSON.stringify([]));
@@ -157,19 +162,22 @@ export const initializeStorage = () => {
     if (!localStorage.getItem('equipo_emergencia')) {
         localStorage.setItem('equipo_emergencia', JSON.stringify([]));
     }
-    if (!localStorage.getItem('epp')) {
-        localStorage.setItem('epp', JSON.stringify([]));
-    }
     if (!localStorage.getItem('evaluacion')) {
         localStorage.setItem('evaluacion', JSON.stringify([]));
     }
-    if (!localStorage.getItem('auditoria')) {
-        localStorage.setItem('auditoria', JSON.stringify([]));
-    }
     // Módulo de cuasi-accidentes eliminado: se limpia la data huérfana.
     localStorage.removeItem('cuasiaccidente');
-    if (!localStorage.getItem('data')) {
-        localStorage.setItem('data', JSON.stringify({}));
+    // Catálogos que la app ya no utiliza: se limpian para liberar cuota.
+    for (const key of [
+        'data',
+        'epp',
+        'peligro_categoria',
+        'peligro',
+        'evaluacion_estado',
+        'evaluacion_pregunta_tipo',
+        'cargo'
+    ]) {
+        localStorage.removeItem(key);
     }
 };
 
@@ -228,19 +236,6 @@ export const stringToLocalDateTime = (string) => {
     return date.toLocaleString().replace(',', '');
 };
 
-export const fileToBase64 = (file) => {
-    const reader = new FileReader();
-    return new Promise((resolve, reject) => {
-        reader.onloadend = () => {
-            resolve(reader.result);
-        };
-        reader.onerror = (error) => {
-            reject(error);
-        };
-        reader.readAsDataURL(file);
-    });
-}
-
 export const formatDni = (dni) => {
     if (!dni) return '';
     dni = dni.toUpperCase();
@@ -268,7 +263,6 @@ export const updateData = () => {
         apiArea(),
         apiSubArea(),
         apiLugar(),
-        apiCargo(),
         apiTrabajador(),
         apiContratista(),
         apiEvaluacion(),
@@ -286,7 +280,6 @@ export const updateData = () => {
                     areaResponse,
                     subAreaResponse,
                     lugarResponse,
-                    cargoResponse,
                     trabajadorResponse,
                     contratistaResponse,
                     evaluacionResponse,
@@ -298,14 +291,9 @@ export const updateData = () => {
                 ]
             ) => {
                 await dataResponse.json().then((data) => {
-                    localStorage.setItem('data', JSON.stringify(data));
                     localStorage.setItem('todo_criticidad', JSON.stringify(data.todo_criticidad));
-                    localStorage.setItem('peligro_categoria', JSON.stringify(data.peligro_categoria));
-                    localStorage.setItem('peligro', JSON.stringify(data.peligro));
                     localStorage.setItem('evaluacion_tipo', JSON.stringify(data.evaluacion_tipo));
                     localStorage.setItem('evaluacion_especifica_categoria', JSON.stringify(data.evaluacion_especifica_categoria));
-                    localStorage.setItem('evaluacion_estado', JSON.stringify(data.evaluacion_estado));
-                    localStorage.setItem('evaluacion_pregunta_tipo', JSON.stringify(data.evaluacion_pregunta_tipo));
                 });
                 if (sucursalResponse.status === 401) {
                     localStorage.setItem('sucursal', JSON.stringify([]));
@@ -313,7 +301,6 @@ export const updateData = () => {
                     localStorage.setItem('area', JSON.stringify([]));
                     localStorage.setItem('subarea', JSON.stringify([]));
                     localStorage.setItem('lugar', JSON.stringify([]));
-                    localStorage.setItem('cargo', JSON.stringify([]));
                     localStorage.setItem('trabajador', JSON.stringify([]));
                     localStorage.setItem('contratista', JSON.stringify([]));
                     localStorage.setItem('herramienta', JSON.stringify([]));
@@ -343,10 +330,6 @@ export const updateData = () => {
 
                     await lugarResponse.json().then((lugarData) => {
                         localStorage.setItem('lugar', JSON.stringify(lugarData));
-                    });
-
-                    await cargoResponse.json().then((cargoData) => {
-                        localStorage.setItem('cargo', JSON.stringify(cargoData));
                     });
 
                     await trabajadorResponse.json().then((trabajadorData) => {
@@ -485,22 +468,22 @@ export const getEvaluacionFromStorage = (id) => {
     return evaluaciones.find((x) => x.id === parseInt(id)) || null;
 }
 
-export const getAllAuditoriaFromStorage = (empresa_id) => {
-    if (!empresa_id) return null;
-    const auditorias = JSON.parse(localStorage.getItem('auditoria') || '[]');
-    return auditorias.filter((x) => x.empresa_id === parseInt(empresa_id));
+export const getAllAuditoriaFromStorage = async (empresa_id) => {
+    if (!empresa_id) return [];
+    const registros = await getRegistros(empresa_id);
+    return assembleRegistros(registros);
 }
 
-export const getAuditoriaFromStorage = (uuid) => {
+export const getAuditoriaFromStorage = async (uuid) => {
     if (!uuid) return null;
-    const auditorias = JSON.parse(localStorage.getItem('auditoria')) || [];
-    return auditorias.find((x) => x.uuid === uuid) || null;
+    const registro = await getRegistro(uuid);
+    return assembleRegistro(registro);
 }
 
-export const generateUUIDForAuditoria = () => {
+export const generateUUIDForAuditoria = async () => {
     const uuid = uuidv4();
-    const auditorias = JSON.parse(localStorage.getItem('auditoria')) || [];
-    const existingAuditoria = auditorias.find((x) => x.id === uuid);
+    const registros = await getAllRegistros();
+    const existingAuditoria = registros.find((x) => x.uuid === uuid);
     if (existingAuditoria) {
         return generateUUIDForAuditoria();
     }
@@ -520,15 +503,6 @@ export const getPreguntaForEvaluacionFromStorage = (evaluacion_id, pregunta_id) 
     return null;
 }
 
-export const updateSyncAuditoria = (uuid, sync, server_id) => {
-    const storageAuditorias = localStorage.getItem('auditoria');
-    if (storageAuditorias) {
-        const auditorias = JSON.parse(storageAuditorias);
-        const index = auditorias.findIndex((x) => x.uuid === uuid);
-        if (index !== -1) {
-            auditorias[index].sync = sync;
-            if (server_id !== undefined) auditorias[index].server_id = server_id;
-            localStorage.setItem('auditoria', JSON.stringify(auditorias));
-        }
-    }
+export const updateSyncAuditoria = async (uuid, sync, server_id) => {
+    return setSyncRegistro(uuid, sync, server_id);
 };

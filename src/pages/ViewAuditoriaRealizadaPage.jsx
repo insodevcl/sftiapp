@@ -1,4 +1,4 @@
-import {useEffect} from 'react';
+import {useEffect, useState} from 'react';
 import {useParams, useNavigate} from 'react-router-dom';
 import {
     Box,
@@ -11,7 +11,9 @@ import {
     Paper,
     Stack,
     ImageList,
-    ImageListItem
+    ImageListItem,
+    Alert,
+    CircularProgress
 } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
@@ -26,12 +28,13 @@ import {
     getTrabajadorFromStorage,
     getCriticidadFromStorage,
 } from '../functions/functions';
+import {createImageUrls} from '../functions/storage';
 import {AuditoriaRespuesta} from '../components/AuditoriaRespuesta';
 
 export function ViewAuditoriaRealizadaPage() {
     const {uuid} = useParams();
-    const auditoria = getAuditoriaFromStorage(uuid)
-    const evaluacion = getEvaluacionFromStorage(auditoria.evaluacion_id)
+    const [auditoria, setAuditoria] = useState(null);
+    const [imagenes, setImagenes] = useState([]);
     const navigate = useNavigate();
     const storageConfig = getConfigFromStorage();
 
@@ -40,7 +43,29 @@ export function ViewAuditoriaRealizadaPage() {
         window.scrollTo(0, 0);
         if (!storageConfig.userToken) return navigate('/config');
         if (!storageConfig.empresaID) return navigate('/empresa');
-    }, []);
+
+        let objectUrls = [];
+        let cancelled = false;
+        getAuditoriaFromStorage(uuid)
+            .then((data) => {
+                if (!data || cancelled) return;
+                setAuditoria(data);
+                objectUrls = createImageUrls(data.imagenes);
+                setImagenes(objectUrls);
+            })
+            .catch((error) => {
+                console.error('Error al cargar la auditoría:', error);
+            });
+
+        return () => {
+            cancelled = true;
+            for (const url of objectUrls) {
+                URL.revokeObjectURL(url);
+            }
+        };
+    }, [uuid]);
+
+    const evaluacion = auditoria ? getEvaluacionFromStorage(auditoria.evaluacion_id) : null;
 
     const getAplicada = () => {
         let aplicada = undefined;
@@ -87,6 +112,42 @@ export function ViewAuditoriaRealizadaPage() {
         }
         return aplicada;
     };
+
+    if (!auditoria) {
+        return (
+            <Box
+                sx={{
+                    flexGrow: 1,
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    minHeight: '100vh',
+                }}
+            >
+                <CircularProgress/>
+            </Box>
+        );
+    }
+
+    if (!evaluacion) {
+        return (
+            <Box
+                sx={{
+                    flexGrow: 1,
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    minHeight: '100vh',
+                    p: 2,
+                }}
+            >
+                <Alert severity="warning">
+                    La auditoría <strong>ID: {auditoria.uuid}</strong> no se encuentra en la base de datos o su
+                    evaluación no está disponible.
+                </Alert>
+            </Box>
+        );
+    }
 
     return (
         <Box sx={{flexGrow: 1}}>
@@ -397,7 +458,7 @@ export function ViewAuditoriaRealizadaPage() {
                             Respaldo visual
                         </Typography>
                     </Container>
-                    {(!auditoria.imagenes || auditoria.imagenes.length === 0) ? (
+                    {(!imagenes || imagenes.length === 0) ? (
                         <Container
                             sx={{
                                 p: 2,
@@ -419,12 +480,12 @@ export function ViewAuditoriaRealizadaPage() {
                                 px: 1,
                             }}
                         >
-                            {auditoria.imagenes.map((imagen, index) => {
-                                const src = imagen?.base64 || imagen?.url;
+                            {imagenes.map((imagen, index) => {
+                                const src = imagen?.url;
                                 if (!src) return null;
                                 return (
                                     <ImageListItem
-                                        key={imagen.id || index}
+                                        key={imagen.uuid || index}
                                         sx={{
                                             border: '1px solid #ccc',
                                         }}

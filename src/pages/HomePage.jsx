@@ -39,12 +39,14 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import WavingHandIcon from '@mui/icons-material/WavingHand';
 import {
     initializeStorage,
+    getAllAuditoriaFromStorage,
     getConfigFromStorage,
     setConfigToStorage,
     getShortCompanyName,
     getAppVersion,
     updateData
 } from '../functions/functions';
+import {clearStorageDB} from '../functions/storage';
 
 export function HomePage() {
     const [isLoading, setIsLoading] = useState(false);
@@ -61,14 +63,16 @@ export function HomePage() {
         if (!storageConfig.userToken) return navigate('/config');
         if (!storageConfig.serverUrl) return navigate('/config');
         if (!storageConfig.empresaID) return navigate('/empresa');
-        initializeStorage();
+        initializeStorage()
+            .then(() => countAuditorias())
+            .catch((error) => {
+                console.error('Error al inicializar el almacenamiento local:', error);
+            });
         if (navigator.onLine) {
             updateData().catch(() => {
                 toast.error('Error al cargar los datos. Por favor, intente más tarde.');
             });
         }
-        countAuditoriasRealizadas();
-        countAuditoriasRealizadasNoSincronizadas();
     }, []);
 
     const handleDrawerOpen = () => {
@@ -107,21 +111,16 @@ export function HomePage() {
         }
     };
 
-    const handleLogout = () => {
+    const handleLogout = async () => {
+        await clearStorageDB();
         localStorage.clear();
         navigate('/config');
     };
 
-    const countAuditoriasRealizadas = () => {
-        const storageAuditorias = JSON.parse(localStorage.getItem('auditoria'));
-        const realizadas = storageAuditorias.filter((x) => x.empresa_id === storageConfig.empresaID);
+    const countAuditorias = async () => {
+        const realizadas = await getAllAuditoriaFromStorage(storageConfig.empresaID);
         setNAuditoriasRealizadas(realizadas.length);
-    };
-
-    const countAuditoriasRealizadasNoSincronizadas = () => {
-        const storageAuditorias = JSON.parse(localStorage.getItem('auditoria'));
-        const realizadas = storageAuditorias.filter((x) => x.empresa_id === storageConfig.empresaID && !x.sync);
-        setNAuditoriasRealizadasNoSincronizadas(realizadas.length);
+        setNAuditoriasRealizadasNoSincronizadas(realizadas.filter((x) => !x.sync).length);
     };
 
     return (

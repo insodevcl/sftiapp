@@ -1,5 +1,6 @@
 import {useState, useEffect} from 'react';
 import {useNavigate} from 'react-router-dom';
+import {toast} from 'react-toastify';
 import {Box, AppBar, Toolbar, Paper, IconButton, Typography, Skeleton} from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
@@ -24,9 +25,14 @@ export function ListAuditoriaRealizadaPage() {
         }, 200);
     }, []);
 
-    const searchAuditorias = () => {
-        const auditorias = getAllAuditoriaFromStorage(storageConfig.empresaID);
-        setAuditoriasRealizada(auditorias);
+    const searchAuditorias = async () => {
+        try {
+            const auditorias = await getAllAuditoriaFromStorage(storageConfig.empresaID);
+            setAuditoriasRealizada(auditorias);
+        } catch (error) {
+            console.error('Error al cargar las auditorías realizadas:', error);
+            toast.error('Error al cargar las auditorías realizadas. Por favor, intente más tarde.');
+        }
     }
 
     return (

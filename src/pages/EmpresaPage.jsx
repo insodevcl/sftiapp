@@ -10,6 +10,7 @@ import {
     getRealizadorFromConfig,
     updateData
 } from '../functions/functions';
+import {clearStorageDB} from '../functions/storage';
 
 export function EmpresaPage() {
     const navigate = useNavigate();
@@ -53,6 +54,7 @@ export function EmpresaPage() {
                     'Su usuario no tiene un trabajador asociado en esta empresa. ' +
                     'Por favor, contacte al administrador.'
                 );
+                await clearStorageDB();
                 localStorage.clear();
                 return navigate('/config');
             }

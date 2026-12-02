@@ -1,4 +1,4 @@
-import {useState, useEffect} from 'react';
+import {useState, useEffect, useRef} from 'react';
 import {useParams, useNavigate} from 'react-router-dom';
 import {useForm} from 'react-hook-form';
 import {toast} from 'react-toastify';
@@ -36,21 +36,29 @@ import {
     getSubAreaFromStorage,
     getSucursalFromStorage,
     getTrabajadorFromStorage,
-    updateSyncAuditoria,
     getEvaluacionFromStorage,
     getRealizadorFromConfig,
     getPreguntaForEvaluacionFromStorage,
     generateUUIDForAuditoria,
-    fileToBase64,
     getEquipoFromStorage,
     getMaquinariaFromStorage,
     getTransporteFromStorage,
     getInstalacionFromStorage,
     getEquipoEmergenciaFromStorage,
 } from '../functions/functions';
+import {
+    buildImagen,
+    buildRegistro,
+    buildRespuesta,
+    buildTarea,
+    saveImagenes,
+    saveRegistro,
+    saveRespuesta,
+    saveTarea,
+} from '../functions/storage';
+import {syncAuditoriaCompleta} from '../functions/sync';
 import {EvaluacionPregunta} from '../components/EvaluacionPregunta';
 import {AuditoriaTareaCard} from '../components/AuditoriaTareaCard';
-import {apiAuditoriaPost} from '../functions/api';
 import DeleteIcon from "@mui/icons-material/Delete";
 
 export function NewAuditoriaPage() {
@@ -80,6 +88,7 @@ export function NewAuditoriaPage() {
     const [nPreguntas, setNPreguntas] = useState(0);
     const [nRespuestas, setNRespuestas] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
+    const objectUrlsRef = useRef([]);
     const navigate = useNavigate();
     const {
         register,
@@ -125,7 +134,7 @@ export function NewAuditoriaPage() {
         setLugares(storageLugares);
         const storageAreas = JSON.parse(localStorage.getItem('area'));
         setAreas(storageAreas);
-        const storageSubAreas = JSON.parse(localStorage.getItem('subarea'));
+        const storageSubAreas = JSON.parse(localStorage.getItem('subarea')) || [];
         setSubAreas(storageSubAreas);
         const storageHerramientas = JSON.parse(localStorage.getItem('herramienta'));
         setHerramientas(storageHerramientas);
@@ -147,6 +156,47 @@ export function NewAuditoriaPage() {
         }, 3000);
         setIsLoading(false);
     }, [id]);
+
+    // Las imágenes se guardan como File (Blob) en IndexedDB. El object URL es
+    // sólo para la vista previa y debe revocarse para no filtrar memoria.
+    useEffect(() => {
+        return () => {
+            for (const url of objectUrlsRef.current) {
+                URL.revokeObjectURL(url);
+            }
+            objectUrlsRef.current = [];
+        };
+    }, []);
+
+    const handleImagesChange = (e) => {
+        const files = e.target.files;
+        if (!files) return;
+        const fileArray = [];
+        for (let file of files) {
+            const url = URL.createObjectURL(file);
+            objectUrlsRef.current.push(url);
+            fileArray.push({
+                name: file.name,
+                type: file.type,
+                size: file.size,
+                blob: file,
+                url,
+            });
+        }
+        setImagenes((prev) => [...prev, ...fileArray]);
+        e.target.value = null;
+    };
+
+    const removeImagen = (index) => {
+        setImagenes((prev) => {
+            const target = prev[index];
+            if (target?.url) {
+                URL.revokeObjectURL(target.url);
+                objectUrlsRef.current = objectUrlsRef.current.filter((url) => url !== target.url);
+            }
+            return prev.filter((_, i) => i !== index);
+        });
+    };
 
     useEffect(() => {
         countPreguntas();
@@ -191,7 +241,7 @@ export function NewAuditoriaPage() {
         setOpenDialog(false);
     };
 
-    const onSubmit = handleSubmit((data) => {
+    const onSubmit = handleSubmit(async (data) => {
         setSubmitting(true);
         if (nPreguntas !== nRespuestas) {
             setTimeout(() => {
@@ -206,7 +256,7 @@ export function NewAuditoriaPage() {
                 'Por favor, contacte al administrador.'
             );
         }
-        data['uuid'] = generateUUIDForAuditoria();
+        data['uuid'] = await generateUUIDForAuditoria();
         data['user_id'] = storageConfig.userID;
         data['fecha'] = new Date().toJSON();
         data['realizador'] = realizador.nombre;
@@ -231,35 +281,57 @@ export function NewAuditoriaPage() {
         data['evaluacion_id'] = evaluacion.id;
         data['server_id'] = null;
         data['sync'] = false;
-        const storageAuditoria = JSON.parse(localStorage.getItem('auditoria'));
-        storageAuditoria.push(data);
-        localStorage.setItem('auditoria', JSON.stringify(storageAuditoria));
+
+        try {
+            await saveAuditoria(data);
+        } catch (error) {
+            console.error('Error al guardar la auditoría:', error);
+            setSubmitting(false);
+            return toast.error(
+                'No se pudo guardar la auditoría. ' +
+                'Es posible que el almacenamiento local esté lleno. Por favor, intente más tarde.'
+            );
+        }
+
         toast.success('Auditoría guardada');
         if (navigator.onLine) {
-            return syncAuditoria(data);
+            return syncAuditoria(data.uuid);
         } else {
             return navigate('/');
         }
     });
 
-    const syncAuditoria = async (data) => {
+    const saveAuditoria = async (data) => {
+        const {respuestas: respuestasAudit, tareas: tareasAudit, imagenes: imagenesAudit, ...payload} = data;
+
+        await saveRegistro(buildRegistro(payload));
+
+        for (const respuesta of respuestasAudit) {
+            await saveRespuesta(buildRespuesta(data.uuid, respuesta));
+        }
+        for (const tarea of tareasAudit) {
+            await saveTarea(buildTarea(data.uuid, tarea));
+        }
+        if (imagenesAudit && imagenesAudit.length > 0) {
+            await saveImagenes(imagenesAudit.map((imagen) => buildImagen(data.uuid, imagen)));
+        }
+    };
+
+    const syncAuditoria = async (uuid) => {
         setOpenLoading(true);
-        await apiAuditoriaPost(storageConfig.serverUrl, data)
-            .then((response) => {
-                if (response.status === 200) {
-                    return response.json()
-                } else {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-            })
-            .then((server_data) => {
-                if (server_data.status) {
-                    updateSyncAuditoria(data.uuid, true, server_data.id);
-                }
-            })
-            .catch((error) => {
-                console.error('Error al sincronizar la auditoria:', error);
-            });
+        try {
+            const result = await syncAuditoriaCompleta(uuid);
+            if (!result.ok) {
+                console.error('Error al sincronizar la auditoria:', result.errores);
+                toast.error(
+                    `La auditoría se guardó localmente, pero no se pudo sincronizar completa: ` +
+                    result.errores.join('; ')
+                );
+            }
+        } catch (error) {
+            console.error('Error al sincronizar la auditoria:', error);
+            toast.error('La auditoría se guardó localmente, pero no se pudo sincronizar.');
+        }
 
         setTimeout(() => {
             setOpenLoading(false);
@@ -1039,24 +1111,7 @@ export function NewAuditoriaPage() {
                                         accept: "image/*",
                                         multiple: true
                                     }}
-                                    onChange={async (e) => {
-                                        const files = e.target.files;
-                                        if (files) {
-                                            const fileArray = [];
-                                            for (let file of files) {
-                                                fileArray.push({
-                                                    name: file.name,
-                                                    type: file.type,
-                                                    size: file.size,
-                                                    url: URL.createObjectURL(file),
-                                                    base64: await fileToBase64(file),
-                                                });
-                                            }
-                                            setImagenes((prev) => [...prev, ...fileArray]);
-                                            console.log(fileArray);
-                                            e.target.value = null;
-                                        }
-                                    }}
+                                    onChange={handleImagesChange}
                                 />
                             </Container>
                             <Divider/>
@@ -1087,11 +1142,7 @@ export function NewAuditoriaPage() {
                                             }}
                                         />
                                         <IconButton
-                                            onClick={() => {
-                                                setImagenes((prev) =>
-                                                    prev.filter((_, i) => i !== index)
-                                                );
-                                            }}
+                                            onClick={() => removeImagen(index)}
                                             sx={{
                                                 position: 'absolute',
                                                 top: 0,
