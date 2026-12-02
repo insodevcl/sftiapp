@@ -51,7 +51,7 @@ no es sólo la cuota, sino el **patrón de escritura**:
 | Sincronización | Secuencial: auditoría → respuestas → tareas → imágenes |
 | Idempotencia | UUID propio por respuesta, tarea e imagen |
 | Imágenes | `multipart/form-data` binario, 1 POST por imagen |
-| Autenticación | `Authorization: Bearer` en los 4 POST (hoy `apiAuditoriaPost` lo omite) |
+| Autenticación | `Authorization: <userToken>` en los 4 POST (hoy `apiAuditoriaPost` lo omite) |
 | Logout | Borra `localStorage` **+** IndexedDB |
 | `workbox-background-sync` | Se mantiene instalado (sin cambios) |
 
@@ -124,13 +124,19 @@ payload) en 4 endpoints. Se conserva el prefijo `/api/app/` del resto de la app.
 | POST | `/api/app/auditoria/<int:id_auditoria>/tarea` | Una tarea (`uuid`, `pregunta_id`, `tarea`, `descripcion`, `supervisor_id`, `responsable_id`, `criticidad_id`, `fecha_cierre`) |
 | POST | `/api/app/auditoria/<int:id_auditoria>/imagen` | Una imagen: `multipart/form-data` con el archivo binario + `uuid` |
 
-Todos los POST incluyen `Authorization: Bearer <userToken>`.
+Todos los POST incluyen `Authorization: <userToken>` (el token en crudo, el mismo
+formato que usan el resto de las llamadas — ver §8.1).
 
 El `id_auditoria` es la clave ajena devuelta por el POST de la auditoría, por lo
 que el flujo es **secuencial**: la auditoría debe syncearse primero.
 
 Cada item lleva su propio `uuid` para garantizar la idempotencia en el backend:
 un reintento no debe duplicar respuestas, tareas ni imágenes.
+
+> **La especificación completa para el backend**, con los bodies de ejemplo, las
+> reglas de idempotencia, los modelos Django, la configuración de S3, el checklist
+> de implementación y la secuencia de prueba con `curl`, está en
+> **[`contrato-api-auditoria-v2.0.0.md`](./contrato-api-auditoria-v2.0.0.md)**.
 
 ---
 
@@ -149,7 +155,7 @@ un reintento no debe duplicar respuestas, tareas ni imágenes.
 ```js
 export const PRUNE_IMAGES_AFTER_SYNC = false;
 ```
-Único punto de activación de la poda. Ver sección 7.
+Único punto de activación de la poda. Ver sección 6.
 
 ### Fase 2 — `src/functions/storage.js` (nuevo)
 Wrapper sobre `idb` con los 4 object stores y la API de la sección 3.
@@ -172,7 +178,7 @@ apiRespuestaPost(serverUrl, idAuditoria, data)   // POST /api/app/auditoria/<id>
 apiTareaPost(serverUrl, idAuditoria, data)       // POST /api/app/auditoria/<id>/tarea
 apiImagenPost(serverUrl, idAuditoria, formData)  // POST /api/app/auditoria/<id>/imagen
 ```
-- Los 4 con `Authorization: Bearer`. Hoy `apiAuditoriaPost` (`api.js:182`) lo
+- Los 4 con `Authorization: <userToken>`. Hoy `apiAuditoriaPost` (`api.js:182`) lo
   omite → se corrige.
 - `apiImagenPost` usa `FormData` y **no** setea `Content-Type` (el browser
   añade el boundary).
@@ -327,14 +333,26 @@ El backend con los 4 endpoints split **aún no existe**. Hasta que se implemente
 la app **no podrá sincronizar** contra el servidor actual. El guardado local en
 IndexedDB sí funciona y ya no pierde datos por cuota.
 
+La especificación que debe implementar el equipo backend está en
+**[`contrato-api-auditoria-v2.0.0.md`](./contrato-api-auditoria-v2.0.0.md)**.
+
+Resumen de lo que hay que hacer de ese lado:
+
+- **Crear** `POST /api/app/auditoria/<int:id>/respuesta/`, `.../tarea` y
+  `.../imagen`.
+- **Adaptar** `POST /api/app/auditoria/` para que `respuestas`, `tareas` e
+  `imagenes` sean opcionales (la v2.0.0 ya no los manda inline, pero la v1.9.2
+  sí) y para que el `uuid` de la auditoría sea único.
+- Las imágenes van a un **bucket de S3**.
+
 ### 8.1 Desviación respecto del plan: header de autenticación
 
-El planindicaba `Authorization: Bearer <token>`. La app ya envía el token **crudo**
-(`Authorization: <token>`), que es el formato que espera el backend actual
-(DRF `TokenAuthentication`). Como `apiAuditoriaPost` y `apiCuasiAccidentePost`
-no enviaban ningún header `Authorization`, se reutilizó `getApiHeaders()` —la misma
-fuente que usan el resto de las llamadas— en lugar de inventar un prefijo
-`Bearer` que rompería la autenticación.
+El plan indicaba `Authorization: Bearer <token>`. La app ya envía el token
+**crudo** (`Authorization: <token>`), que es el formato que espera el backend
+actual. Como `apiAuditoriaPost` y `apiCuasiAccidentePost` no enviaban ningún
+header `Authorization`, se reutilizó `getApiHeaders()` —la misma fuente que usan
+el resto de las llamadas— en lugar de inventar un prefijo `Bearer` que rompería
+la autenticación.
 
 ### 8.2 Desviación: `initializeStorage()` es async
 
