@@ -1,15 +1,13 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { toast } from "react-toastify";
+import {useState, useEffect} from 'react';
+import {Link} from 'react-router-dom';
+import {toast} from 'react-toastify';
 import {
-    Box,
     Dialog,
     DialogTitle,
     DialogContent,
     DialogContentText,
     DialogActions,
     Card,
-    CardHeader,
     CardContent,
     CardActions,
     Button,
@@ -18,27 +16,27 @@ import {
     Typography,
     Divider,
     Paper,
-    Alert,
-} from "@mui/material";
-import CloudDoneIcon from "@mui/icons-material/CloudDone";
-import CloudSyncIcon from "@mui/icons-material/CloudSync";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import DeleteIcon from "@mui/icons-material/Delete";
+    Alert, CardHeader,
+} from '@mui/material';
+import CloudDoneIcon from '@mui/icons-material/CloudDone';
+import CloudSyncIcon from '@mui/icons-material/CloudSync';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import DeleteIcon from '@mui/icons-material/Delete';
 import {
-    getStorageConfig,
-    getStorageData,
+    getConfigFromStorage,
+    getEvaluacionFromStorage,
     stringToLocalDateTime,
-} from "../functions/functions";
+    updateSyncAuditoria
+} from '../functions/functions';
 import {
-    apiAuditoria,
+    apiAuditoriaPost,
     apiAuditoriaServer,
 } from "../functions/api";
+import {CircularProgressWithLabel} from './CircularProgressWithLabel';
 
-export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealizadas,}) {
-    const storageConfig = getStorageConfig();
-    const storageData = getStorageData();
-    const [auditoria, setAuditoria] = useState(undefined);
-    const [subarea, setSubarea] = useState(undefined);
+export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealizada}) {
+    const storageConfig = getConfigFromStorage();
+    const evaluacion = getEvaluacionFromStorage(auditoriaRealizada.evaluacion_id);
     const [isLoading, setIsLoading] = useState(true);
     const [openDialog, setOpenDialog] = useState(false);
     const [online, setOnline] = useState(navigator.onLine);
@@ -52,22 +50,15 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
 
     useEffect(() => {
         setIsLoading(true);
-        const auditoria = storageData.auditorias.find(
-            (x) => x.id === auditoriaRealizada.auditoria_id
-        );
-        setAuditoria(auditoria);
-        storageData.areas?.map((area) => {
-            const subarea = area.subareas.find(
-                (x) => x.id === auditoriaRealizada.subarea_id
-            );
-            if (subarea) {
-                setSubarea(subarea);
-            }
-            return null;
-        });
-        window.addEventListener("online", () => setOnline(true));
-        window.addEventListener("offline", () => setOnline(false));
+        const handleOnline = () => setOnline(true);
+        const handleOffline = () => setOnline(false);
+        window.addEventListener('online', handleOnline);
+        window.addEventListener('offline', handleOffline);
         setIsLoading(false);
+        return () => {
+            window.removeEventListener('online', handleOnline);
+            window.removeEventListener('offline', handleOffline);
+        };
     }, []);
 
     useEffect(() => {
@@ -76,7 +67,7 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
         countRespuestasNo();
         countRespuestasNC();
         countRespuestasNA();
-    }, [auditoria, subarea]);
+    }, [evaluacion]);
 
     useEffect(() => {
         if (online) {
@@ -89,52 +80,41 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
     }, [online]);
 
     const countPreguntas = () => {
-        let n = 0;
-        auditoria?.grupos?.map((grupo) => {
-            grupo.preguntas?.map((pregunta) => {
-                if (pregunta.tipo_id === 2) {
-                    n++;
+        let contador = 0;
+        const grupos = evaluacion?.grupos || [];
+        grupos.forEach((grupo) => {
+            const preguntas = grupo?.preguntas || [];
+            preguntas.forEach((pregunta) => {
+                if (pregunta && pregunta.tipo_id === 2) {
+                    contador++;
                 }
-                return null;
             });
-            return null;
         });
-        setNPreguntas(n);
+        setNPreguntas(contador);
     };
 
     const countRespuestasSi = () => {
-        const respuestas = auditoriaRealizada.respuestas.filter(
-            (x) => x.respuesta === 1
-        );
-        setNRespuestasSi(respuestas.length);
+        const respuestas = auditoriaRealizada?.respuestas || [];
+        const filtered = respuestas.filter((x) => x && x.respuesta === 1);
+        setNRespuestasSi(filtered.length);
     };
 
     const countRespuestasNo = () => {
-        const respuestas = auditoriaRealizada.respuestas.filter(
-            (x) => x.respuesta === 2
-        );
-        setNRespuestasNo(respuestas.length);
+        const respuestas = auditoriaRealizada?.respuestas || [];
+        const filtered = respuestas.filter((x) => x && x.respuesta === 2);
+        setNRespuestasNo(filtered.length);
     };
 
     const countRespuestasNC = () => {
-        const respuestas = auditoriaRealizada.respuestas.filter(
-            (x) => x.respuesta === 3
-        );
-        setNRespuestasNC(respuestas.length);
+        const respuestas = auditoriaRealizada?.respuestas || [];
+        const filtered = respuestas.filter((x) => x && x.respuesta === 3);
+        setNRespuestasNC(filtered.length);
     };
 
     const countRespuestasNA = () => {
-        const respuestas = auditoriaRealizada.respuestas.filter(
-            (x) => x.respuesta === 0
-        );
-        setNRespuestasNA(respuestas.length);
-    };
-
-    const getRealizador = () => {
-        const realizador = storageData.trabajadores.find(
-            (x) => x.usuario === auditoriaRealizada.user_id
-        );
-        return realizador.nombre;
+        const respuestas = auditoriaRealizada?.respuestas || [];
+        const filtered = respuestas.filter((x) => x && x.respuesta === 0);
+        setNRespuestasNA(filtered.length);
     };
 
     const handleOpenDialog = () => {
@@ -145,130 +125,58 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
         setOpenDialog(false);
     };
 
-    const syncAuditoria = () => {
+    const syncAuditoria = async () => {
         setSyncing(true);
-        apiAuditoria(storageConfig.server, auditoriaRealizada)
-            .then((response) => {
-                if (response.status === 200) {
-                    return response.json()
-                } else {
-                    toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.id} ${response.statusText}`);
-                }
-            })
-            .then((data) => {
-                if (data.status) {
-                    setSync(true);
-                    auditoriaRealizada.sync = true;
-                    auditoriaRealizada.server_id = data.id;
-                    updateSyncAuditoriaRealizada(auditoriaRealizada.id, data.id);
-                } else {
-                    toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.id} ${data.message}`);
-                }
-                setSyncing(false);
-            })
-            .catch((error) => {
-                console.log(error);
-                toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.id} ${error}`);
-                setSyncing(false);
-            });
+        try {
+            const response = await apiAuditoriaPost(storageConfig.serverUrl, auditoriaRealizada);
+            if (response.status !== 200) {
+                toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${response.statusText}`);
+                return;
+            }
+            const dataServer = await response.json();
+            if (!dataServer?.status) {
+                toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${dataServer?.message || ''}`);
+                return;
+            }
+            setSync(true);
+            auditoriaRealizada.sync = true;
+            auditoriaRealizada.server_id = dataServer.id;
+            await updateSyncAuditoria(auditoriaRealizada.uuid, auditoriaRealizada.sync, auditoriaRealizada.server_id);
+        } catch (error) {
+            console.error(error);
+            toast.error(`Error al sincronizar auditoria ID: ${auditoriaRealizada.uuid} ${error}`);
+        } finally {
+            setSyncing(false);
+        }
     };
 
-    const checkAuditoriaRealizadaServer = () => {
-        apiAuditoriaServer(storageConfig.server, auditoriaRealizada)
-            .then((response) => response.json())
-            .then((data) => {
-                if (data.id) {
-                    auditoriaRealizada.server_id = data.id;
-                } else {
-                    auditoriaRealizada.sync = false;
-                    auditoriaRealizada.server_id = null;
-                    setSync(false);
-                }
-                updateSyncAuditoriaRealizada(auditoriaRealizada.id);
-            })
-            .catch((error) => {
-                console.log(error);
-                toast.error(`Error al consultar auditoria ID: ${auditoriaRealizada.id} ${error}`);
-                setSyncing(false);
-            })
+    const checkAuditoriaRealizadaServer = async () => {
+        try {
+            const response = await apiAuditoriaServer(auditoriaRealizada);
+            const dataServer = await response.json();
+            if (dataServer?.id) {
+                auditoriaRealizada.server_id = dataServer.id;
+            } else {
+                auditoriaRealizada.sync = false;
+                auditoriaRealizada.server_id = null;
+                setSync(false);
+            }
+            await updateSyncAuditoria(auditoriaRealizada.uuid, auditoriaRealizada.sync, auditoriaRealizada.server_id);
+        } catch (error) {
+            console.error(error);
+            toast.error(`Error al consultar auditoria ID: ${auditoriaRealizada.uuid} ${error}`);
+            setSyncing(false);
+        }
     }
 
-    const updateSyncAuditoriaRealizada = (id) => {
-        const realizadas = JSON.parse(localStorage.getItem("auditorias"));
-        const index = realizadas.findIndex((x) => x.id === id);
-        realizadas[index].sync = auditoriaRealizada.sync;
-        realizadas[index].server_id = auditoriaRealizada.server_id;
-        localStorage.setItem("auditorias", JSON.stringify(realizadas));
-        setAuditoriasRealizadas(realizadas);
-    };
-
-    const deleteAuditoriaRealizada = (id) => {
-        console.log("delete: " + id);
-        const realizadas = JSON.parse(localStorage.getItem("auditorias"));
-        const index = realizadas.findIndex((x) => x.id === id);
-        realizadas.splice(index, 1);
-        localStorage.setItem("auditorias", JSON.stringify(realizadas));
-        setAuditoriasRealizadas(realizadas);
+    const deleteAuditoriaRealizada = (uuid) => {
+        console.log(`Auditoria delete: ${uuid}`);
+        const auditoriasRealizadas = JSON.parse(localStorage.getItem('auditoria'));
+        const index = auditoriasRealizadas.findIndex((x) => x.uuid === uuid);
+        auditoriasRealizadas.splice(index, 1);
+        localStorage.setItem('auditoria', JSON.stringify(auditoriasRealizadas));
+        setAuditoriasRealizada(auditoriasRealizadas);
         handleCloseDialog();
-    };
-
-    const CircularProgressWithLabel = ({ label, value, maxValue, color }) => {
-        return (
-            <Box
-                sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "start",
-                    alignItems: "center",
-                }}
-            >
-                <Box sx={{ position: "relative", display: "inline-flex" }}>
-                    <CircularProgress
-                        variant="determinate"
-                        value={Math.round((value / maxValue) * 100)}
-                        size={48}
-                        thickness={4}
-                        color={color}
-                    />
-                    <Box
-                        sx={{
-                            top: 0,
-                            left: 0,
-                            bottom: 0,
-                            right: 0,
-                            position: "absolute",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                        }}
-                    >
-                        <Typography
-                            variant="caption"
-                            component="div"
-                            color="black"
-                        >
-                            {`${Math.round((value / maxValue) * 100)}%`}
-                        </Typography>
-                    </Box>
-                </Box>
-                <Box
-                    sx={{
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        pt: 1,
-                    }}
-                >
-                    <Typography variant="caption" color="black" align="center">
-                        {label}
-                    </Typography>
-                    <Typography variant="caption" color="black" align="center">
-                        {value}/{maxValue}
-                    </Typography>
-                </Box>
-            </Box>
-        );
     };
 
     return (
@@ -278,20 +186,18 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                     <Paper
                         elevation={3}
                         sx={{
-                            display: "flex",
-                            justifyContent: "center",
-                            alignItems: "center",
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
                             mb: 2,
                             p: 1,
-                            width: "95%",
+                            width: '95%',
                         }}
                     >
                         <Alert
                             severity="info"
-                            icon={
-                                <CircularProgress color="inherit" size={24} />
-                            }
-                            sx={{ width: "100%" }}
+                            icon={<CircularProgress color="inherit" size={24}/>}
+                            sx={{width: '100%'}}
                         >
                             Cargando...
                         </Alert>
@@ -299,7 +205,7 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                 </>
             ) : (
                 <>
-                    {auditoria && subarea ? (
+                    {evaluacion ? (
                         <>
                             <Dialog
                                 open={openDialog}
@@ -308,38 +214,22 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                 aria-describedby="alert-dialog-description"
                             >
                                 <DialogTitle id="alert-dialog-title">
-                                    {
-                                        "¿Desea eliminar esta auditoría realizada?"
-                                    }
+                                    {"¿Desea eliminar esta auditoría realizada?"}
                                 </DialogTitle>
                                 <DialogContent>
                                     <DialogContentText id="alert-dialog-description">
-                                        Esta auditoría{" "}
-                                        <b>({auditoria?.nombre})</b> realizada
-                                        el día{" "}
-                                        <b>
-                                            {stringToLocalDateTime(
-                                                auditoriaRealizada.fecha
-                                            )}
-                                        </b>
-                                        , no está sincronizada con el servidor y
-                                        será eliminada de forma permanente
-                                        <br />
-                                        <br />
+                                        Esta auditoría <b>({evaluacion.descripcion})</b> realizada el día
+                                        <b>{stringToLocalDateTime(auditoriaRealizada.fecha)}</b>,
+                                        no está sincronizada con el servidor y será eliminada de forma permanente,
+                                        lo que implicará que no podrá ser recuperada.
+                                        <br/>
+                                        <br/>
                                         ¿Desea continuar?
                                     </DialogContentText>
                                 </DialogContent>
                                 <DialogActions>
-                                    <Button onClick={handleCloseDialog}>
-                                        Cancelar
-                                    </Button>
-                                    <Button
-                                        onClick={() =>
-                                            deleteAuditoriaRealizada(
-                                                auditoriaRealizada.id
-                                            )
-                                        }
-                                    >
+                                    <Button onClick={handleCloseDialog}>Cancelar</Button>
+                                    <Button onClick={() => deleteAuditoriaRealizada(auditoriaRealizada.uuid)}>
                                         Continuar
                                     </Button>
                                 </DialogActions>
@@ -349,118 +239,94 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                 elevation={3}
                                 sx={{
                                     mb: 2,
-                                    width: "98%",
-                                    overflow: "visible",
+                                    width: '95dvw',
+                                    overflow: 'visible',
                                 }}
                             >
                                 <CardHeader
-                                    title={auditoria.nombre}
-                                    sx={{ py: 1 }}
+                                    title={`ID: ${auditoriaRealizada.uuid}`}
+                                    sx={{
+                                        py: 1,
+                                        backgroundColor: 'secondary.main',
+                                    }}
                                 />
-                                <CardContent sx={{ py: 1 }}>
-                                    <Typography
-                                        variant="body2"
-                                        color="text.secondary"
-                                        sx={{ mb: 1 }}
-                                    >
-                                        <b>Aplicada por: </b>
-                                        {getRealizador()}
-                                    </Typography>
-                                    <Typography
-                                        variant="body2"
-                                        color="text.secondary"
-                                        sx={{ mb: 1 }}
-                                    >
+                                <CardContent sx={{py: 1}}>
+                                    <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
                                         <b>Fecha de realización: </b>
-                                        {stringToLocalDateTime(
-                                            auditoriaRealizada.fecha
-                                        )}
+                                        {stringToLocalDateTime(auditoriaRealizada.fecha)}
                                     </Typography>
-                                    <Typography
-                                        variant="body2"
-                                        color="text.secondary"
-                                        sx={{ mb: 1 }}
-                                    >
+                                    <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
+                                        <b>Aplicada por: </b>
+                                        {auditoriaRealizada.realizador}
+                                    </Typography>
+                                    <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
                                         <b>Descripción: </b>
-                                        {auditoria.descripcion}
+                                        {evaluacion.descripcion}
                                     </Typography>
-                                    <Typography
-                                        variant="body2"
-                                        color="text.secondary"
-                                        sx={{ mb: 1 }}
-                                    >
+                                    <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
                                         <b>Tipo: </b>
-                                        {auditoria.tipo}
+                                        {evaluacion.tipo}
                                     </Typography>
-                                    <Typography
-                                        variant="body2"
-                                        color="text.secondary"
-                                        sx={{ mb: 1 }}
-                                    >
+                                    <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
                                         <b>Categoría: </b>
-                                        {auditoria.categoria
-                                            ? auditoria.categoria
-                                            : "N/A"}
+                                        {evaluacion.categoria || "N/A"}
                                     </Typography>
-                                    <Typography
-                                        variant="body2"
-                                        color="text.secondary"
-                                        sx={{ mb: 1 }}
-                                    >
+                                    <Typography variant="body2" color="text.secondary" sx={{mb: 1}}>
                                         <b>Subárea: </b>
-                                        {subarea ? subarea.nombre : "N/A"}
+                                        {auditoriaRealizada.subarea || "N/A"}
                                     </Typography>
+                                    {nRespuestasNA > 0 && (
+                                        <Alert
+                                            severity="warning"
+                                            sx={{
+                                                my: 2
+                                            }}
+                                        >
+                                            <b>Nota:</b> La auditoría contiene preguntas con la respuesta "No aplica"
+                                            ({nRespuestasNA}).
+                                            <Divider
+                                                sx={{
+                                                    my: 1,
+                                                    opacity: 0.5,
+                                                }}
+                                            />
+                                            Estas preguntas no se consideran para el cálculo de cumplimiento.
+                                        </Alert>
+                                    )}
                                     <Stack
                                         direction="row"
-                                        divider={
-                                            <Divider
-                                                orientation="vertical"
-                                                flexItem
-                                            />
-                                        }
+                                        divider={<Divider orientation="vertical" flexItem/>}
                                         spacing={2}
                                         sx={{
-                                            display: "flex",
-                                            justifyContent: "space-around",
+                                            display: 'flex',
+                                            justifyContent: 'space-around',
                                             p: 2,
                                         }}
                                     >
                                         <CircularProgressWithLabel
                                             label="Cumple"
                                             value={nRespuestasSi}
-                                            maxValue={
-                                                nPreguntas - nRespuestasNA
-                                            }
+                                            maxValue={nPreguntas - nRespuestasNA}
                                             color="success"
                                         />
                                         <CircularProgressWithLabel
                                             label="No cumple"
                                             value={nRespuestasNo}
-                                            maxValue={
-                                                nPreguntas - nRespuestasNA
-                                            }
+                                            maxValue={nPreguntas - nRespuestasNA}
                                             color="error"
                                         />
                                         <CircularProgressWithLabel
-                                            label="Corección"
+                                            label="Corrección"
                                             value={nRespuestasNC}
-                                            maxValue={
-                                                nPreguntas - nRespuestasNA
-                                            }
+                                            maxValue={nPreguntas - nRespuestasNA}
                                             color="warning"
-                                        />
-                                        <CircularProgressWithLabel
-                                            label="No aplica"
-                                            value={nRespuestasNA}
-                                            maxValue={nPreguntas}
-                                            color="info"
                                         />
                                     </Stack>
                                 </CardContent>
                                 <CardActions
                                     sx={{
-                                        display: "flex",
-                                        justifyContent: "space-around",
+                                        display: 'flex',
+                                        justifyContent: 'space-around',
                                     }}
                                 >
                                     {!sync && (
@@ -469,14 +335,14 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                             variant="contained"
                                             color="error"
                                             alt="Eliminar"
-                                            startIcon={<DeleteIcon />}
+                                            startIcon={<DeleteIcon/>}
                                             onClick={handleOpenDialog}
                                         >
                                             Eliminar
                                         </Button>
                                     )}
                                     {syncing ? (
-                                        <CircularProgress size={24} />
+                                        <CircularProgress size={24}/>
                                     ) : (
                                         <>
                                             {sync ? (
@@ -485,7 +351,7 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                                     variant="text"
                                                     color="success"
                                                 >
-                                                    <CloudDoneIcon />
+                                                    <CloudDoneIcon/>
                                                 </Button>
                                             ) : (
                                                 <Button
@@ -493,9 +359,7 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                                     variant="contained"
                                                     color="warning"
                                                     alt="Sincronizar"
-                                                    startIcon={
-                                                        <CloudSyncIcon />
-                                                    }
+                                                    startIcon={<CloudSyncIcon/>}
                                                     onClick={syncAuditoria}
                                                     disabled={!navigator.onLine}
                                                 >
@@ -504,16 +368,14 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                                             )}
                                         </>
                                     )}
-                                    <Link
-                                        to={`/auditoria/realizada/ver/${auditoriaRealizada.id}`}
-                                    >
+                                    <Link to={`/auditoria/realizada/ver/${auditoriaRealizada.uuid}`}>
                                         <Button
                                             size="small"
                                             variant="contained"
                                             alt="Ver"
-                                            startIcon={<VisibilityIcon />}
+                                            startIcon={<VisibilityIcon/>}
                                             sx={{
-                                                backgroundColor: "#59185E",
+                                                backgroundColor: 'primary.main',
                                             }}
                                         >
                                             Ver
@@ -527,22 +389,20 @@ export function AuditoriaRealizadaCard({auditoriaRealizada, setAuditoriasRealiza
                             <Paper
                                 elevation={3}
                                 sx={{
-                                    display: "flex",
-                                    justifyContent: "center",
-                                    alignItems: "center",
+                                    display: 'flex',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
                                     mb: 2,
                                     p: 1,
                                 }}
                             >
                                 <Alert severity="warning">
-                                    La auditoría realizada{" "}
-                                    <strong>ID: {auditoriaRealizada.id}</strong>{" "}
-                                    no se encuentra en la base de datos o esta
-                                    deshabilitada
-                                    <br />
+                                    La auditoría realizada <strong>ID: {auditoriaRealizada.uuid}</strong> no se
+                                    encuentra en la base de datos o esta deshabilitada
+                                    <br/>
                                     <em>
-                                        <strong>ID servidor: </strong>
-                                        {auditoriaRealizada.auditoria_id}
+                                        <strong>Servidor: </strong>
+                                        {storageConfig.serverUrl}
                                     </em>
                                 </Alert>
                             </Paper>

@@ -1,24 +1,24 @@
-import { useState } from "react";
+import {useState} from 'react';
 import {
     Box,
     Container,
     Divider,
     Typography,
     ToggleButtonGroup,
-} from "@mui/material";
-import styled from "@mui/material/styles/styled";
-import MuiToggleButton from "@mui/material/ToggleButton";
+} from '@mui/material';
+import styled from '@mui/material/styles/styled';
+import MuiToggleButton from '@mui/material/ToggleButton';
 
-export function Pregunta({ pregunta, handleOption }) {
-    const [valor, setValor] = useState("");
+export function EvaluacionPregunta({pregunta, handleOption}) {
+    const [valor, setValor] = useState('');
 
     const handleValor = (event, respuesta) => {
         setValor(respuesta);
         handleOption(event, respuesta);
     };
 
-    const ToggleButton = styled(MuiToggleButton)(({ value }) => {
-        let style = {};
+    const ToggleButton = styled(MuiToggleButton)(({value}) => {
+        let style;
         switch (value) {
             case 1:
                 style = {
@@ -54,10 +54,10 @@ export function Pregunta({ pregunta, handleOption }) {
         <Box
             key={pregunta.id}
             sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "start",
-                alignItems: "start",
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'start',
+                alignItems: 'start',
             }}
         >
             {pregunta.tipo_id === 1 && (
@@ -66,10 +66,10 @@ export function Pregunta({ pregunta, handleOption }) {
                         p: 2,
                     }}
                 >
-                    <Typography variant="body1" sx={{ fontWeight: "bold" }}>
+                    <Typography variant="body1" sx={{fontWeight: 'bold'}}>
                         {pregunta.pregunta}
                     </Typography>
-                    <Divider />
+                    <Divider/>
                 </Container>
             )}
             {pregunta.tipo_id === 2 && (
@@ -79,12 +79,9 @@ export function Pregunta({ pregunta, handleOption }) {
                     }}
                 >
                     <Typography variant="body1">{pregunta.pregunta}</Typography>
-                    {pregunta.referencia && (
-                        <Typography
-                            variant="body2"
-                            sx={{ fontStyle: "italic" }}
-                        >
-                            <b>Referencia:</b> {pregunta.referencia}
+                    {pregunta.norma_legal && (
+                        <Typography variant="body2" sx={{fontStyle: 'italic'}}>
+                            <b>Referencia:</b> {pregunta.norma_legal}
                         </Typography>
                     )}
                     <ToggleButtonGroup
@@ -103,7 +100,7 @@ export function Pregunta({ pregunta, handleOption }) {
                         <ToggleButton value={3}>Corrección</ToggleButton>
                         <ToggleButton value={0}>N/A</ToggleButton>
                     </ToggleButtonGroup>
-                    <Divider />
+                    <Divider/>
                 </Container>
             )}
         </Box>

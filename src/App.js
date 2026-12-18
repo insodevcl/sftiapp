@@ -22,13 +22,11 @@ function App() {
                 contrastText: "#ffffff",
             },
             secondary: {
-                main: "#1a73e8",
-                contrastText: "#ffffff",
+                main: "#f1e5f5",
+                contrastText: "#59185e",
             },
             background: {
-                main: "#ecf0f1",
-                primary: "#59185e",
-                secondary: "#1a73e8",
+                primary: "#ecf0f1",
             },
             success: {
                 main: "#8dc63f",
@@ -46,12 +44,16 @@ function App() {
                 main: "#0097da",
                 contrastText: "#ffffff",
             },
-            grey: {
-                main: "#e0e0e0",
+            dark: {
+                main: "#3a3a3a",
                 contrastText: "#ffffff",
             },
+            grey: {
+                main: "#c4c4c4",
+                contrastText: "#3a3a3a",
+            },
             light: {
-                main: "#3a3a3a",
+                main: "#ecf0f1",
                 contrastText: "#3a3a3a",
             },
             text: {
@@ -79,24 +81,32 @@ function App() {
                     <Route path="/config" element={<ConfigPage />} />
                     <Route path="/empresa" element={<EmpresaPage />} />
                     <Route
-                        path="/auditoria/disponible/lista"
+                        path="/auditoria/disponible/lista/"
                         element={<ListAuditoriaDisponiblePage />}
                     />
                     <Route
-                        path="/auditoria/aplica"
+                        path="/auditoria/aplica/"
                         element={<NewAuditoriaPage />}
                     />
                     <Route
-                        path="/auditoria/realizada/lista"
+                        path="/auditoria/realizada/lista/"
                         element={<ListAuditoriaRealizadaPage />}
                     />
                     <Route
-                        path="/auditoria/aplica/:id"
+                        path="/auditoria/aplica/:id/"
                         element={<NewAuditoriaPage />}
                     />
                     <Route
-                        path="/auditoria/realizada/ver/:id"
+                        path="/auditoria/realizada/ver/:uuid/"
                         element={<ViewAuditoriaRealizadaPage />}
+                    />
+                    <Route
+                        path="*"
+                        element={
+                            <div style={{ textAlign: "center", marginTop: "50px" }}>
+                                <h2>404 - Página no encontrada</h2>
+                            </div>
+                        }
                     />
                 </Routes>
                 <ToastContainer position="bottom-center" theme="colored" />
